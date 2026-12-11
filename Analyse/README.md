@@ -65,3 +65,54 @@ Die Daten können Ursache 1 prüfen. Liegt der Taupunkt der Hallenluft an den �
 - **Bekannte Schwitztage:** Daten (und wenn möglich Uhrzeiten), an denen der Boden nass war.
   Auch Tage, an denen er sicher trocken war, helfen. Nur damit lässt sich prüfen, ob eine
   Regel die Ereignisse wirklich vorhersagt.
+
+## Erste Auswertung (Stand 11.12.2026)
+
+Grundlage sind die HT1-Stundenwerte vom 04.09. bis 23.11.2026 (79 Tage) und die
+beobachteten nassen Tage in [`beobachtungen.csv`](beobachtungen.csv). Die Auswertung macht
+[`taupunkt_analyse.py`](taupunkt_analyse.py) (`python3 Analyse/taupunkt_analyse.py`).
+
+**Vorgehen:** Für jede Stunde wird der Taupunkt der Hallenluft berechnet (aus Temperatur
+und Luftfeuchte, Magnus-Formel). Als Ersatz für die Bodentemperatur dient das Mittel der
+Lufttemperatur der letzten 48 Stunden. Kennzahl pro Tag ist der größte
+**Taupunkt-Überschuss**, also Taupunkt minus geschätzte Bodentemperatur.
+
+**Ergebnis:** Alle vier nassen Tage gehören zu den sechs Tagen mit dem höchsten
+Taupunkt-Überschuss, von 79 Tagen.
+
+| Rang | Tag | Beobachtung | Überschuss | Stunden mit Überschuss > 0 | Am stärksten |
+|---|---|---|---|---|---|
+| 1 | Di, 17.11. | **nass** | +3,2 K | 23 | 14 Uhr: Luft 11,9 °C, Taupunkt 10,9 °C, Boden ≈ 7,7 °C |
+| 2 | Mo, 16.11. | ? | +3,2 K | 24 | 13 Uhr: Luft 9,1 °C, Taupunkt 8,0 °C, Boden ≈ 4,8 °C |
+| 3 | Mi, 14.10. | ? | +3,0 K | 19 | 14 Uhr: Luft 16,9 °C, Taupunkt 14,7 °C, Boden ≈ 11,7 °C |
+| 4 | Di, 10.11. | **nass** | +2,7 K | 17 | 15 Uhr: Luft 10,9 °C, Taupunkt 10,1 °C, Boden ≈ 7,4 °C |
+| 5 | So, 25.10. | **nass** | +2,1 K | 5 | 15 Uhr: Luft 11,8 °C, Taupunkt 10,7 °C, Boden ≈ 8,6 °C |
+| 6 | Mi, 11.11. | **nass** | +1,7 K | 24 | 3 Uhr: Luft 10,2 °C, Taupunkt 9,9 °C, Boden ≈ 8,2 °C |
+| 7 | So, 15.11. | ? | +1,0 K | 2 | |
+
+Nach Rang 6 fällt die Kennzahl deutlich ab. Die Regel **„Taupunkt-Überschuss ≥ 1,5 K“**
+erkennt alle vier nassen Tage und markiert zusätzlich nur den 16.11. und den 14.10. Mit
+72 statt 48 Stunden für die Bodenschätzung bleibt das Bild gleich.
+
+Das Muster ist an allen nassen Tagen gleich: Nach kühleren Tagen steigen Temperatur und
+Luftfeuchte (über 90 %), und der Taupunkt der Luft liegt über der Temperatur, die der Beton
+noch hat. Das spricht klar für **Kondensation** (Ursache 1).
+
+**Vorsicht bei der Deutung:**
+- Es sind erst 4 nasse Tage, und es gibt noch keine bestätigt trockenen Tage.
+- Die Bodentemperatur ist geschätzt, nicht gemessen. Wie viel Feuchte von unten dazukommt
+  (Ursache 2), lässt sich so nicht trennen.
+- Die Schwelle von 1,5 K ist aus genau diesen Tagen abgeleitet und muss sich an neuen Tagen
+  erst bewähren.
+
+## Nächste Schritte
+
+- **Den 16.11. und den 14.10. klären:** War die Bahn da auch nass? Wenn ja, wird die Regel
+  bestätigt. Wenn sie sicher trocken war, muss sie schärfer werden.
+- **Weitere Tage in `beobachtungen.csv` eintragen**, nasse wie trockene. Die Spalte
+  `zustand` ist `nass` oder `trocken`.
+- **Bodentemperatur messen:** einen Fühler direkt auf oder knapp unter der Betonoberfläche,
+  dann ist keine Schätzung mehr nötig.
+- **Lückenlose Aufzeichnung:** Der Tracker sollte durchgehend laufen, zum Beispiel auf dem
+  Server. Dann ließe sich die Regel als Warnung nutzen, etwa „Bahn heute wahrscheinlich
+  nass“.
