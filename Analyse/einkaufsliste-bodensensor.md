@@ -3,6 +3,7 @@
 Ziel: die **Temperatur der Betonoberfläche messen**, statt sie aus der Hallenluft zu schätzen.
 Der Sensor kommt in den 2 m breiten Streifen neben der Bahn, der aus demselben Beton besteht.
 Hintergrund und Einbau stehen in [README.md](README.md), Abschnitt „Nächste Schritte“.
+Dieselbe Liste mit Artikeln von shellyparts.de: [einkaufsliste-bodensensor-shellyparts.md](einkaufsliste-bodensensor-shellyparts.md).
 
 Stand der Preise: 11.12.2026. Es sind Momentaufnahmen aus der Amazon-Suche, Preis und
 Verfügbarkeit bitte vor dem Kauf prüfen. Bei „Amazon-Suche“ ist kein bestimmtes Produkt verlinkt,
