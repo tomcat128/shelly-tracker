@@ -167,7 +167,7 @@ Mögliche Systeme (aus Stallbau und Reithallen bekannt):
   Ob ein System für eine Öffnung dieser Größe und die Windlast geeignet ist, muss der Anbieter
   bestätigen.
 - **Empfehlung:** Zuerst diesen Winter ein Provisorium (Bauplane oder Netz auf einem Teil der
-  Breite, z. B. auf der Westhälfte, wo der Wind ankommt) und mit dem Bodenfühler messen. Wirkt es,
+  Breite) und mit dem Bodenfühler dahinter messen. Wirkt es,
   dann Angebote für B oder C mit festem Giebeldreieck einholen.
 
 **Offener Streifen zwischen Wand und Dach.** Über die ganze Länge der Längsseite strömt hier Luft
