@@ -140,7 +140,9 @@ Vorhänge. Skizze: [Hallenbilder/skizze-quertraeger-plexiglas-vorhaenge.jpg](Hal
 
 - **Vorteile:** Das Dreieck bleibt hell und ist dauerhaft dicht. Der Träger ist eine gerade,
   tragfähige Kante für die Laufschiene; die Vorhänge müssen nur das Rechteck darunter schließen.
-  Zwei Bahnen sind schnell auf- und zugezogen, die Überlappung in der Mitte ist zugleich Durchgang.
+  Zwei Bahnen sind schnell auf- und zugezogen.
+- **Türen:** vier Reißverschlusstüren von je etwa 1,1 × 2,2 m in den Vorhängen: in der Mitte,
+  links und rechts davon und ganz rechts außen. Zugang zum Kiesplatz und Rettungswege.
 - **Träger:** Er überspannt 25–30 m ohne Zwischenstütze und muss den Winddruck auf Platten und
   Vorhänge aufnehmen, vor allem waagerecht. Das braucht einen kräftigen Träger oder einen
   Fachwerkträger und einen Statiker. Er greift in das vorhandene Tragwerk ein (Anschluss an die
