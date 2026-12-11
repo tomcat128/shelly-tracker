@@ -166,6 +166,32 @@ des Überschusses übertreffen aber alle beobachteten Tage, auch den trockenen 1
 - Die WS90 misst am Clubheim fast keinen Wind (meist unter 1 m/s), der Standort ist
   geschützt. Für Wind ist der DWD aussagekräftiger.
 
+## Bestätigung: 10.12. war nass (Stand 11.12.2026)
+
+Am 10.12. war die Bahn nass, gesichert ab 15 Uhr (Trainingsbeginn). Die Auswertung hatte
+den Tag vorher aus den Daten als „wahrscheinlich nass“ eingestuft. Das ist der erste Test
+an einem Tag, der nicht zur Herleitung benutzt wurde.
+
+Der Regen davor war mit 7,3 mm unter der 10-mm-Schwelle der Arbeitsregel. Das
+Regenkriterium ist also **nicht notwendig**. Was jetzt alle 5 nassen von den 3 trockenen
+Tagen trennt, ist die **Luftfeuchte in der Halle am Nachmittag** bei gleichzeitigem
+Taupunkt-Überschuss:
+
+| Tag | Beobachtung | Überschuss 15 Uhr | rH 15 Uhr | Stunden ≥ 1,5 K (0–20 Uhr) |
+|---|---|---|---|---|
+| 14.10. | trocken | +2,8 K | 86 % | 7 |
+| 15.11. | trocken | −0,5 K | 88 % | 0 |
+| 16.11. | trocken | +2,5 K | 88 % | 16 |
+| 25.10. | nass | +2,1 K | 92 % | 2 |
+| 10.11. | nass | +2,7 K | 94 % | 9 |
+| 11.11. | nass | +1,6 K | 96 % | 8 |
+| 17.11. | nass | +2,7 K | 89 % | 6 |
+| 10.12. | nass | +3,4 K | 94 % | 20 |
+
+Die Grenze liegt zwischen 88 und 89 %. Das ist knapp und kann Zufall sein. Physikalisch
+passt es aber: Bei 86–88 % verdunstet Wasser auf dem Boden schneller wieder, als es sich
+niederschlägt. Bei über 90 % bleibt es liegen.
+
 ## Nächste Schritte
 
 - **10.12. und 30.11. prüfen:** War die Bahn an diesen Tagen nass? Damit lässt sich die
