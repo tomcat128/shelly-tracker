@@ -141,6 +141,27 @@ Vorhänge. Skizze: [Hallenbilder/skizze-quertraeger-plexiglas-vorhaenge.jpg](Hal
 - **Vorteile:** Das Dreieck bleibt hell und ist dauerhaft dicht. Der Träger ist eine gerade,
   tragfähige Kante für die Laufschiene; die Vorhänge müssen nur das Rechteck darunter schließen.
   Zwei Bahnen sind schnell auf- und zugezogen.
+- **Schätzung ohne Vorhänge** (Querträger, Polycarbonat im Giebeldreieck, Steckpfosten),
+  Richtwerte ohne Angebot:
+
+  | Teil | grobe Kosten |
+  |---|---|
+  | Statik, ggf. Bauantrag | 2.000–4.000 € |
+  | Querträger aus Stahl, ca. 30 m, verzinkt, mit Anschlüssen an die Stützen, Montage mit Hubbühne | 7.000–14.000 € |
+  | Polycarbonat-Stegplatten (ca. 30 m²) mit Alu-Unterkonstruktion, montiert | 3.000–6.000 € |
+  | 5 Steckpfosten, verzinkt, mit Anschluss oben | 1.000–2.000 € |
+  | 5 Bodenhülsen mit frostfreien Einzelfundamenten | 1.000–2.000 € |
+  | **Zusammen** | **ca. 14.000–28.000 €** |
+
+  - Das Polycarbonat bleibt das ganze Jahr. Im Sommer, ohne Pfosten, muss der Träger den Wind
+    auf das Giebeldreieck also allein über die volle Breite tragen. Die Pfosten entlasten ihn nur
+    im Winter von den Vorhängen. Deshalb fällt der Träger kleiner aus als ganz ohne Pfosten,
+    aber nicht so klein wie bei 5 m Spannweite.
+  - Die Fläche des Dreiecks gilt bei 2 m Höhe vom Träger bis zum First (4 m → 6 m). Ist der First
+    höher, wächst sie entsprechend.
+  - Einsparen lässt sich mit Eigenleistung, z. B. bei den Fundamenten der Bodenhülsen.
+  - Mit den 6 Vorhängen (13.000–20.000 €) und den Abspannpunkten käme alles auf etwa
+    **28.000–50.000 €**.
 - **Ohne Pfosten, nur Bodenanker alle 5 m:** Je ein Anker an jedem Stoß der Bahnen (5–7 Stück).
   - Der Winddruck auf die Vorhänge geht dann je etwa zur Hälfte in den Querträger und in die
     Anker. Bei Sturm sind das auf 100–120 m² grob 30–70 kN, also einige Tonnen; jeder Anker muss
