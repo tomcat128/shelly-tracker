@@ -30,6 +30,8 @@ Rollsportanlage, Salesianerweg 12, Konstanz.
 - **HT1 ab 04.09.2026:** Stundenwerte aus der Shelly Cloud, siehe [`history/ht1/`](../history/ht1/).
 - **Beide Geräte ab 23.11.2026:** Minutenwerte des Trackers, abrufbar über die Export-API.
 - **Lücken:** Die lokale Aufzeichnung hat bisher Lücken nachts und an Wochenenden.
+- **WS90 erst später:** Zu den bisher beobachteten nassen Tagen (Oktober/November) gab es
+  die WS90 noch nicht. Die Auswertung beruht deshalb nur auf dem HT1.
 
 ## Problem: Der Boden „schwitzt“
 
