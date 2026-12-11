@@ -107,14 +107,73 @@ noch hat. Das spricht klar für **Kondensation** (Ursache 1).
 - Die Schwelle von 1,5 K ist aus genau diesen Tagen abgeleitet und muss sich an neuen Tagen
   erst bewähren.
 
+## Zweite Auswertung: trockene Tage, Regen und Zeit ab 23.11. (Stand 11.12.2026)
+
+**Neue Beobachtungen:** Am 14.10., 15.11. und 16.11. war die Bahn trocken, trainiert werden
+konnte mindestens bis 20 Uhr. Damit ist die Regel „Überschuss ≥ 1,5 K“ allein **zu
+grob**: Der 14.10. (+3,0 K) und der 16.11. (+3,2 K) hatten genauso viel
+Kondensationspotenzial wie die nassen Tage. Andere Modelle für die Bodentemperatur
+(gleitende Mittel und exponentielle Glättung über 12 h bis 20 Tage) trennen die Tage
+ebenfalls nicht. Mit den HT1-Werten allein sind der 16.11. (trocken) und der 17.11. (nass)
+nicht zu unterscheiden.
+
+**Regen als zweiter Faktor:** Mit den Stundenwerten der DWD-Station Konstanz (Station 2712,
+öffentliche Daten) ergibt sich:
+
+| Tag | Beobachtung | max. Überschuss (6–20 Uhr) | Regen 48 h vor 8 Uhr |
+|---|---|---|---|
+| 14.10. | trocken | +3,0 K | 0,3 mm |
+| 25.10. | **nass** | +1,6 K | 6,4 mm |
+| 10.11. | **nass** | +2,7 K | 41,4 mm |
+| 11.11. | **nass** | +1,7 K | 46,7 mm |
+| 15.11. | trocken | < 0 | 0,0 mm |
+| 16.11. | trocken | +3,1 K | 7,8 mm |
+| 17.11. | **nass** | +3,2 K | 18,8 mm |
+
+- Drei der vier nassen Tage folgten auf **kräftigen Regen** (19–47 mm in 48 h). Bei keinem
+  trockenen Tag war das so. Das passt zu Ursache 2: Der ehemalige Sumpfboden am Bach ist
+  dann durchnässt, und die Platte wird von unten feucht und kalt.
+- Der 25.10. (nass, wenig Regen) und der 16.11. (trocken, etwas mehr Regen und mehr
+  Überschuss) widersprechen sich. Hier fehlt noch ein Faktor. Am 25.10. war es sehr windig
+  (DWD 5–8 m/s aus WSW). Ob Wind feuchte Luft durch die offene Seite drückt, hängt davon
+  ab, wohin diese Seite zeigt. Für den 16.11. fehlen beim DWD die Windwerte am Vormittag.
+
+**Arbeitsregel** (aus 7 Tagen abgeleitet, also vorläufig):
+- **hohes Risiko:** Überschuss ≥ 1,5 K **und** ≥ 10 mm Regen in den 48 h davor
+- **erhöhtes Risiko:** Überschuss ≥ 1,5 K ohne viel Regen davor
+- **gering:** Taupunkt bleibt unter der geschätzten Bodentemperatur
+
+**Zeit ab 23.11.:** HT1 lückenlos aus der Shelly Cloud, WS90 und HT1 vom Server-Tracker,
+Regen vom DWD (bis 10.12.) und von der WS90.
+
+| Tag | max. Überschuss | Stunden ≥ 1,5 K (6–20 Uhr) | rH max | Regen 48 h (DWD / WS90) | Einschätzung |
+|---|---|---|---|---|---|
+| Mo, 30.11. | +2,3 K | 9 | 93 % | 3,6 / 2,9 mm | **möglich**: ähnlich wie 25.10. (nass) und 14.10. (trocken) |
+| Do, 10.12. | **+3,5 K** | **15** | 96 % | 7,3 / 3,1 mm, dazu 5 mm am Tag | **wahrscheinlich nass** |
+| alle anderen Tage | ≤ +0,9 K | 0 | | | gering |
+
+Der **10.12.** ist das deutlichste Ereignis seit dem 17.11. und ein Lehrbuchfall: Nach
+einer Woche mit 2–5 °C war die Platte geschätzt nur 1–3 °C kalt. Dann stieg die Hallenluft
+von 2 °C (9.12. abends) auf 7 °C bei 94–96 % Luftfeuchte. Von Mitternacht bis 22 Uhr lag der
+Taupunkt durchgehend 1,5–3,5 K über dem Boden, so lange wie an keinem anderen Tag in den
+Daten. Nach der Arbeitsregel ist es nur „erhöht“, weil der Regen davor fehlt. Dauer und Stärke
+des Überschusses übertreffen aber alle beobachteten Tage, auch den trockenen 16.11.
+(12 Stunden). Am 11.12. vormittags fällt der Überschuss unter 0, der Boden dürfte abtrocknen.
+
+**Hinweise zu den Daten:**
+- Die WS90 meldet am 4. und 5.12. Regen, der DWD nicht. Vermutlich hat der Regensensor auf
+  Tau oder Nebel reagiert. Für Regenmengen ist der DWD deshalb verlässlicher.
+- Die WS90 misst am Clubheim fast keinen Wind (meist unter 1 m/s), der Standort ist
+  geschützt. Für Wind ist der DWD aussagekräftiger.
+
 ## Nächste Schritte
 
-- **Den 16.11. und den 14.10. klären:** War die Bahn da auch nass? Wenn ja, wird die Regel
-  bestätigt. Wenn sie sicher trocken war, muss sie schärfer werden.
-- **Weitere Tage in `beobachtungen.csv` eintragen**, nasse wie trockene. Die Spalte
-  `zustand` ist `nass` oder `trocken`.
+- **10.12. und 30.11. prüfen:** War die Bahn an diesen Tagen nass? Damit lässt sich die
+  Arbeitsregel bestätigen oder korrigieren. Bitte in `beobachtungen.csv` eintragen.
+- **Ausrichtung der Halle:** In welche Himmelsrichtung zeigen die offene Waldseite und die
+  Seite mit den Vorhängen? Dann lässt sich prüfen, ob Wind in die Halle hinein das Risiko
+  erhöht.
 - **Bodentemperatur messen:** einen Fühler direkt auf oder knapp unter der Betonoberfläche,
-  dann ist keine Schätzung mehr nötig.
-- **Lückenlose Aufzeichnung:** Der Tracker sollte durchgehend laufen, zum Beispiel auf dem
-  Server. Dann ließe sich die Regel als Warnung nutzen, etwa „Bahn heute wahrscheinlich
-  nass“.
+  dann ist keine Schätzung mehr nötig. Das ist der wichtigste fehlende Messwert.
+- **Warnung:** Wenn sich die Regel bestätigt, kann der Tracker sie laufend auswerten, etwa
+  als „Bahn heute wahrscheinlich nass“ auf der Startseite.
