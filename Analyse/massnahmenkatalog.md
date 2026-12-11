@@ -340,6 +340,15 @@ Platte mit Heizrohren, neuer Belag. Wirkt sicher, ist aber mit Abstand am teuers
 
 ## Offene Fragen für Angebote
 
+**Aufmaß an der Südseite (geplant für den 12.12.2026):**
+- lichte Breite der Öffnung (Innenkante Stütze bis Innenkante Stütze)
+- Höhe an den Seiten bis zur Unterkante des Giebelrahmens, dort wo die Dachträger zur Mitte
+  ansteigen (Höhe des neuen Querträgers)
+- Höhe in der Mitte bis zur Unterkante am First (Höhe des Giebeldreiecks)
+- Profil und Maße der Eckstützen und des Giebelrahmens (für die Statik, Foto mit Zollstock)
+- Abstand der Bande zur Außenkante und Untergrund auf der Vorhanglinie (Kies wie tief, darunter?)
+- Maße des kleinen Vorhangs an der Hangseite (für den Preis je m²)
+
 - Gibt es einen Gasanschluss, und welche Stromleistung ist in der Halle verfügbar?
 - Wem gehört die Halle (Stadt, Verein)? Wer genehmigt Umbauten an Seitenwänden und Dach?
 - Woraus besteht die Oberfläche genau (Beton blank, beschichtet, versiegelt)? Der Tropfentest gibt
