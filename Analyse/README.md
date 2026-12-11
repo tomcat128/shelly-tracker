@@ -283,4 +283,5 @@ Seite zum Zeitpunkt der Meldung angezeigt hat.
   Seite mit den Vorhängen? Dann lässt sich prüfen, ob Wind in die Halle hinein das Risiko
   erhöht.
 - **Bodentemperatur messen:** einen Fühler direkt auf oder knapp unter der Betonoberfläche,
-  dann ist keine Schätzung mehr nötig. Das ist der wichtigste fehlende Messwert.
+  dann ist keine Schätzung mehr nötig. Das ist der wichtigste fehlende Messwert. Geräte, Links
+  und Anschluss: [einkaufsliste-bodensensor.md](einkaufsliste-bodensensor.md).
