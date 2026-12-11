@@ -8,7 +8,7 @@ stammen vom DWD, Station Konstanz (`daten/`, Quelle: Deutscher Wetterdienst).
 ## Standort
 
 Rollsportanlage, Salesianerweg 12, Konstanz.
-Die Halle gehört dem Verein (KREC).
+Die Halle gehört dem Verein (KREC), das Grundstück ist gepachtet.
 
 ## Halle
 

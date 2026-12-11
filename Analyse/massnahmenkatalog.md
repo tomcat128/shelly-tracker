@@ -417,7 +417,8 @@ Angebote auf Grundlage der Statik einholen (je 2–3 Firmen).
 | # | Wer | Aufgabe | Hinweis |
 |---|---|---|---|
 | 1 | **Verein (Eigentümer der Halle)** | Beschluss im Vorstand, je nach Satzung und Höhe der Kosten auch in der Mitgliederversammlung | vor den Aufträgen |
-| 1a | **Sportförderung** (Sportbund, Stadt Konstanz) | Zuschuss für den Vereinssportstättenbau prüfen | **Antrag in der Regel vor der Auftragsvergabe**, sonst entfällt die Förderung |
+| 1b | **Verpächter des Grundstücks** | Zustimmung zum Umbau, falls der Pachtvertrag sie verlangt (Fundamente, feste Einbauten); Rückbau bei Pachtende klären | vor dem Bauantrag |
+| 1a | **Sportförderung** (Sportbund, Stadt Konstanz) | Zuschuss für den Vereinssportstättenbau prüfen | **Antrag in der Regel vor der Auftragsvergabe**, sonst entfällt die Förderung; bei Pachtgrund verlangen Förderer oft eine Restlaufzeit der Pacht (Bindungsfrist) |
 | 2 | **Baurechtsamt Konstanz** | Ist der Umbau genehmigungspflichtig? Brandschutz, Rettungswege | formlose Anfrage oder Bauvoranfrage |
 | 3 | **Tragwerksplaner (Statiker)** | Querträger, Hänger und Windverband bzw. Pfosten, Anker; Prüfung von Giebelrahmen und 1. Binder; Varianten vergleichen | Grundlage aller Angebote |
 | 4 | **Architekt oder Bauingenieur** (bauvorlageberechtigt) | Bauantrag und Brandschutznachweis | nur wenn das Amt einen Antrag verlangt; oft macht das der Statiker mit |
@@ -454,8 +455,10 @@ zur Seite schiebbar) und der Hinweis auf die Windrichtung (Süd bis Südwest).
 - Maße des kleinen Vorhangs an der Hangseite (für den Preis je m²)
 
 - Gibt es einen Gasanschluss, und welche Stromleistung ist in der Halle verfügbar?
-- Die Halle gehört dem Verein. Gehört ihm auch das Grundstück, oder ist es gepachtet (dann
-  Bedingungen des Pachtvertrags prüfen)? Genehmigungen: Baurechtsamt Konstanz.
+- Die Halle gehört dem Verein, das **Grundstück ist gepachtet**. Im Pachtvertrag nachsehen:
+  Dürfen bauliche Änderungen ohne Zustimmung des Verpächters gemacht werden? Laufzeit, und was
+  bei Pachtende mit den Einbauten geschieht (Rückbaupflicht)? Genehmigungen: Baurechtsamt
+  Konstanz.
 - Woraus besteht die Oberfläche genau (Beton blank, beschichtet, versiegelt)? Der Tropfentest gibt
   einen ersten Hinweis; Bauunterlagen oder die Firma der letzten Sanierung wissen es genau.
 - Gibt es an der Hangseite bereits eine Drainage oder Rinne? Wohin entwässert das Fallrohr an der
