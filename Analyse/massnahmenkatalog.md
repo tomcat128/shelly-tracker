@@ -321,6 +321,8 @@ Richtwerte ohne Angebot):
 - **Gegen die Nässe** wirkt eine dichte Fassade etwas besser als Vorhänge. Der Unterschied ist
   aber klein, wenn die Vorhänge gut abgespannt sind: Es geht darum, den Wind zu bremsen, nicht um
   eine luftdichte Halle (der offene Streifen an der Westseite bleibt ohnehin).
+- **Entscheidung (11.12.2026):** Der Verein bevorzugt die Vorhanglösung, weil man im Sommer damit
+  viel flexibler ist. Eine feste Verglasung der ganzen Südseite wird nicht weiter verfolgt.
 - **Fazit:** Für ein Problem an etwa 5–10 Tagen im Jahr ist die Vorhanglösung das bessere
   Verhältnis aus Kosten und Nutzen und erhält den offenen Charakter im Sommer. Eine feste
   Verglasung lohnt sich nur, wenn die Halle ohnehin geschlossen und im Winter beheizt werden soll.
