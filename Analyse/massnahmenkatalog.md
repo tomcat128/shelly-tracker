@@ -410,6 +410,38 @@ Platte mit Heizrohren, neuer Belag. Wirkt sicher, ist aber mit Abstand am teuers
    Windschutz. Sind es deutlich mehr oder fallen Wettkämpfe aus, lohnt ein Angebot für
    Dunkelstrahler (Stufe 3); das ist die wirksamste Lösung, die die offene Halle erhält.
 
+## Gewerke und Anfragen für den Windschutz an der Südseite
+
+Reihenfolge: zuerst klären, was genehmigt werden muss und was das Tragwerk aushält; danach
+Angebote auf Grundlage der Statik einholen (je 2–3 Firmen).
+
+| # | Wer | Aufgabe | Hinweis |
+|---|---|---|---|
+| 1 | **Eigentümer der Halle** | Zustimmung zum Umbau | vor allem anderen |
+| 2 | **Baurechtsamt Konstanz** | Ist der Umbau genehmigungspflichtig? Brandschutz, Rettungswege | formlose Anfrage oder Bauvoranfrage |
+| 3 | **Tragwerksplaner (Statiker)** | Querträger, Hänger und Windverband bzw. Pfosten, Anker; Prüfung von Giebelrahmen und 1. Binder; Varianten vergleichen | Grundlage aller Angebote |
+| 4 | **Architekt oder Bauingenieur** (bauvorlageberechtigt) | Bauantrag und Brandschutznachweis | nur wenn das Amt einen Antrag verlangt; oft macht das der Statiker mit |
+| 5 | **Stahlbau / Metallbau (Schlosserei)** | Querträger, Hänger, Windverband, Anschlüsse, Verzinkung, Montage | kann oft auch die Platten übernehmen |
+| 6 | **Metallbau oder Dachdecker mit Lichtplatten** | Polycarbonat-Platten im Giebeldreieck mit Unterkonstruktion | als Los mit 5 anfragen |
+| 7 | **Planenhersteller / Sattlerei / Windschutz für Stall und Reithalle** | 6 Vorhänge mit Lichtstreifen, 4 Reißverschlusstüren, Laufschiene, Abspannung | zuerst die Firma des kleinen Vorhangs fragen |
+| 8 | **Tiefbau oder Garten- und Landschaftsbau** | Leitungen orten, Fundamente für die Bodenanker | auch in Eigenleistung möglich |
+| 9 | **Elektriker** | nur bei Motorantrieb oder wenn Leuchten am neuen Träger versetzt werden müssen | optional |
+| – | **Gebäudeversicherung** | Sturm- und Schneelast der neuen Teile, Deckung | Info vor Auftrag |
+
+Für die anderen Maßnahmen im Katalog:
+
+| Maßnahme | Gewerk |
+|---|---|
+| Drainage spülen, Kamera, Rückstauklappe | Rohr- und Kanalreinigung |
+| Dachrinnen, Fallrohr an der Ecke | Dachdecker oder Hausmeister / Eigenleistung |
+| Drainage an der Hangseite | Tiefbau oder Garten- und Landschaftsbau |
+| Bodenfühler | Eigenleistung; Elektriker nur für einen 230-V-Anschluss |
+| Infrarot-Dunkelstrahler | Heizungsbau (SHK, Gas) und Gasversorger, Schornsteinfeger für die Abgase |
+
+Mit in jede Anfrage: Fotos und Panorama, Aufmaß (Breite, Höhen, Profile), die Skizze der
+gewählten Variante, Lasten aus der Statik, gewünschte Ausführung (Lichtstreifen, Türen, im Sommer
+zur Seite schiebbar) und der Hinweis auf die Windrichtung (Süd bis Südwest).
+
 ## Offene Fragen für Angebote
 
 **Aufmaß an der Südseite (geplant für den 12.12.2026):**
