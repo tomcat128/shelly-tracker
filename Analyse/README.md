@@ -153,7 +153,7 @@ Regen vom DWD (bis 10.12.) und von der WS90.
 
 | Tag | max. Überschuss | Stunden ≥ 1,5 K (6–20 Uhr) | rH max | Regen 48 h (DWD / WS90) | Einschätzung |
 |---|---|---|---|---|---|
-| Mo, 30.11. | +2,3 K | 9 | 93 % | 3,6 / 2,9 mm | **möglich**: ähnlich wie 25.10. (nass) und 14.10. (trocken). Später geklärt: **trocken** |
+| Mo, 30.11. | +2,3 K | 9 | 93 % | 3,6 / 2,9 mm | **möglich**: ähnlich wie 25.10. (nass) und 14.10. (trocken). Später: **unklar**, wohl kaum Training (siehe unten) |
 | Do, 10.12. | **+3,5 K** | **15** | 96 % | 7,3 / 3,1 mm, dazu 5 mm am Tag | **wahrscheinlich nass** |
 | alle anderen Tage | ≤ +0,9 K | 0 | | | gering |
 
@@ -223,8 +223,8 @@ Folgerung für den Bodenfühler: Er gehört an die **Waldseite**, wo die Bahn zu
 
 **Neue Information:** An allen Tagen, die nicht ausdrücklich als nass gemeldet sind, war die Bahn
 in der Regel trocken. Damit sind alle 95 Tage vom 05.09. bis 10.12.2026 beschriftet: 5 nass,
-90 trocken. Auch der **30.11.** war also trocken, obwohl die Auswertung ihn als „möglich“
-eingestuft hatte.
+90 trocken. Auch der **30.11.** galt damit zunächst als trocken, obwohl die Auswertung ihn als
+„möglich“ eingestuft hatte. Nachtrag: Der 30.11. ist **unklar**, siehe „Laufende Prüfung“.
 
 **Kalibrierung** mit [`kalibrierung.py`](kalibrierung.py) an allen Tagen:
 - Wahrscheinlichkeit je Stunde = `0,9 · s(4 · (Überschuss − 1,5 K)) · s(0,8 · (Luftfeuchte − 91 %))`
@@ -233,7 +233,7 @@ eingestuft hatte.
 
 | | nasse Tage | auffällige trockene Tage | übrige trockene Tage |
 |---|---|---|---|
-| Wahrscheinlichkeit | 51–88 % (25.10.: 62 %, 11.11.: 51 %) | 14.10.: 53 %, 30.11.: 35 %, 16.11.: 34 % | höchstens 1 % |
+| Wahrscheinlichkeit | 51–88 % (25.10.: 62 %, 11.11.: 51 %) | 14.10.: 53 %, 16.11.: 34 % (30.11.: 35 %, jetzt unklar) | höchstens 1 % |
 
 - **Obergrenze 90 %:** Der 16.11. sieht in allen Messwerten aus wie ein nasser Tag. Das Modell
   gibt deshalb nie mehr als 90 % aus.
@@ -257,6 +257,11 @@ Seite zum Zeitpunkt der Meldung angezeigt hat.
 - `kalibrierung.py` wertet nur abgeschlossene Tage aus. Der 11.12. geht also ab dem 12.12. in die
   Prüfung ein. Die Meldung gilt für den Vormittag. Wird die Bahn später doch nass, den Eintrag in
   `beobachtungen.csv` ändern.
+- **30.11. jetzt „unbekannt“:** An dem Tag waren wenige Läufer da und es gab viele Abmeldungen,
+  wahrscheinlich wurde kaum oder gar nicht trainiert. Dass niemand eine nasse Bahn gemeldet hat,
+  heißt deshalb wenig, die Bahn kann auch nass gewesen sein. Das Modell lag bei 35 %, im Archiv
+  (Serverdaten) bei 40 %. Der Tag zählt in der Kalibrierung nicht mehr mit. Die Parameter bleiben:
+  Ohne den 30.11. wäre eine schärfere Kurve nur wenig besser (Log-Loss 2,63 statt 2,79).
 - Kalibrierung mit dem Stand vom 11.12. unverändert: alle 5 nassen Tage ≥ 50 %, einziger
   Fehlalarm ≥ 50 % bleibt der 14.10. Die Parameter in `app/warn.py` bleiben, wie sie sind.
 

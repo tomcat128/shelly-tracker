@@ -177,6 +177,10 @@ def chart_overview(days: dict, observed: dict, path: Path) -> None:
     col = [WET if observed.get(k) == "nass" else DRY if observed.get(k) == "trocken" else MUTED for k in keys]
     fig, ax = plt.subplots(figsize=(7.2, 2.9))
     ax.bar(x, y, width=0.8, color=col, linewidth=0)
+    unknown = [(xi, yi) for k, xi, yi in zip(keys, x, y) if observed.get(k) == "unbekannt"]
+    if unknown:
+        ax.bar([u[0] for u in unknown], [u[1] for u in unknown], width=0.8, color="white", edgecolor=TEXT2,
+               hatch="////", linewidth=0.8)
     nudge = {"2026-11-16": -5, "2026-11-17": 5}
     for k, xi, yi in zip(keys, x, y):
         if k in observed or yi >= 2:
@@ -193,7 +197,8 @@ def chart_overview(days: dict, observed: dict, path: Path) -> None:
     ax.xaxis.set_minor_locator(mdates.WeekdayLocator(byweekday=0))
     from matplotlib.patches import Patch
     ax.legend(handles=[Patch(color=WET, label="beobachtet: nass"), Patch(color=DRY, label="beobachtet: trocken"),
-                       Patch(color=MUTED, label="übrige Tage (in der Regel trocken)")], loc="upper left", ncol=3, fontsize=8)
+                       Patch(facecolor="white", edgecolor=TEXT2, hatch="////", label="unklar"),
+                       Patch(color=MUTED, label="übrige Tage (in der Regel trocken)")], loc="upper left", ncol=4, fontsize=8)
     fig.tight_layout()
     fig.savefig(path)
     plt.close(fig)
@@ -209,10 +214,11 @@ def chart_scatter(days: dict, observed: dict, path: Path) -> None:
     other = [d["h15"] for k, d in days.items() if k not in observed and d["h15"]]
     ax.scatter([h["rh"] for h in other], [h["excess"] for h in other], s=14, color=MUTED, lw=0,
                label="übrige Tage (in der Regel trocken)")
-    for state, color, label in (("trocken", DRY, "beobachtet: trocken"), ("nass", WET, "beobachtet: nass")):
+    for state, color, label in (("unbekannt", "white", "unklar"), ("trocken", DRY, "beobachtet: trocken"),
+                                ("nass", WET, "beobachtet: nass")):
         pts = [(k, days[k]["h15"]) for k, s in observed.items() if s == state and k in days and days[k]["h15"]]
         ax.scatter([h["rh"] for _, h in pts], [h["excess"] for _, h in pts], s=70, color=color,
-                   edgecolor="white", lw=1.5, label=label, zorder=3)
+                   edgecolor=TEXT2 if state == "unbekannt" else "white", lw=1.5, label=label, zorder=3)
         offsets = {"2026-10-14": (-30, 6), "2026-11-16": (-8, -14), "2026-11-17": (6, 6), "2026-11-30": (6, -12)}
         for k, h in pts:
             ax.annotate(de_date(k, weekday=False), (h["rh"], h["excess"]), xytext=offsets.get(k, (6, 4)),
@@ -367,7 +373,8 @@ def build_pdf(days: dict, observed: dict) -> None:
         "Jeder Punkt ist ein Tag, gemessen um 15 Uhr. Nasse Tage liegen oben rechts: Taupunkt über dem Boden "
         "<b>und</b> hohe Luftfeuchte. Die trockenen Tage 14.10. und 16.11. hatten zwar Kondensationspotenzial, aber "
         "nur 86–88 % Luftfeuchte – dann verdunstet das Wasser offenbar schnell genug wieder. Der 30.11. liegt "
-        "dagegen im Bereich der nassen Tage und war trotzdem trocken: Die Grenze ist nicht scharf. Das "
+        "im Bereich der nassen Tage; ob die Bahn nass war, ist unklar, weil kaum trainiert wurde. Die Grenze ist "
+        "ohnehin nicht scharf. Das "
         "Frühwarnsystem gibt deshalb eine Wahrscheinlichkeit an und kein Ja/Nein.", cap)]
     s.append(PageBreak())
     # Seite 4: Tabelle, Grenzen, Empfehlungen
@@ -387,7 +394,8 @@ def build_pdf(days: dict, observed: dict) -> None:
              ("ALIGN", (2, 0), (-1, -1), "RIGHT"), ("VALIGN", (0, 0), (-1, -1), "MIDDLE"),
              ("TOPPADDING", (0, 0), (-1, -1), 3), ("BOTTOMPADDING", (0, 0), (-1, -1), 3)]
     for i, r in enumerate(rows[1:], 1):
-        style.append(("TEXTCOLOR", (1, i), (1, i), colors.HexColor(WET if r[1] == "nass" else "#b4531f")))
+        style.append(("TEXTCOLOR", (1, i), (1, i), colors.HexColor(
+            WET if r[1] == "nass" else TEXT2 if r[1] == "unbekannt" else "#b4531f")))
         style.append(("FONT", (1, i), (1, i), "Sans-Bold", 9))
     t.setStyle(TableStyle(style))
     s += [Paragraph("Die beobachteten Tage im Überblick", h2), t, Spacer(1, 4), Paragraph(
@@ -395,8 +403,8 @@ def build_pdf(days: dict, observed: dict) -> None:
     s += [Paragraph("Wie sicher ist das?", h2)]
     s += bullets([
         "Der Zusammenhang mit Kondenswasser ist physikalisch gut begründet und passt zu allen nassen Tagen.",
-        f"Die Datenbasis ist aber noch klein: {n_wet} nasse Tage. Drei trockene Tage (14.10., 16.11., 30.11.) "
-        "sahen in den Messwerten ähnlich aus wie nasse. Eine sichere Ja/Nein-Vorhersage ist deshalb noch nicht "
+        f"Die Datenbasis ist aber noch klein: {n_wet} nasse Tage. Zwei trockene Tage (14.10., 16.11.) "
+        "sahen in den Messwerten ähnlich aus wie nasse, dazu der unklare 30.11. Eine sichere Ja/Nein-Vorhersage ist deshalb noch nicht "
         "möglich, wohl aber eine Wahrscheinlichkeit, die mit jeder Meldung genauer wird.",
         "Die Temperatur des Betons wird nicht gemessen, sondern geschätzt. Das ist die größte Unsicherheit.",
         "Ob Feuchte von unten (nach starkem Regen) mitspielt, lässt sich mit den vorhandenen Daten nicht sicher "

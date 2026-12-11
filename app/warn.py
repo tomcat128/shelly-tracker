@@ -34,7 +34,7 @@ from .db import Device, utcnow
 log = logging.getLogger(__name__)
 
 # Model (Stand: see MODEL_STAND). Change only together with Analyse/README.md.
-MODEL_STAND = "11.12.2026, an 95 Tagen geprüft (5 nass, übrige trocken)"
+MODEL_STAND = "11.12.2026, an 94 Tagen geprüft (5 nass, übrige trocken; 30.11. unklar)"
 FLOOR_HOURS = 48
 MIN_FLOOR_HOURS = 24  # fewer hourly values in the window: no estimate
 # Fitted with Analyse/kalibrierung.py; moderate slopes chosen over the sharpest fit (5 wet days only).
