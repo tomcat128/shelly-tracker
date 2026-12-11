@@ -649,6 +649,7 @@ PAGE = """<!doctype html>
   .dew-warn, tr.night td.dew-warn {{ color: var(--possible); background: var(--possible-bg); font-weight: 600; }}
   .dew-crit, tr.night td.dew-crit {{ color: var(--high); background: var(--high-bg); font-weight: 700;
             box-shadow: inset 3px 0 0 var(--bar-high); }}
+  td.dew-crit {{ padding-left: 8px; }}
   span.dew-warn, span.dew-crit {{ padding: 1px 6px; border-radius: 4px; }}
   .dew-legend {{ margin: 10px 0 0; color: var(--muted); }}
   tr.group td {{ background: var(--bg); font-weight: 600; font-size: 13px; padding-left: 8px; }}
