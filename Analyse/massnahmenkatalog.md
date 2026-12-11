@@ -148,6 +148,7 @@ Vorhänge. Skizze: [Hallenbilder/skizze-quertraeger-plexiglas-vorhaenge.jpg](Hal
   einer durchgehenden Schiene außen vor den Pfosten lassen sie sich trotzdem alle zur Seite
   schieben. Nachteil: mehr Stöße, an denen Luft durchkommt (mit Überlappung oder Klett lösbar),
   und etwas teurer (grob 10–15 % mehr für Säume und Überlappungen).
+  Skizze: [Hallenbilder/skizze-quertraeger-6-vorhaenge-pfosten.jpg](Hallenbilder/skizze-quertraeger-6-vorhaenge-pfosten.jpg).
 - **Nebeneffekt Kälte:** Eine Plane dämmt kaum (eine Lage PVC lässt fast so viel Wärme durch wie
   ein Einfachfenster). In der offenen Halle geht die Wärme aber vor allem mit dem **Wind** verloren,
   nicht durch die Wand. Ist die Südseite zu, fehlt die Zugluft: Es fühlt sich beim Training
