@@ -146,6 +146,32 @@ ca. 4 m). Darüber das Giebeldreieck fest mit transparenten Platten schließen, 
 - **Vorteile:** Das Dreieck bleibt hell und ist dauerhaft dicht. Der Träger ist eine gerade,
   tragfähige Kante für die Laufschiene; die Vorhänge müssen nur das Rechteck darunter schließen.
   Zwei Bahnen sind schnell auf- und zugezogen.
+- **Arbeiten für die Bodenanker** (Linie unter dem Querträger, 7 Punkte alle 5 m einschließlich
+  der beiden Enden):
+  1. **Planen:** Linie genau unter der Laufschiene einmessen (Lot vom Träger). Last je Anker vom
+     Statiker oder Vorhanglieferanten angeben lassen (einige Hundert Kilogramm, nach oben und
+     waagerecht).
+  2. **Leitungen suchen:** An der Südseite liegt die vorhandene **Drainage**, eventuell auch
+     Kabel. Vor dem Graben Lage klären (Pläne, Ortung), damit nichts beschädigt wird.
+  3. **Löcher ausheben:** je etwa 40 × 40 cm, **frostfrei ca. 80 cm tief**, durch den Kies in den
+     Untergrund. Mit Erdbohrer (Miete ca. 80–150 € am Tag) oder von Hand. Der Boden war früher
+     Sumpf und liegt nahe am Bach: Ist er weich oder steht Wasser im Loch, tiefer oder breiter
+     gründen.
+  4. **Fundament betonieren:** Schalrohr einsetzen, Beton (C25/30, je Loch ca. 0,13 m³, also
+     etwa 6–7 Sack Fertigbeton à 40 kg), darin einen verzinkten Anker mit Ringöse oder Bügel
+     (oder eine Bodenhülse, falls doch Pfosten kommen). Oberkante bündig mit dem Kies.
+  5. **Aushärten lassen:** 1–2 Wochen, bevor der Vorhang daran abgespannt wird.
+  6. **Spannseil:** verzinktes oder Edelstahl-Drahtseil (6–8 mm) zwischen den Ankern, mit
+     Spannschlössern; am Saum des Vorhangs etwa alle 1 m Haken oder Karabiner.
+  7. **Oberfläche:** nichts darf überstehen (Stolpergefahr am Kiesplatz); Ösen versenkt oder mit
+     Kappe.
+  - **Alternativen:** **Schraubfundamente** (Erdschrauben) statt Beton: schnell, ohne Aushärten,
+    wieder entfernbar; ob sie im Untergrund genug halten, mit einer Probeschraube prüfen. Oder
+    ein **durchgehender Betonstreifen** (ca. 30 cm breit, 80 cm tief) mit Ösen alle 1 m: mehr
+    Arbeit, dafür eine Schwelle, unter der kein Wind durchzieht.
+  - **Eigenleistung:** gut möglich, z. B. als Arbeitseinsatz: 3–4 Personen schaffen 7 Punkte an
+    1–2 Tagen. Material je Punkt etwa 80–150 € (Beton, Schalrohr, Anker), zusammen mit Seil und
+    Spannschlössern grob **1.000–1.800 €** plus Gerätemiete. Vorher mit dem Eigentümer klären.
 - **Schätzung ohne Vorhänge** (Querträger, Polycarbonat im Giebeldreieck, Steckpfosten),
   Richtwerte ohne Angebot:
 
