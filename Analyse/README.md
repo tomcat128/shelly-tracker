@@ -258,6 +258,20 @@ Ereignis.
 
 Folgerung für den Bodenfühler: Er gehört an die **Waldseite**, wo die Bahn zuerst nass wird.
 
+**Vergleich mit dem Vorjahr (Meldung 11.12.2026):** Bevor der kleine, gedrehte Vorhang an der
+Westseite (Hangseite) eingebaut war, wurde die Bahn **auch von Westen her** nass. Seit er da ist,
+wird sie **gleichmäßig von Süden her** feucht.
+
+- Die Nässe beginnt also dort, wo Außenluft hereinkommt. Schließt man eine Öffnung, verschwindet
+  dieser Ausgangspunkt. Das spricht klar für **Kondenswasser aus der einströmenden Luft**
+  (Ursache 1).
+- Käme die Feuchte an der Westseite von unten aus dem Hang (Ursache 2), hätte ein Vorhang daran
+  nichts geändert. Für die Westseite spricht die Beobachtung also gegen Feuchte von unten als
+  Hauptursache; ganz ausschließen lässt sie sich damit nicht (Folientest).
+- Für die Maßnahmen ist das der bisher beste Hinweis: **Ein Vorhang an der Südseite sollte dort
+  genauso wirken** wie der kleine Vorhang an der Westseite. Es beruht auf einem Vergleich über
+  zwei Jahre, nicht auf Messungen.
+
 ## Dritte Auswertung: alle übrigen Tage trocken, Frühwarnsystem (Stand 11.12.2026)
 
 **Neue Information:** An allen Tagen, die nicht ausdrücklich als nass gemeldet sind, war die Bahn

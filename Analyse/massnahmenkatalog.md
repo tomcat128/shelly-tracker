@@ -15,6 +15,9 @@ Stand 11.12.2026. Grundlage sind die Auswertungen in [README.md](README.md) und 
   25–30 m breit, 4–6 m hoch). Dort wird die Bahn meist zuerst nass. Dazu kommen an der Längsseite
   mit der Anzeigetafel die Öffnung neben der Waldseite (etwa 1/6 der Länge, mit Vorhängen ganz
   zu schließen) und ein offener Streifen zwischen Wand und Dach über die ganze Länge.
+- **Vorhänge wirken:** Vor dem kleinen Vorhang an der Westseite wurde die Bahn im Vorjahr auch
+  von Westen her nass, seitdem nur noch gleichmäßig von Süden. Die Nässe beginnt also dort, wo
+  Außenluft hereinkommt. Das ist der beste Hinweis, dass ein Windschutz an der Südseite hilft.
 - **Lage zwischen Hang und Bach:** Hinter der Mauer an der Vorhangseite liegt das Gelände
   höher, auf der anderen Seite fließt der Bach in 2–5 m Abstand. Regen- und Hangwasser läuft also
   vom Hang unter der Platte hindurch zum Bach. Das macht Feuchte von unten nach starkem Regen
