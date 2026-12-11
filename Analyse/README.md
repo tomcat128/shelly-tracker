@@ -27,7 +27,7 @@ Rollsportanlage, Salesianerweg 12, Konstanz.
 | **HT1** (BLU H&T ZB) | in der Halle, am Musikpult | Temperatur, Luftfeuchte |
 | **WS90** (Wetterstation) | am Clubheim | Temperatur, Luftfeuchte, Taupunkt, Luftdruck, Wind (Geschwindigkeit, Böen, Richtung), Niederschlag, Helligkeit, UV |
 
-- **HT1 ab 04.09.2026:** Stundenwerte aus der Shelly Cloud, siehe [`../ht1/`](../ht1/).
+- **HT1 ab 04.09.2026:** Stundenwerte aus der Shelly Cloud, siehe [`history/ht1/`](../history/ht1/).
 - **Beide Geräte ab 23.11.2026:** Minutenwerte des Trackers, abrufbar über die Export-API.
 - **Lücken:** Die lokale Aufzeichnung hat bisher Lücken nachts und an Wochenenden.
 
