@@ -50,7 +50,7 @@ Kosten sind **grobe Richtwerte ohne Angebot** (Stand 2026, brutto). Die Fläche 
 | 1 | Bodentrockner (Radialgebläse) | 300–800 € | schneller trocken nach der Phase | bei Bedarf |
 | 1 | Vorhandene Drainage spülen, ggf. Kamera und Rückstauklappe | 300–1.500 € | nur bei Feuchte von unten | nach Folientest |
 | 2 | Offenen Streifen zwischen Wand und Dach abdecken (Netz/Platten) | 2.000–6.000 € | gering bis mittel, unsicher | nach dem Windschutz |
-| 2 | Windschutz/Vorhang an der Waldseite (Winterplane bis Rollvorhang) | 1.500–25.000 € | mittel, größter Hebel ohne Heizung | Provisorium diesen Winter |
+| 2 | Windschutz an der Waldseite: Winterplane bis Querträger mit Polycarbonat und 2 Vorhängen | 1.500–38.000 € | mittel, größter Hebel ohne Heizung | Provisorium diesen Winter |
 | 2 | Hydrophobierung des Betons | 4.000–12.000 € | unsicher | nur mit Probefläche |
 | 2 | Drainage an der Hangseite | 5.000–25.000 € | bei Feuchte von unten | nach Folientest |
 | 3 | Infrarot-Dunkelstrahler über der Bahn | 25.000–60.000 € + Betrieb | hoch | wenn viele nasse Tage |
@@ -133,7 +133,29 @@ feuchte Luft kommt. Die Stirnseite ist etwa 25–30 m breit, 4 m hoch an den Sei
 First höher, zusammen etwa 130–160 m². Weniger Außenluft heißt weniger Wasser, das am Boden
 ankommen kann; die Luft in der Halle gleicht sich dann eher an den Boden an.
 
-Skizze des Vorschlags (System B mit festem Giebeldreieck):
+**Bevorzugte Variante (Vorschlag aus dem Verein, 11.12.2026):** Quer zur Halle einen neuen
+Stahlträger auf der Höhe einziehen, an der die Dachträger zur Mitte hin ansteigen (Traufhöhe,
+ca. 4 m). Darüber das Giebeldreieck fest mit transparenten Platten schließen, darunter zwei große
+Vorhänge. Skizze: [Hallenbilder/skizze-quertraeger-plexiglas-vorhaenge.jpg](Hallenbilder/skizze-quertraeger-plexiglas-vorhaenge.jpg).
+
+- **Vorteile:** Das Dreieck bleibt hell und ist dauerhaft dicht. Der Träger ist eine gerade,
+  tragfähige Kante für die Laufschiene; die Vorhänge müssen nur das Rechteck darunter schließen.
+  Zwei Bahnen sind schnell auf- und zugezogen, die Überlappung in der Mitte ist zugleich Durchgang.
+- **Träger:** Er überspannt 25–30 m ohne Zwischenstütze und muss den Winddruck auf Platten und
+  Vorhänge aufnehmen, vor allem waagerecht. Das braucht einen kräftigen Träger oder einen
+  Fachwerkträger und einen Statiker. Er greift in das vorhandene Tragwerk ein (Anschluss an die
+  Stützen bzw. den Giebelrahmen), auch das muss die Statik prüfen.
+- **Platten:** Besser **Polycarbonat** (z. B. Stegplatten) als Plexiglas (Acryl): Polycarbonat
+  ist fast bruchfest (Bälle, Hagel, Äste), leichter und schwer entflammbar erhältlich. Fläche
+  bei 2 m Firsthöhe über der Traufe etwa 30 m².
+- **Vorhänge:** je etwa 13–15 m × 4 m. Sie brauchen unten Haken oder Ösen zum Abspannen, an den
+  Seiten und in der Mitte eine Überlappung (Klett oder Reißverschluss), damit der Wind sie nicht
+  aufbläht. Geöffnet liegen sie gebündelt an den Seiten der Öffnung.
+- **Grobe Kosten:** Träger mit Statik und Montage 8.000–20.000 €, Polycarbonat mit
+  Unterkonstruktion 3.000–6.000 €, zwei Vorhänge mit Laufschiene 6.000–12.000 €; zusammen etwa
+  17.000–38.000 €. Richtwerte ohne Angebot.
+
+Frühere Skizze mit sechs Bahnen und Netz im Giebeldreieck:
 [Hallenbilder/skizze-windschutz-suedseite.jpg](Hallenbilder/skizze-windschutz-suedseite.jpg)
 
 Mögliche Systeme (aus Stallbau und Reithallen bekannt):
