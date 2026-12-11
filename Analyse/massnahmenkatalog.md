@@ -197,6 +197,10 @@ Vorhänge. Skizze: [Hallenbilder/skizze-quertraeger-plexiglas-vorhaenge.jpg](Hal
   zu erwarten sind an kalten, windigen Tagen eher 1–3 Grad mehr als draußen (Schätzung, mit dem
   Provisorium und dem HT1 messbar). Das Polycarbonat im Südgiebel lässt zusätzlich etwas
   Wintersonne herein, soweit die Bäume sie nicht abschatten.
+  Gefühlt (Windchill): Bei 2 °C und 5 m/s Wind fühlt es sich wie etwa −2 °C an, bei 3 m/s wie
+  etwa −1 °C; ohne Wind wie 2 °C. Am meisten merken es Wartende, Trainer und Zuschauer und die
+  Bereiche nahe der Südseite. Beim Fahren selbst entsteht durch die eigene Geschwindigkeit
+  ohnehin Fahrtwind, dort ist der Unterschied kleiner.
 - **Wirkung auf die Nässe:** Mit weniger Luftaustausch kommt weniger feuchte Luft an den kalten
   Boden, das ist der Zweck. Gleichzeitig bleibt die Halle nach einer Kältephase etwas länger kalt.
   Weil die Menge an feuchter Luft der begrenzende Faktor ist, sollte der Nutzen überwiegen; sicher
