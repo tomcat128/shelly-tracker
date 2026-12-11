@@ -107,6 +107,9 @@ def test_warnsystem_cold_then_humid(tmp_path, fake):
         page = client.get("/warnsystem")
         assert page.status_code == 200 and "sehr wahrscheinlich nass" in page.text
         assert "Übermorgen" in page.text and "Nachmittag" in page.text and "ca. " in page.text
+        for dialog in ("dlg-now", "dlg-tomorrow", "dlg-dayafter"):
+            assert f'<dialog id="{dialog}"' in page.text and f'data-dialog="{dialog}"' in page.text
+        assert "Taupunkt − Boden" in page.text
         assert client.get("/warnsystem/", follow_redirects=False).status_code == 307
         client.get("/api/warnsystem")
         assert fake.calls == 1  # forecast is cached

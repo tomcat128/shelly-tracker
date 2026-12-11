@@ -2,7 +2,7 @@
 from __future__ import annotations
 
 import time
-from datetime import datetime
+from datetime import datetime, timedelta
 from html import escape
 
 from fastapi import APIRouter, HTTPException, Request, Response
@@ -46,10 +46,12 @@ def warnsystem_page(request: Request) -> HTMLResponse:
         body = (f'<section class="card"><h2>Keine Einschätzung möglich</h2>'
                 f'<p class="muted">{escape(s["reason"] or "")}</p></section>') + card
     else:
-        body = _now_card(s) + '<div class="days">' + _day_card("Heute", s["today"], "bis 22 Uhr") \
-            + _day_card("Morgen", s["tomorrow"], "8–22 Uhr", missing=_tomorrow_missing(s)) + "</div>" \
-            + _day_after_card(s.get("day_after")) + card + _hours_card(s["hours"])
-    return HTMLResponse(PAGE.format(body=body, explain=_explain(s), stand=stand, script=script))
+        days = _days(s, tz)
+        body = ('<div class="outlook">' + _now_card(s) + _tomorrow_card(s, days[1])
+                + _day_after_card(s, days[2]) + "</div>"
+                + _now_dialog(s, days[0]) + _tomorrow_dialog(s, days[1]) + _day_after_dialog(s, days[2])
+                + card + _hours_card(s["hours"][:36]))
+    return HTMLResponse(PAGE.format(body=body, explain=_explain(s), stand=stand, script=script, dialog_script=DIALOG_SCRIPT))
 
 
 # -- push notifications ----------------------------------------------------------------
@@ -311,67 +313,172 @@ def _clock(iso: str) -> str:
     return iso[11:16] + " Uhr"
 
 
-def _now_card(s: dict) -> str:
-    n = s["now"]
-    hall = n["hall"]
-    edge = ""
-    fp = n.get("forest_side_probability")
-    if fp is not None and fp >= max(0.2, n["probability"] + 0.15):
-        edge = (f'<p class="note">An der <b>Waldseite</b> wird die Bahn meist zuerst nass. Die Außenluft '
-                f'deutet dort auf <b>{_pct(fp)}</b>.</p>')
-    excess = hall["dewpoint_above_floor"]
-    excess_text = (f"{_num(excess)} K <b>über</b> dem Boden – Kondenswasser möglich" if excess > 0
-                   else f"{_num(-excess)} K unter dem Boden – kein Kondenswasser")
-    return f"""<section class="card now lvl-{n['level']}">
-    <h2>Jetzt</h2>
-    <div class="big"><span class="pct">{_pct(n['probability'])}</span>
-      <span class="badge">{escape(n['label'])}</span></div>
-    {edge}
-    <dl class="facts">
-      <div><dt>Luft in der Halle</dt><dd>{_num(hall['temperature'])} °C · {_num(hall['humidity'], 0)} %</dd></div>
-      <div><dt>Taupunkt</dt><dd>{_num(hall['dewpoint'])} °C</dd></div>
-      <div><dt>Boden (geschätzt)</dt><dd>{_num(hall['floor_estimate'])} °C</dd></div>
-      <div><dt>Taupunkt gegenüber Boden</dt><dd>{excess_text}</dd></div>
-    </dl>
-    <p class="muted small">Messwerte der Stunde ab {_clock(n['hour'])}</p>
-  </section>"""
-
-
-def _day_card(title: str, d: dict | None, hours: str, missing: str = "") -> str:
-    if d is None:
-        return (f'<section class="card day"><h2>{title} <span class="muted">{hours}</span></h2>'
-                f'<p class="muted">{escape(missing or "Keine Werte mehr für heute.")}</p></section>')
-    src = "gemessen" if d["measured"] else "Vorhersage"
-    return f"""<section class="card day lvl-{d['level']}">
-    <h2>{title} <span class="muted">{hours}</span></h2>
-    <div class="big"><span class="pct">{_pct(d['probability'])}</span>
-      <span class="badge">{escape(d['label'])}</span></div>
-    <p class="muted small">höchster Wert gegen {_clock(d['peak'])} ({src})</p>
-  </section>"""
-
-
 WEEKDAYS = ["Mo", "Di", "Mi", "Do", "Fr", "Sa", "So"]
 SHORT_LABELS = {"low": "trocken", "possible": "möglich", "likely": "wahrscheinlich", "high": "sehr wahrscheinlich"}
 
 
-def _day_after_card(t: dict | None) -> str:
+def _days(s: dict, tz) -> list[dict]:
+    """Local dates (today, tomorrow, day after) with their hourly values."""
+    out = []
+    first = datetime.fromisoformat(s["now"]["hour"]).date()
+    for k in range(3):
+        day = first + timedelta(days=k)
+        out.append({"date": day, "label": f"{WEEKDAYS[day.weekday()]}, {day.day:02d}.{day.month:02d}.",
+                    "hours": [h for h in s["hours"] if datetime.fromisoformat(h["hour"]).date() == day]})
+    return out
+
+
+def _open_attrs(dialog: str, title: str) -> str:
+    return (f'role="button" tabindex="0" data-dialog="{dialog}" '
+            f'aria-haspopup="dialog" aria-label="{escape(title)}: Datenbasis anzeigen"')
+
+
+def _now_card(s: dict) -> str:
+    n = s["now"]
+    excess = n["hall"]["dewpoint_above_floor"]
+    reason = (f"Taupunkt {_num(excess)} K <b>über</b> dem Boden" if excess > 0
+              else f"Taupunkt {_num(-excess)} K unter dem Boden")
+    t = s.get("today")
+    today = (f'Heute bis 22 Uhr: höchstens <b>{_pct(t["probability"])}</b> gegen {_clock(t["peak"])}'
+             if t else "Heute: keine Werte mehr bis 22 Uhr")
+    edge = ""
+    fp = n.get("forest_side_probability")
+    if fp is not None and fp >= max(0.2, n["probability"] + 0.15):
+        edge = f'<p class="note">Waldseite (Außenluft): <b>{_pct(fp)}</b> – dort wird es meist zuerst nass.</p>'
+    return f"""<section class="card day lvl-{n['level']}" {_open_attrs('dlg-now', 'Jetzt')}>
+    <h2>Jetzt <span class="muted">{_clock(n['hour'])}</span></h2>
+    <div class="pct">{_pct(n['probability'])}</div>
+    <span class="badge">{escape(n['label'])}</span>
+    <p class="small">{reason}</p>
+    <p class="small">{today}</p>
+    {edge}
+    <span class="more">Datenbasis ›</span>
+  </section>"""
+
+
+def _tomorrow_card(s: dict, day: dict) -> str:
+    d = s.get("tomorrow")
+    if d is None:
+        return (f'<section class="card day"><h2>Morgen <span class="muted">{day["label"]}</span></h2>'
+                f'<p class="muted">{escape(_tomorrow_missing(s))}</p></section>')
+    return f"""<section class="card day lvl-{d['level']}" {_open_attrs('dlg-tomorrow', 'Morgen')}>
+    <h2>Morgen <span class="muted">{day['label']} · 8–22 Uhr</span></h2>
+    <div class="pct">{_pct(d['probability'])}</div>
+    <span class="badge">{escape(d['label'])}</span>
+    <p class="small">höchster Wert gegen {_clock(d['peak'])} (Vorhersage)</p>
+    <span class="more">Datenbasis ›</span>
+  </section>"""
+
+
+def _day_after_card(s: dict, day: dict) -> str:
+    t = s.get("day_after")
+    if t is None:
+        return (f'<section class="card day"><h2>Übermorgen <span class="muted">{day["label"]}</span></h2>'
+                f'<p class="muted">{escape(_tomorrow_missing(s).replace("morgen", "übermorgen"))}</p></section>')
+    parts = "".join(
+        f"""<li class="lvl-{x['level']}" title="{escape(x['label'])}"><span class="dot"></span>
+        <span class="when">{x['from']}–{x['to']} Uhr</span><b>{_pct(x['probability'])}</b>
+        <span class="muted">{SHORT_LABELS[x['level']]}</span></li>"""
+        for x in t["parts"])
+    return f"""<section class="card day lvl-{t['level']}" {_open_attrs('dlg-dayafter', 'Übermorgen')}>
+    <h2>Übermorgen <span class="muted">{day['label']}</span></h2>
+    <ul class="parts">{parts}</ul>
+    <p class="small muted">unsicherer, auf 10 % gerundet</p>
+    <span class="more">Datenbasis ›</span>
+  </section>"""
+
+
+def _table(hours: list[dict], source: bool = False, groups=None) -> str:
+    """Hourly data basis. groups: [(from, to, title)] inserts a header row per block."""
+    if not hours:
+        return '<p class="muted">Keine Stundenwerte.</p>'
+    head = ("<tr><th>Uhr</th><th>Luft</th><th>Feuchte</th><th>Taupunkt</th><th>Boden*</th>"
+            "<th>Taupunkt − Boden</th><th>Wahrsch.</th>" + ("<th>Quelle</th>" if source else "") + "</tr>")
+    rows = []
+    for h in hours:
+        hour = int(h["hour"][11:13])
+        for g_from, _g_to, title in groups or []:
+            if hour == g_from:
+                rows.append(f'<tr class="group"><td colspan="{8 if source else 7}">{title}</td></tr>')
+        key = warn.level(h["probability"])[0]
+        excess = h["dewpoint_above_floor"]
+        rows.append(
+            f"<tr><td>{h['hour'][11:16]}</td><td class=num>{_num(h['temperature'])} °C</td>"
+            f"<td class=num>{_num(h['humidity'], 0)} %</td><td class=num>{_num(h['dewpoint'])} °C</td>"
+            f"<td class=num>{_num(h['floor_estimate'])} °C</td>"
+            f"<td class=\"num{' warm' if excess > 0 else ''}\">{_num(excess, sign=True)} K</td>"
+            f"<td class=\"num lvl-{key}\"><span class=dot></span>{_pct(h['probability'])}</td>"
+            + (f"<td>{'gemessen' if h['measured'] else 'Vorhersage'}</td>" if source else "") + "</tr>")
+    return f'<div class="table-wrap"><table>{head}{"".join(rows)}</table></div>'
+
+
+FOOTNOTE = ('<p class="muted small">* Boden = Mittel der Hallenluft der 48 Stunden davor (geschätzt, nicht '
+            'gemessen). Kondenswasser bildet sich, wenn der Taupunkt über dem Boden liegt; bei hoher '
+            'Luftfeuchte (ab etwa 90 %) bleibt es liegen.</p>')
+
+
+def _dialog(dialog_id: str, title: str, content: str) -> str:
+    return f"""<dialog id="{dialog_id}" aria-labelledby="{dialog_id}-title">
+    <div class="dlg-head"><h3 id="{dialog_id}-title">{title}</h3>
+      <form method="dialog"><button class="close" aria-label="Schließen">×</button></form></div>
+    <div class="dlg-body">{content}</div>
+  </dialog>"""
+
+
+def _forecast_note(s: dict) -> str:
+    c = s.get("forecast_correction") or {}
+    corr = ""
+    if c.get("hours_compared"):
+        corr = (f" Sie ist an die Halle angepasst: In den letzten 24 Stunden lag die Halle um "
+                f"{_num(c['temperature'], sign=True)} K (Luft) bzw. {_num(c['dewpoint'], sign=True)} K "
+                f"(Taupunkt) neben der Vorhersage ({c['hours_compared']} Stunden verglichen).")
+    return (f'<p>Grundlage ist die stündliche Wettervorhersage für Konstanz von Open-Meteo.{corr} '
+            f'Für die Bodenschätzung werden gemessene und vorhergesagte Hallenwerte verbunden.</p>')
+
+
+def _now_dialog(s: dict, day: dict) -> str:
+    n, hall = s["now"], s["now"]["hall"]
+    excess = hall["dewpoint_above_floor"]
+    edge = ""
+    if n.get("forest_side_probability") is not None:
+        edge = (f"<div><dt>Waldseite (Außenluft, Wetterstation)</dt>"
+                f"<dd>{_pct(n['forest_side_probability'])}</dd></div>")
+    facts = f"""<dl class="facts">
+      <div><dt>Luft in der Halle</dt><dd>{_num(hall['temperature'])} °C · {_num(hall['humidity'], 0)} %</dd></div>
+      <div><dt>Taupunkt</dt><dd>{_num(hall['dewpoint'])} °C</dd></div>
+      <div><dt>Boden (geschätzt)*</dt><dd>{_num(hall['floor_estimate'])} °C</dd></div>
+      <div><dt>Taupunkt − Boden</dt><dd>{_num(excess, sign=True)} K –
+        {'Kondenswasser möglich' if excess > 0 else 'kein Kondenswasser'}</dd></div>
+      {edge}
+    </dl>"""
+    rest = [h for h in day["hours"] if h["hour"] >= n["hour"] and int(h["hour"][11:13]) <= 22]
+    content = (f"<p>Messwerte des Hallensensors der Stunde ab {_clock(n['hour'])}:</p>{facts}"
+               f"<h4>Heute bis 22 Uhr</h4>{_table(rest, source=True)}{FOOTNOTE}")
+    return _dialog("dlg-now", f"Datenbasis: jetzt und heute <span class=\"muted\">{day['label']}</span>", content)
+
+
+def _tomorrow_dialog(s: dict, day: dict) -> str:
+    if s.get("tomorrow") is None:
+        return ""
+    hours = [h for h in day["hours"] if 8 <= int(h["hour"][11:13]) <= 22]
+    content = _forecast_note(s) + _table(hours) + FOOTNOTE
+    return _dialog("dlg-tomorrow", f"Datenbasis: morgen <span class=\"muted\">{day['label']}</span>", content)
+
+
+def _day_after_dialog(s: dict, day: dict) -> str:
+    t = s.get("day_after")
     if t is None:
         return ""
-    d = datetime.fromisoformat(t["day"])
-    day = f"{WEEKDAYS[d.weekday()]}, {d.day:02d}.{d.month:02d}."
-    parts = "".join(
-        f"""<div class="part lvl-{x['level']}"><div class="part-name">{x['name']}
-        <span class="muted">{x['from']}–{x['to']} Uhr</span></div>
-        <div class="part-pct">ca. {_pct(x['probability'])}</div>
-        <span class="badge" title="{escape(x['label'])}">{SHORT_LABELS[x['level']]}</span></div>"""
-        for x in t["parts"])
-    return f"""<section class="card dayafter lvl-{t['level']}">
-    <h2>Übermorgen <span class="muted">{day} · Vorhersage, unsicherer</span></h2>
-    <div class="parts">{parts}</div>
-    <p class="muted small">Zwei Tage im Voraus liegt die Wettervorhersage oft um 2 °C daneben – so viel
-      entscheidet über nass oder trocken. Die Werte sind deshalb auf 10 % gerundet. Weiter voraus gibt
-      es keine Einschätzung.</p>
-  </section>"""
+    groups = [(x["from"], x["to"], f"{x['name']} {x['from']}–{x['to']} Uhr · ca. {_pct(x['probability'])} "
+               f"({escape(x['label'])})") for x in t["parts"]]
+    last = t["parts"][-1]["to"]
+    hours = [h for h in day["hours"] if t["parts"][0]["from"] <= int(h["hour"][11:13]) < last]
+    content = (_forecast_note(s)
+               + "<p>Je Block zählt der höchste Stundenwert, auf 10 % gerundet. Zwei Tage im Voraus liegt "
+                 "die Vorhersage oft um 2 °C daneben – so viel entscheidet über nass oder trocken. Weiter "
+                 "voraus gibt es keine Einschätzung.</p>"
+               + _table(hours, groups=groups) + FOOTNOTE)
+    return _dialog("dlg-dayafter", f"Datenbasis: übermorgen <span class=\"muted\">{day['label']}</span>", content)
 
 
 def _tomorrow_missing(s: dict) -> str:
@@ -437,12 +544,29 @@ def _num(x: float, digits: int = 1, sign: bool = False) -> str:
     return text.replace("-", "−").replace(".", ",")
 
 
+DIALOG_SCRIPT = """<script>
+(() => {
+  document.querySelectorAll('[data-dialog]').forEach(card => {
+    const dlg = document.getElementById(card.dataset.dialog);
+    if (!dlg) return;
+    const open = () => dlg.showModal();
+    card.addEventListener('click', open);
+    card.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); open(); } });
+    dlg.addEventListener('click', e => { if (e.target === dlg) dlg.close(); });
+  });
+  // reload every 5 minutes, but not while a dialog is open
+  const reload = () => document.querySelector('dialog[open]') ? setTimeout(reload, 30000) : location.reload();
+  setTimeout(reload, 300000);
+})();
+</script>"""
+
+
 PAGE = """<!doctype html>
 <html lang="de">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="refresh" content="300">
+<noscript><meta http-equiv="refresh" content="300"></noscript>
 <title>Frühwarnung: Bahn nass?</title>
 <link rel="manifest" href="warnsystem.webmanifest">
 <meta name="theme-color" content="#1d2330">
@@ -464,7 +588,7 @@ PAGE = """<!doctype html>
   * {{ box-sizing: border-box; }}
   body {{ margin: 0; background: var(--bg); color: var(--text);
          font: 15px/1.5 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }}
-  main {{ max-width: 760px; margin: 0 auto; padding: 28px 16px; }}
+  main {{ max-width: 960px; margin: 0 auto; padding: 28px 16px; }}
   h1 {{ font-size: 22px; margin: 0 0 4px; }}
   h2 {{ font-size: 14px; margin: 0 0 10px; color: var(--muted); font-weight: 600;
         text-transform: uppercase; letter-spacing: .04em; }}
@@ -472,20 +596,44 @@ PAGE = """<!doctype html>
   .sub {{ color: var(--muted); margin: 0 0 20px; }}
   .card {{ background: var(--card); border: 1px solid var(--line); border-radius: 10px;
            padding: 16px 20px; margin-bottom: 14px; }}
-  .now {{ border-left: 6px solid var(--lvl); }}
-  .dayafter {{ border-top: 4px solid var(--lvl); }}
-  .parts {{ display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; }}
-  .part {{ border-left: 4px solid var(--lvl); padding: 2px 0 2px 10px; }}
-  .part-name {{ font-weight: 600; font-size: 14px; }}
-  .part-name .muted {{ font-weight: 400; font-size: 13px; display: block; }}
-  .part-pct {{ font-size: 24px; font-weight: 700; font-variant-numeric: tabular-nums; margin: 2px 0 4px; }}
-  .part .badge {{ font-size: 12px; padding: 2px 8px; white-space: nowrap; }}
-  @media (max-width: 560px) {{ .parts {{ grid-template-columns: 1fr; }}
-    .part {{ display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }}
-    .part-pct {{ margin: 0; font-size: 20px; }} }}
-  .days {{ display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }}
-  .days .card {{ margin-bottom: 14px; border-top: 4px solid var(--lvl, var(--line)); }}
-  @media (max-width: 560px) {{ .days {{ grid-template-columns: 1fr; gap: 0; }} }}
+  .outlook {{ display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-bottom: 14px; }}
+  .outlook .card {{ margin: 0; border-top: 4px solid var(--lvl, var(--line)); display: flex; flex-direction: column;
+                    align-items: flex-start; }}
+  .outlook .card[data-dialog] {{ cursor: pointer; transition: box-shadow .15s, transform .15s; }}
+  .outlook .card[data-dialog]:hover {{ box-shadow: 0 4px 14px rgba(16, 24, 40, .12); transform: translateY(-1px); }}
+  .outlook .card[data-dialog]:focus-visible {{ outline: 2px solid var(--link); outline-offset: 2px; }}
+  .outlook .pct {{ font-size: 38px; margin-bottom: 6px; }}
+  .outlook .small {{ margin: 8px 0 0; }}
+  .outlook .note {{ font-size: 13px; padding: 6px 10px; margin-top: 8px; }}
+  .more {{ margin-top: auto; padding-top: 12px; color: var(--link); font-size: 14px; }}
+  .parts {{ list-style: none; margin: 0; padding: 0; width: 100%; }}
+  .parts li {{ display: flex; align-items: center; gap: 6px; white-space: nowrap; padding: 4px 0; border-bottom: 1px solid var(--line);
+               font-variant-numeric: tabular-nums; font-size: 14px; }}
+  .parts li:last-child {{ border-bottom: 0; }}
+  .parts .when {{ min-width: 72px; color: var(--muted); }}
+  .parts b {{ min-width: 40px; }}
+  .parts .muted {{ font-size: 13px; }}
+  .dot {{ width: 10px; height: 10px; border-radius: 50%; background: var(--bar); flex: none; display: inline-block; }}
+  td .dot {{ margin-right: 6px; vertical-align: 0; }}
+  td.warm {{ font-weight: 600; }}
+  tr.group td {{ background: var(--bg); font-weight: 600; font-size: 13px; padding-left: 8px; }}
+  @media (max-width: 760px) {{ .outlook {{ grid-template-columns: 1fr; }} }}
+  dialog {{ width: min(760px, calc(100% - 24px)); max-height: calc(100% - 48px); padding: 0; border: 1px solid var(--line);
+            border-radius: 12px; background: var(--card); color: var(--text); box-shadow: 0 20px 50px rgba(0,0,0,.3); }}
+  dialog::backdrop {{ background: rgba(16, 24, 40, .5); }}
+  .dlg-head {{ display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 14px 20px;
+               border-bottom: 1px solid var(--line); position: sticky; top: 0; background: var(--card); }}
+  .dlg-head h3 {{ margin: 0; font-size: 17px; }}
+  .dlg-head .muted {{ font-weight: 400; }}
+  .dlg-head form {{ margin: 0; }}
+  .close {{ font: inherit; font-size: 26px; line-height: 1; border: 0; background: none; color: var(--muted);
+            cursor: pointer; padding: 0 6px; border-radius: 6px; }}
+  .close:focus {{ outline: none; }}
+  .close:focus-visible {{ outline: 2px solid var(--link); }}
+  .close:hover {{ color: var(--text); background: var(--bg); }}
+  .dlg-body {{ padding: 6px 20px 18px; }}
+  .dlg-body h4 {{ margin: 16px 0 4px; font-size: 15px; }}
+  .dlg-body p {{ margin: 10px 0; }}
   .lvl-low {{ --lvl: var(--low); --lvl-bg: var(--low-bg); --bar: var(--bar-low); }}
   .lvl-possible {{ --lvl: var(--possible); --lvl-bg: var(--possible-bg); --bar: var(--bar-possible); }}
   .lvl-likely {{ --lvl: var(--likely); --lvl-bg: var(--likely-bg); --bar: var(--bar-likely); }}
@@ -552,6 +700,7 @@ PAGE = """<!doctype html>
   <footer>Stand {stand} · aktualisiert sich alle 5 Minuten · Wettervorhersage:
     <a href="https://open-meteo.com/">Open-Meteo.com</a> (CC BY 4.0) · <a href="./">Shelly Tracker</a></footer>
 </main>
+{dialog_script}
 {script}
 </body>
 </html>

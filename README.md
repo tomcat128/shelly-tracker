@@ -197,8 +197,11 @@ für den Rest des Tages, für morgen (8–22 Uhr) und einen Stundenverlauf. Für
 die Wahrscheinlichkeit getrennt für 8–11, 11–14, 14–17 und 17–20 Uhr, gerundet auf 10 %. Zwei Tage
 im Voraus liegt die Vorhersage von Temperatur und Taupunkt oft um 2 K daneben, und das ist etwa der
 Abstand, der über nass oder trocken entscheidet. Weiter voraus gibt es keine Einschätzung.
-Dieselben Werte liefert
-`GET /api/warnsystem` als JSON. Beides ist öffentlich, auch wenn `API_TOKEN` oder `PAGE_PIN`
+Jetzt, morgen und übermorgen stehen als drei Karten nebeneinander. Ein Klick auf eine Karte öffnet
+die Datenbasis in einem Dialog: Stundenwerte von Luft, Feuchte, Taupunkt, geschätztem Boden und
+Wahrscheinlichkeit (für jetzt zusätzlich die aktuellen Messwerte, für morgen und übermorgen die
+Anpassung der Vorhersage an die Halle). Dieselben Werte liefert
+`GET /api/warnsystem` als JSON (Stundenwerte bis übermorgen). Beides ist öffentlich, auch wenn `API_TOKEN` oder `PAGE_PIN`
 gesetzt sind.
 
 - **Modell** (`app/warn.py`):

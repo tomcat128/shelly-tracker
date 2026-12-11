@@ -312,10 +312,12 @@ def summary(a: Assessment, tz: ZoneInfo) -> dict:
     out["tomorrow"] = block(day_max(future, today + timedelta(days=1), tz),
                             (today + timedelta(days=1)).isoformat()) if a.forecast_ok else None
     out["day_after"] = day_parts(future, today + timedelta(days=2), tz) if a.forecast_ok else None
+    last_day = today + timedelta(days=2)  # nothing beyond the day after tomorrow
     out["hours"] = [{"hour": local(h.ts), "probability": round(h.p, 3), "measured": h.measured,
-                     "temperature": round(h.t, 1), "humidity": round(h.rh, 1),
-                     "dewpoint_above_floor": round(h.excess, 1)}
-                    for h in a.hours if h.p is not None and h.ts <= a.measured_at + timedelta(hours=36)]
+                     "temperature": round(h.t, 1), "humidity": round(h.rh, 1), "dewpoint": round(h.td, 1),
+                     "floor_estimate": round(h.floor, 1), "dewpoint_above_floor": round(h.excess, 1)}
+                    for h in a.hours if h.p is not None
+                    and h.ts.replace(tzinfo=timezone.utc).astimezone(tz).date() <= last_day]
     out["forecast_correction"] = {"temperature": round(a.bias[0], 1), "dewpoint": round(a.bias[1], 1),
                                   "hours_compared": a.bias[2]} if a.forecast_ok else None
     return out
