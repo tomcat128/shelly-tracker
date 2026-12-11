@@ -48,7 +48,7 @@ class FakeForecast:
             return httpx.Response(503, text="down")
         start = utcnow().replace(minute=0, second=0, microsecond=0) - timedelta(hours=48)
         times, t, rh, td = [], [], [], []
-        for k in range(48 + 72):
+        for k in range(48 + 96):
             ts = start + timedelta(hours=k)
             times.append(ts.strftime("%Y-%m-%dT%H:%M"))
             warm = k > 48 + 20  # tomorrow: mild and humid air after the cold days
@@ -98,9 +98,11 @@ def test_warnsystem_cold_then_humid(tmp_path, fake):
         assert now["forest_side_probability"] > 0.8
         assert data["tomorrow"]["probability"] > 0.5  # forecast: mild and humid after cold days
         assert data["tomorrow"]["measured"] is False
+        assert data["day_after"]["trend"] == "elevated" and "probability" not in data["day_after"]
         assert data["hours"][0]["measured"] is True and data["hours"][-1]["measured"] is False
         page = client.get("/warnsystem")
         assert page.status_code == 200 and "sehr wahrscheinlich nass" in page.text
+        assert "Übermorgen" in page.text and "erhöhtes Risiko" in page.text
         assert client.get("/warnsystem/", follow_redirects=False).status_code == 307
         client.get("/api/warnsystem")
         assert fake.calls == 1  # forecast is cached
@@ -114,7 +116,7 @@ def test_warnsystem_dry_and_without_forecast(tmp_path):
         data = client.get("/api/warnsystem").json()
         assert data["available"] and not data["forecast"]
         assert data["now"]["probability"] < 0.05 and data["now"]["level"] == "low"
-        assert data["tomorrow"] is None and data["forecast_error"]
+        assert data["tomorrow"] is None and data["day_after"] is None and data["forecast_error"]
         page = client.get("/warnsystem")
         assert page.status_code == 200 and "Wettervorhersage gerade nicht erreichbar" in page.text
 

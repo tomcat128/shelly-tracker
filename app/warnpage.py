@@ -24,8 +24,8 @@ def _summary(request: Request) -> dict:
 
 @router.get("/api/warnsystem", tags=["warnsystem"])
 def warnsystem_json(request: Request) -> dict:
-    """How likely the track is wet from condensation: now, today and tomorrow, plus hourly
-    values (measured and forecast). Public, like the page."""
+    """How likely the track is wet from condensation: now, today and tomorrow, a coarse trend
+    for the day after tomorrow, plus hourly values (measured and forecast). Public, like the page."""
     return _summary(request)
 
 
@@ -47,7 +47,7 @@ def warnsystem_page(request: Request) -> HTMLResponse:
     else:
         body = _now_card(s) + '<div class="days">' + _day_card("Heute", s["today"], "bis 22 Uhr") \
             + _day_card("Morgen", s["tomorrow"], "8–22 Uhr", missing=_tomorrow_missing(s)) + "</div>" \
-            + card + _hours_card(s["hours"])
+            + _trend_card(s.get("day_after")) + card + _hours_card(s["hours"])
     return HTMLResponse(PAGE.format(body=body, explain=_explain(s), stand=stand, script=script))
 
 
@@ -341,6 +341,28 @@ def _day_card(title: str, d: dict | None, hours: str, missing: str = "") -> str:
   </section>"""
 
 
+WEEKDAYS = ["Mo", "Di", "Mi", "Do", "Fr", "Sa", "So"]
+
+
+def _trend_card(t: dict | None) -> str:
+    if t is None:
+        return ""
+    d = datetime.fromisoformat(t["day"])
+    day = f"{WEEKDAYS[d.weekday()]}, {d.day:02d}.{d.month:02d}."
+    lvl = "possible" if t["trend"] == "elevated" else "low"
+    hour = int(t["peak"][11:13])
+    part = "vormittags" if hour < 12 else "nachmittags" if hour < 17 else "abends"
+    hint = (f"Die Vorhersage deutet auf Kondenswasser hin, am ehesten {part}. "
+            "Morgen genauer nachsehen." if t["trend"] == "elevated"
+            else "Nach der Vorhersage kein Anzeichen für eine nasse Bahn.")
+    return f"""<section class="card trend lvl-{lvl}">
+    <h2>Übermorgen <span class="muted">{day} · nur Tendenz</span></h2>
+    <p class="trend-line"><span class="badge">{escape(t['label'])}</span> <span>{escape(hint)}</span></p>
+    <p class="muted small">Zwei Tage im Voraus ist die Wettervorhersage zu ungenau für eine Prozentzahl.
+      Weiter voraus gibt es keine Einschätzung.</p>
+  </section>"""
+
+
 def _tomorrow_missing(s: dict) -> str:
     if not s["forecast"]:
         return "Wettervorhersage gerade nicht erreichbar."
@@ -440,6 +462,8 @@ PAGE = """<!doctype html>
   .card {{ background: var(--card); border: 1px solid var(--line); border-radius: 10px;
            padding: 16px 20px; margin-bottom: 14px; }}
   .now {{ border-left: 6px solid var(--lvl); }}
+  .trend {{ border-left: 4px solid var(--lvl); padding-top: 12px; padding-bottom: 12px; }}
+  .trend-line {{ display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin: 0; }}
   .days {{ display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }}
   .days .card {{ margin-bottom: 14px; border-top: 4px solid var(--lvl, var(--line)); }}
   @media (max-width: 560px) {{ .days {{ grid-template-columns: 1fr; gap: 0; }} }}
