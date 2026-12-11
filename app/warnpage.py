@@ -200,16 +200,18 @@ def manifest() -> Response:
 
 PUSH_CARD = """<section class="card push" id="push">
     <h2>Benachrichtigung</h2>
-    <label class="check"><input type="checkbox" id="push-on" disabled>
-      <span>Melden, wenn die Bahn heute nass werden könnte</span></label>
-    <label class="level">ab
-      <select id="push-level">
-        <option value="possible">möglicherweise nass (ab 20 %)</option>
-        <option value="likely">wahrscheinlich nass (ab 50 %)</option>
-        <option value="high">sehr wahrscheinlich nass (ab 80 %)</option>
-      </select></label>
-    <button type="button" id="push-test" hidden>Testmeldung senden</button>
+    <p class="push-lead">Meldung aufs Handy oder den Rechner, wenn die Bahn heute nass werden könnte.</p>
+    <div class="push-row">
+      <button type="button" class="primary" id="push-btn">Meldungen abonnieren</button>
+      <label class="level">ab
+        <select id="push-level">
+          <option value="possible">möglicherweise nass (ab 20 %)</option>
+          <option value="likely">wahrscheinlich nass (ab 50 %)</option>
+          <option value="high">sehr wahrscheinlich nass (ab 80 %)</option>
+        </select></label>
+    </div>
     <p class="push-msg" id="push-msg" role="status" aria-live="polite"></p>
+    <button type="button" class="link" id="push-test" hidden>Testmeldung senden</button>
     <p class="muted small">Die Meldung kommt, sobald die Einschätzung für heute (jetzt oder später am Tag)
       die gewählte Stufe erreicht oder weiter steigt: höchstens einmal je Stufe und Tag, nicht zwischen 22 und
       7 Uhr. Gilt für dieses Gerät und diesen Browser. Auf dem iPhone/iPad nur, wenn die Seite über
@@ -218,17 +220,16 @@ PUSH_CARD = """<section class="card push" id="push">
 
 PUSH_SCRIPT = r"""<script>
 (() => {
-  const box = document.getElementById('push-on'), sel = document.getElementById('push-level');
+  const btn = document.getElementById('push-btn'), sel = document.getElementById('push-level');
   const test = document.getElementById('push-test'), msg = document.getElementById('push-msg');
-  if (!box) return;
+  if (!btn) return;
   const say = (text, bad) => { msg.textContent = text; msg.classList.toggle('bad', !!bad); };
   const ios = /iPad|iPhone|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
-  if (!('serviceWorker' in navigator) || !('PushManager' in window) || !('Notification' in window)) {
-    say(ios ? 'Auf dem iPhone/iPad: Seite über „Teilen → Zum Home-Bildschirm“ hinzufügen und von dort öffnen, dann hier den Haken setzen.'
-            : 'Dieser Browser unterstützt keine Benachrichtigungen.', true);
-    sel.disabled = true;
-    return;
-  }
+  const supported = 'serviceWorker' in navigator && 'PushManager' in window && 'Notification' in window && window.isSecureContext;
+  const unsupportedText = ios
+    ? 'Auf dem iPhone/iPad geht das nur als App vom Home-Bildschirm: in Safari unten auf „Teilen“ tippen, „Zum Home-Bildschirm“ wählen, die Seite dort öffnen und dann hier abonnieren.'
+    : 'Dieser Browser kann keine Benachrichtigungen empfangen. Bitte Chrome, Edge, Firefox oder Safari verwenden (kein privates Fenster).';
+  let active = false;
   sel.value = localStorage.getItem('warnsystem-level') || 'possible';
   const post = (path, data) => fetch('api/warnsystem/push/' + path, {method: 'POST',
     headers: {'Content-Type': 'application/json'}, body: JSON.stringify(data)}).then(async r => {
@@ -238,19 +239,22 @@ PUSH_SCRIPT = r"""<script>
     });
   const b64 = s => { const p = (s + '='.repeat((4 - s.length % 4) % 4)).replace(/-/g, '+').replace(/_/g, '/');
     return Uint8Array.from(atob(p), c => c.charCodeAt(0)); };
-  const reg = () => navigator.serviceWorker.register('warnsystem-sw.js').then(() => navigator.serviceWorker.ready);
   const current = async () => { const r = await navigator.serviceWorker.getRegistration();
     return r ? r.pushManager.getSubscription() : null; };
   const levelText = () => sel.options[sel.selectedIndex].text.replace(/ \(.*/, '');
-  const show = on => { box.checked = on; test.hidden = !on;
-    say(on ? 'Aktiv: Meldung ab „' + levelText() + '“.' : ''); };
+  const show = on => {
+    active = on; btn.textContent = on ? 'Meldungen abbestellen' : 'Meldungen abonnieren';
+    btn.classList.toggle('primary', !on); test.hidden = !on;
+    say(on ? '✓ Abonniert: Meldung ab „' + levelText() + '“.' : '');
+  };
 
   async function subscribe() {
     const perm = await Notification.requestPermission();
-    if (perm !== 'granted') throw new Error('Benachrichtigungen sind für diese Seite blockiert. Bitte in den Browser-Einstellungen erlauben.');
+    if (perm !== 'granted') throw new Error('Benachrichtigungen sind für diese Seite blockiert. Bitte in den Einstellungen des Browsers für shelly.konstanzer-rec.de erlauben.');
     const info = await fetch('api/warnsystem/push').then(r => r.json());
     if (!info.enabled) throw new Error('Benachrichtigungen sind auf dem Server abgeschaltet.');
-    const r = await reg();
+    await navigator.serviceWorker.register('warnsystem-sw.js');
+    const r = await navigator.serviceWorker.ready;
     let sub = await r.pushManager.getSubscription();
     if (!sub) sub = await r.pushManager.subscribe({userVisibleOnly: true, applicationServerKey: b64(info.public_key)});
     await post('subscribe', Object.assign(sub.toJSON(), {level: sel.value}));
@@ -260,15 +264,18 @@ PUSH_SCRIPT = r"""<script>
     if (sub) { await post('unsubscribe', {endpoint: sub.endpoint}).catch(() => {}); await sub.unsubscribe(); }
   }
 
-  box.addEventListener('change', async () => {
-    box.disabled = true;
-    try { if (box.checked) { await subscribe(); show(true); } else { await unsubscribe(); show(false); } }
-    catch (e) { show(false); say(e.message, true); }
-    box.disabled = false;
+  btn.addEventListener('click', async () => {
+    if (!supported) { say(unsupportedText, true); return; }
+    btn.disabled = true;
+    try {
+      if (active) { await unsubscribe(); show(false); say('Abbestellt. Es kommen keine Meldungen mehr.'); }
+      else { say('Einen Moment …'); await subscribe(); show(true); }
+    } catch (e) { say(e.message, true); }
+    btn.disabled = false;
   });
   sel.addEventListener('change', async () => {
     localStorage.setItem('warnsystem-level', sel.value);
-    if (!box.checked) return;
+    if (!active) return;
     try { await subscribe(); show(true); } catch (e) { say(e.message, true); }
   });
   test.addEventListener('click', async () => {
@@ -279,16 +286,17 @@ PUSH_SCRIPT = r"""<script>
     setTimeout(() => { test.disabled = false; }, 3000);
   });
 
+  if (!supported) { if (ios) say(unsupportedText); return; }
   (async () => {
     try {
       const sub = await current();
       if (sub && Notification.permission === 'granted') {
         const st = await post('status', {endpoint: sub.endpoint});
-        if (st.subscribed) { sel.value = st.level; show(true); }
-        else { await post('subscribe', Object.assign(sub.toJSON(), {level: sel.value})); show(true); }
+        if (st.subscribed) sel.value = st.level;
+        else await post('subscribe', Object.assign(sub.toJSON(), {level: sel.value}));
+        show(true);
       }
     } catch (e) { say(e.message, true); }
-    box.disabled = false;
   })();
 })();
 </script>"""
@@ -518,14 +526,18 @@ PAGE = """<!doctype html>
   a {{ color: var(--link); text-decoration: none; }}
   a:hover {{ text-decoration: underline; }}
   footer {{ color: var(--muted); font-size: 13px; margin-top: 20px; }}
-  .push label {{ display: flex; align-items: center; gap: 8px; }}
-  .push .check {{ font-weight: 600; cursor: pointer; }}
-  .push .check input {{ width: 20px; height: 20px; margin: 0; accent-color: var(--link); }}
-  .push .level {{ margin: 10px 0 0 28px; color: var(--muted); font-size: 14px; flex-wrap: wrap; }}
-  .push select, .push button {{ font: inherit; font-size: 14px; color: var(--text); background: var(--card);
-           border: 1px solid var(--line); border-radius: 6px; padding: 4px 8px; }}
-  .push button {{ margin: 10px 0 0 28px; cursor: pointer; color: var(--link); }}
-  .push-msg {{ margin: 10px 0 0 28px; font-size: 14px; }}
+  .push-lead {{ margin: 0 0 12px; }}
+  .push-row {{ display: flex; align-items: center; gap: 10px 16px; flex-wrap: wrap; }}
+  .push .level {{ display: flex; align-items: center; gap: 8px; color: var(--muted); font-size: 14px; }}
+  .push select {{ font: inherit; font-size: 14px; color: var(--text); background: var(--card);
+           border: 1px solid var(--line); border-radius: 6px; padding: 6px 8px; }}
+  .push button {{ font: inherit; font-weight: 600; font-size: 15px; cursor: pointer; border-radius: 8px;
+           padding: 10px 18px; border: 1px solid var(--line); background: var(--card); color: var(--text); }}
+  .push button.primary {{ background: var(--link); border-color: var(--link); color: #fff; }}
+  .push button:disabled {{ opacity: .6; cursor: wait; }}
+  .push button.link {{ border: 0; padding: 0; background: none; color: var(--link); font-weight: 400;
+           font-size: 14px; margin-top: 8px; }}
+  .push-msg {{ margin: 12px 0 0; font-size: 14px; }}
   .push-msg:empty {{ display: none; }}
   .push-msg.bad {{ color: var(--likely); }}
 </style>

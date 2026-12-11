@@ -215,7 +215,7 @@ gesetzt sind.
 
 ### Benachrichtigungen
 
-Auf `/warnsystem` kann man mit einem Haken Benachrichtigungen abonnieren (Web-Push, ohne App und
+Auf `/warnsystem` kann man mit dem Knopf „Meldungen abonnieren“ Benachrichtigungen abonnieren und dort auch wieder abbestellen (Web-Push, ohne App und
 ohne Anmeldung). Man wählt die Stufe: ab „möglicherweise nass“ (20 %), „wahrscheinlich nass“ (50 %)
 oder „sehr wahrscheinlich nass“ (80 %).
 

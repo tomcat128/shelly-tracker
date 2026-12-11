@@ -125,7 +125,7 @@ def test_subscribe_and_notify_once_per_level(tmp_path, service):
         assert not client.post("/api/warnsystem/push/status", json={"endpoint": ENDPOINT}).json()["subscribed"]
 
         page = client.get("/warnsystem").text
-        assert 'id="push-on"' in page and "warnsystem.webmanifest" in page
+        assert 'id="push-btn"' in page and "Meldungen abonnieren" in page and "warnsystem.webmanifest" in page
         sw = client.get("/warnsystem-sw.js")
         assert sw.status_code == 200 and "showNotification" in sw.text
         assert client.get("/warnsystem.webmanifest").json()["display"] == "standalone"
@@ -166,7 +166,7 @@ def test_push_disabled(tmp_path, service):
     with TestClient(app) as client:
         assert client.get("/api/warnsystem/push").json()["enabled"] is False
         assert client.post("/api/warnsystem/push/subscribe", json=Browser().subscription()).status_code == 404
-        assert 'id="push-on"' not in client.get("/warnsystem").text
+        assert 'id="push-btn"' not in client.get("/warnsystem").text
 
 
 def test_quiet_hours(monkeypatch):
