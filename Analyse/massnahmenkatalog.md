@@ -171,7 +171,7 @@ ca. 4 m). Darüber das Giebeldreieck fest mit transparenten Platten schließen, 
     Arbeit, dafür eine Schwelle, unter der kein Wind durchzieht.
   - **Eigenleistung:** gut möglich, z. B. als Arbeitseinsatz: 3–4 Personen schaffen 7 Punkte an
     1–2 Tagen. Material je Punkt etwa 80–150 € (Beton, Schalrohr, Anker), zusammen mit Seil und
-    Spannschlössern grob **1.000–1.800 €** plus Gerätemiete. Vorher mit dem Eigentümer klären.
+    Spannschlössern grob **1.000–1.800 €** plus Gerätemiete.
 - **Schätzung ohne Vorhänge** (Querträger, Polycarbonat im Giebeldreieck, Steckpfosten),
   Richtwerte ohne Angebot:
 
@@ -314,8 +314,7 @@ Mögliche Systeme (aus Stallbau und Reithallen bekannt):
   um eine dichte Halle.
 - **Licht:** Transparente Streifen in der Plane, wie beim kleinen Vorhang an der Hangseite.
 - **Durchgang und Rettungsweg:** Eine Tür in der Plane (Reißverschluss oder überlappende Bahnen)
-  für Zugang zum Kiesplatz; Brandschutz und Rettungswege mit der Gemeinde bzw. dem Eigentümer
-  klären.
+  für Zugang zum Kiesplatz; Brandschutz und Rettungswege mit dem Baurechtsamt klären.
 - **Anbieter:** Hersteller von Wind- und Wetterschutz für Ställe und Reithallen bieten
   Rollvorhänge mit Kurbel oder Funkmotor und Schiebevorhänge aus Plane oder Netz an, z. B.
   Siepmann ([Rollvorhang mit Seil](https://www.siepmann.net/download/651800/Rollvorhang%20mit%20Seil.pdf),
@@ -417,7 +416,8 @@ Angebote auf Grundlage der Statik einholen (je 2–3 Firmen).
 
 | # | Wer | Aufgabe | Hinweis |
 |---|---|---|---|
-| 1 | **Eigentümer der Halle** | Zustimmung zum Umbau | vor allem anderen |
+| 1 | **Verein (Eigentümer der Halle)** | Beschluss im Vorstand, je nach Satzung und Höhe der Kosten auch in der Mitgliederversammlung | vor den Aufträgen |
+| 1a | **Sportförderung** (Sportbund, Stadt Konstanz) | Zuschuss für den Vereinssportstättenbau prüfen | **Antrag in der Regel vor der Auftragsvergabe**, sonst entfällt die Förderung |
 | 2 | **Baurechtsamt Konstanz** | Ist der Umbau genehmigungspflichtig? Brandschutz, Rettungswege | formlose Anfrage oder Bauvoranfrage |
 | 3 | **Tragwerksplaner (Statiker)** | Querträger, Hänger und Windverband bzw. Pfosten, Anker; Prüfung von Giebelrahmen und 1. Binder; Varianten vergleichen | Grundlage aller Angebote |
 | 4 | **Architekt oder Bauingenieur** (bauvorlageberechtigt) | Bauantrag und Brandschutznachweis | nur wenn das Amt einen Antrag verlangt; oft macht das der Statiker mit |
@@ -454,7 +454,8 @@ zur Seite schiebbar) und der Hinweis auf die Windrichtung (Süd bis Südwest).
 - Maße des kleinen Vorhangs an der Hangseite (für den Preis je m²)
 
 - Gibt es einen Gasanschluss, und welche Stromleistung ist in der Halle verfügbar?
-- Wem gehört die Halle (Stadt, Verein)? Wer genehmigt Umbauten an Seitenwänden und Dach?
+- Die Halle gehört dem Verein. Gehört ihm auch das Grundstück, oder ist es gepachtet (dann
+  Bedingungen des Pachtvertrags prüfen)? Genehmigungen: Baurechtsamt Konstanz.
 - Woraus besteht die Oberfläche genau (Beton blank, beschichtet, versiegelt)? Der Tropfentest gibt
   einen ersten Hinweis; Bauunterlagen oder die Firma der letzten Sanierung wissen es genau.
 - Gibt es an der Hangseite bereits eine Drainage oder Rinne? Wohin entwässert das Fallrohr an der

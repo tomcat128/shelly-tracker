@@ -8,6 +8,7 @@ stammen vom DWD, Station Konstanz (`daten/`, Quelle: Deutscher Wetterdienst).
 ## Standort
 
 Rollsportanlage, Salesianerweg 12, Konstanz.
+Die Halle gehört dem Verein (Konstanzer Rollsport, KREC).
 
 ## Halle
 
