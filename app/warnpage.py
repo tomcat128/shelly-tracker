@@ -660,6 +660,43 @@ PAGE = """<!doctype html>
            border: 1px solid var(--line); border-radius: 8px; padding: 6px 10px; }}
   .pick button {{ cursor: pointer; }}
   .navs {{ display: flex; gap: 14px; margin-left: auto; }}
+  .pick-label {{ font-weight: 600; }}
+  details.cal {{ position: relative; }}
+  details.cal summary {{ list-style: none; cursor: pointer; display: inline-flex; align-items: center; gap: 8px;
+           font-size: 15px; font-weight: 600; border: 1px solid var(--line); border-radius: 8px; padding: 6px 12px;
+           background: var(--card); }}
+  details.cal summary::-webkit-details-marker {{ display: none; }}
+  details.cal summary::after {{ content: "▾"; color: var(--muted); font-weight: 400; }}
+  details.cal[open] summary {{ border-color: var(--link); }}
+  .cal-icon {{ width: 14px; height: 13px; border: 2px solid var(--muted); border-top-width: 4px; border-radius: 3px; }}
+  .cal-pop {{ position: absolute; z-index: 20; top: calc(100% + 6px); left: 0; width: 292px; background: var(--card);
+           border: 1px solid var(--line); border-radius: 12px; padding: 12px; box-shadow: 0 8px 28px rgba(16,24,40,.18);
+           max-height: 70vh; overflow-y: auto; }}
+  .cal-month + .cal-month {{ margin-top: 14px; }}
+  .cal-month[hidden] {{ display: none; }}
+  .cal-head {{ display: flex; align-items: center; justify-content: space-between; margin-bottom: 8px; }}
+  .cal-step {{ font: inherit; font-size: 18px; line-height: 1; width: 32px; height: 32px; border-radius: 8px;
+           border: 1px solid var(--line); background: var(--card); color: var(--text); cursor: pointer;
+           display: inline-flex; align-items: center; justify-content: center; }}
+  .cal-step.off {{ color: var(--line); cursor: default; }}
+  details.cal:not(.js) .cal-step {{ visibility: hidden; }}
+  .cal-grid {{ display: grid; grid-template-columns: repeat(7, 1fr); gap: 3px; }}
+  .cal-wd {{ text-align: center; font-size: 12px; color: var(--muted); padding: 2px 0 4px; }}
+  .cal-day {{ position: relative; display: flex; align-items: center; justify-content: center; height: 34px;
+           border-radius: 8px; font-size: 14px; font-weight: 600; color: var(--text); background: var(--bg);
+           border: 1px solid var(--line); }}
+  a.cal-day:hover {{ text-decoration: none; border-color: var(--link); color: var(--link); }}
+  .cal-day.on {{ background: var(--link); border-color: var(--link); color: #fff; }}
+  .cal-day.off {{ color: var(--muted); font-weight: 400; border-color: transparent; cursor: not-allowed;
+           text-decoration: line-through; opacity: .7;
+           background: repeating-linear-gradient(135deg, transparent 0 4px, var(--line) 4px 5px); }}
+  .cal-day.obs::after {{ content: ""; position: absolute; bottom: 3px; left: 50%; width: 6px; height: 6px;
+           margin-left: -3px; border-radius: 50%; background: var(--lvl); }}
+  .cal-day.on.obs::after {{ background: #fff; }}
+  .cal-legend {{ display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin: 12px 0 0; font-size: 12px;
+           color: var(--muted); }}
+  .cal-legend > span {{ display: inline-flex; align-items: center; gap: 5px; margin-right: 8px; }}
+  .cal-day.sample {{ display: inline-flex; width: 30px; height: 28px; font-size: 12px; }}
   .nav.off {{ color: var(--muted); opacity: .5; }}
   .chips {{ display: flex; flex-wrap: wrap; align-items: center; gap: 6px 8px; margin-top: 12px; }}
   .chip {{ display: inline-flex; align-items: center; gap: 6px; padding: 3px 10px; border-radius: 999px;
@@ -670,6 +707,7 @@ PAGE = """<!doctype html>
            border-bottom: 0; padding-top: 0; }}
   table.archive tr.night td {{ color: var(--muted); }}
   table.archive {{ font-size: 13px; }}
+  table.archive td.dwd {{ font-style: italic; color: var(--muted); }}
   table.archive th, table.archive td {{ padding-right: 8px; }}
   table.archive td:nth-child(8), table.archive th:nth-child(8) {{ border-left: 1px solid var(--line); padding-left: 10px; }}
   table.archive tr.groups th:nth-child(3) {{ border-left: 1px solid var(--line); padding-left: 10px; }}

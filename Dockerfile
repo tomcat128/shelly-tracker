@@ -10,8 +10,10 @@ COPY requirements.txt .
 RUN pip install --no-cache-dir -r requirements.txt
 
 COPY app ./app
-# reported wet/dry days, shown on /warnsystem/archiv
+# for /warnsystem/archiv: reported wet/dry days, HT1 cloud history (04.09.-23.11.2026), DWD rain
 COPY Analyse/beobachtungen.csv ./Analyse/beobachtungen.csv
+COPY history/ht1/ht1-stundenwerte-2026-09-04_2026-11-23.csv ./history/ht1/
+COPY Analyse/daten/dwd-konstanz-2712-niederschlag-stunde.csv ./Analyse/daten/
 COPY docker-entrypoint.sh /usr/local/bin/docker-entrypoint.sh
 
 RUN useradd --uid 1000 --create-home shelly \

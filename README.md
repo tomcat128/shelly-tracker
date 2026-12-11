@@ -188,6 +188,7 @@ Wenn die App aus dem Internet erreichbar ist, gehört sie hinter einen Reverse-P
 | `WARN_FORECAST` | `true` | Frühwarnsystem: Wettervorhersage abrufen |
 | `WARN_PUSH` | `true` | Frühwarnsystem: Benachrichtigungen (Web-Push) anbieten |
 | `OBSERVATIONS_FILE` | `Analyse/beobachtungen.csv` | Archiv: Datei mit den gemeldeten Tagen |
+| `HALL_HISTORY_FILE` | `history/ht1/ht1-stundenwerte-…csv` | Archiv: ältere HT1-Stundenwerte, beim Start übernommen; leer = aus |
 | `WARN_PUSH_SUBJECT` | leer | Kontakt für die Push-Dienste (`https://…` oder `mailto:…`); leer = Adresse von `/warnsystem` |
 
 ## Frühwarnsystem: Ist die Bahn nass? (`/warnsystem`)
@@ -219,11 +220,19 @@ gesetzt sind.
 
 ### Archiv (`/warnsystem/archiv`)
 
-Vergangene Tage ab dem 23.11.2026: Über einen Kalender (oder Vortag/Folgetag) wählt man einen Tag
+Vergangene Tage ab dem 04.09.2026: Über einen Kalender (oder Vortag/Folgetag) wählt man einen Tag
 und sieht pro Stunde die Werte des Hallensensors mit dem Modell (Taupunkt, geschätzter Boden,
 Wahrscheinlichkeit) neben der Wetterstation WS90 (Luft, Taupunkt, Waldseite, Regen, Wind). Oben
 stehen die Beobachtung des Tages, der höchste Wert des Modells und der Regen am Tag.
 
+- **Kalender:** Nur Tage mit Messwerten der Halle sind auswählbar, die übrigen sind schraffiert und
+  durchgestrichen. Gemeldete Tage tragen einen farbigen Punkt. Ein Tag ohne Werte in der Adresse
+  springt auf den nächsten Tag mit Werten.
+- **Ältere Hallenwerte (04.09.–23.11.):** Sie stammen aus der Shelly Cloud
+  (`history/ht1/…`, siehe `scripts/import_ht1_history.py`), kommen mit dem Image und werden beim
+  Start einmal in die Datenbank übernommen, nur für die Zeit vor den eigenen Werten
+  (`HALL_HISTORY_FILE`, leer = aus). Die Wetterstation misst erst ab dem 23.11.; für die Tage davor
+  zeigt das Archiv den Regen der DWD-Station Konstanz (kursiv).
 - **Kritischer Taupunkt** ist farbig markiert, hier wie in den Dialogen der Warnseite: Rot heißt, der
   Taupunkt liegt mindestens 1,5 K über dem geschätzten Boden (Kondenswasser wahrscheinlich), gelb,
   dass er über dem Boden liegt (möglich). Der Taupunkt außen wird gegen denselben Boden verglichen.

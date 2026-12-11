@@ -9,6 +9,7 @@ from zoneinfo import ZoneInfo
 from fastapi import FastAPI
 
 from .api import router
+from .history import import_hall_history
 from .archive import router as archive_router
 from .push import Notifier, Sender, Vapid
 from .warn import Forecast
@@ -42,6 +43,10 @@ def create_app(settings: Settings | None = None, cloud: ShellyCloud | None = Non
         engine = make_engine(settings.database_url)
         session_factory = init_db(engine)
         sync_devices(session_factory, settings.devices)
+        try:
+            import_hall_history(session_factory, settings.warn_hall_device, settings.hall_history_file)
+        except Exception as exc:  # noqa: BLE001 - the archive is optional, the tracker must start
+            log.warning("History import failed: %s", exc)
         client = cloud or ShellyCloud(
             settings.base_url,
             settings.shelly_auth_key,

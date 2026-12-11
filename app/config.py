@@ -103,6 +103,7 @@ class Settings:
     warn_push: bool = True  # browser notifications on /warnsystem
     warn_push_subject: str = ""  # VAPID contact (https URL or mailto:); empty = URL of the page
     observations_file: str = ""  # reported wet/dry days (CSV); empty = Analyse/beobachtungen.csv
+    hall_history_file: str = ""  # HT1 cloud history (CSV) imported at start; empty = none
     devices: list[DeviceConfig] = field(default_factory=list)
     global_aliases: dict[str, str] = field(default_factory=dict)
     global_exclude: list[str] = field(default_factory=lambda: list(DEFAULT_EXCLUDE))
@@ -179,6 +180,10 @@ def load_devices(path: str) -> tuple[list[DeviceConfig], dict[str, str], list[st
     return devices, aliases, ([str(p) for p in exclude] if exclude is not None else None)
 
 
+HALL_HISTORY_DEFAULT = (Path(__file__).resolve().parent.parent / "history" / "ht1"
+                        / "ht1-stundenwerte-2026-09-04_2026-11-23.csv")
+
+
 def load_settings() -> Settings:
     settings = Settings(
         shelly_host=os.environ.get("SHELLY_HOST", ""),
@@ -202,6 +207,7 @@ def load_settings() -> Settings:
         warn_push=_bool("WARN_PUSH", True),
         warn_push_subject=os.environ.get("WARN_PUSH_SUBJECT", "").strip(),
         observations_file=os.environ.get("OBSERVATIONS_FILE", "").strip(),
+        hall_history_file=os.environ.get("HALL_HISTORY_FILE", str(HALL_HISTORY_DEFAULT)).strip(),
     )
     devices, aliases, exclude = load_devices(settings.config_file)
     settings.devices = devices

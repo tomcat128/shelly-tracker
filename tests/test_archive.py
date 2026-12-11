@@ -39,7 +39,7 @@ def put(app, device_id, hour, values):
 
 def test_archive_day_with_hall_and_outdoor(tmp_path):
     day = datetime.now(TZ).date() - timedelta(days=1)
-    app = make_app(tmp_path, f"{day},nass,ab 15 Uhr nass\n2026-11-10,nass,vor dem Archiv\n")
+    app = make_app(tmp_path, f"{day},nass,ab 15 Uhr nass\n2026-08-10,nass,vor dem Archiv\n")
     start = datetime.combine(day, time(0), TZ).astimezone(timezone.utc).replace(tzinfo=None)
     with TestClient(app) as client:
         # two cold days, then mild humid air from 14 Uhr on
@@ -61,8 +61,15 @@ def test_archive_day_with_hall_and_outdoor(tmp_path):
         assert page.status_code == 200
         assert "Stundenwerte" in page.text and "ab 15 Uhr nass" in page.text and "Waldseite" in page.text
         assert page.text.count("dew-crit") > 10
-        assert "10.11." not in page.text  # observations before the archive start are not listed
-        assert client.get("/warnsystem/archiv").text.count(f'value="{day}"') == 1  # default: last wet day
+        assert "10.08." not in page.text  # observations before the archive start are not listed
+        assert 'class="cal-day off"' in page.text  # days without data cannot be chosen
+        assert f'href="?tag={day}"' in page.text and 'aria-current="date"' in page.text
+        assert data["available_days"][0] == (day - timedelta(days=3)).isoformat()
+        assert "Folgetag ›</span>" in page.text  # nothing after the last day with data
+        default = client.get("/warnsystem/archiv").text  # default: last wet day
+        assert f'<a class="cal-day lvl-high obs on" aria-current="date" href="?tag={day}"' in default
+        far = client.get(f"/api/warnsystem/archiv?tag={day - timedelta(days=30)}").json()
+        assert far["day"] == data["available_days"][0]  # a day without data snaps to the nearest one
         assert client.get("/warnsystem/archiv/", follow_redirects=False).status_code == 307
         assert "warnsystem/archiv" in client.get("/warnsystem").text
 
@@ -82,3 +89,25 @@ def test_load_observations(tmp_path):
     assert archive.load_observations(str(f)) == {date(2026, 12, 10): {"state": "nass", "note": "ab 15 Uhr, Waldseite"}}
     assert archive.load_observations(str(tmp_path / "fehlt.csv")) == {}
     assert date(2026, 12, 10) in archive.load_observations()  # the repo file
+
+
+def test_hall_history_fills_only_the_time_before_own_data(tmp_path):
+    from app.history import import_hall_history
+    f = tmp_path / "ht1.csv"
+    f.write_text("stunde_utc,stunde_ortszeit,temperatur_min_c,temperatur_max_c,luftfeuchte_pct\n"
+                 "2026-09-04 05:00,2026-09-04 07:00,19.0,20.0,62\n"
+                 "2026-09-04 06:00,2026-09-04 08:00,18.0,18.0,\n"
+                 "2026-09-05 06:00,2026-09-05 08:00,18.0,18.0,70\n", encoding="utf-8")
+    app = make_app(tmp_path, "")
+    with TestClient(app):
+        put(app, HT, datetime(2026, 9, 5, 6), {warn.T_METRIC: 17.0, warn.RH_METRIC: 71.0})
+        factory = app.state.session_factory
+        assert import_hall_history(factory, "HT1", str(f)) == 2  # the hour of own data is kept
+        assert import_hall_history(factory, "HT1", str(f)) == 0  # nothing twice
+        assert import_hall_history(factory, "HT1", "") == 0
+        with factory() as s:
+            rows = {(r.hour, r.metric): r for r in s.query(HourlyStat).all()}
+        t = rows[(datetime(2026, 9, 4, 5), warn.T_METRIC)]
+        assert (t.sum / t.count, t.min, t.max) == (19.5, 19.0, 20.0)
+        assert (datetime(2026, 9, 4, 6), warn.RH_METRIC) not in rows
+        assert rows[(datetime(2026, 9, 5, 6), warn.T_METRIC)].max == 17.0
