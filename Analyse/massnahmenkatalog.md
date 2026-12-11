@@ -302,6 +302,29 @@ Mögliche Systeme (aus Stallbau und Reithallen bekannt):
   Breite) und mit dem Bodenfühler dahinter messen. Wirkt es,
   dann Angebote für B oder C mit festem Giebeldreieck einholen.
 
+**Vergleich: Vorhänge oder komplett verglaste Südseite** (ganze Öffnung, etwa 130–160 m²,
+Richtwerte ohne Angebot):
+
+| | Querträger + Polycarbonat oben + 6 Vorhänge | Ganz Polycarbonat (feste Fassade) | Ganz Glas (feste Fassade) | Glas-Schiebewand (zu öffnen) |
+|---|---|---|---|---|
+| Kosten | **28.000–50.000 €** | 40.000–75.000 € | 80.000–150.000 € | 120.000–200.000 € |
+| davon | Träger, Platten, Pfosten oder Windverband, Vorhänge | Pfosten-Riegel-Fassade 150–300 €/m², 4 Türen, Fundamentstreifen, Statik | Pfosten-Riegel mit Sicherheitsglas 400–800 €/m², Türen, Fundament, Statik | bewegliche Elemente 600–1.200 €/m² |
+| Im Sommer offen? | ja, Vorhänge zur Seite | nein | nein | ja |
+| Dicht gegen Wind | gut (Stöße, Unterkante) | sehr gut | sehr gut | sehr gut |
+| Licht | gut (Dreieck klar, Vorhänge mit Lichtstreifen) | sehr gut | sehr gut | sehr gut |
+| Haltbarkeit | Vorhänge 10–15 Jahre | Platten 10–20 Jahre (vergilben) | Jahrzehnte | Jahrzehnte, Mechanik pflegen |
+| Genehmigung | eher einfach (bewegliche Abtrennung) | wahrscheinlich Bauantrag | Bauantrag | Bauantrag |
+
+- **Eine feste Verglasung macht aus der offenen Halle eine geschlossene.** Im Sommer staut sich
+  hinter der Südfassade die Wärme, ohne Lüftungsklappen wird es heiß. Brandschutz,
+  Rettungswege und eine Lüftung werden dann wahrscheinlich zur Auflage.
+- **Gegen die Nässe** wirkt eine dichte Fassade etwas besser als Vorhänge. Der Unterschied ist
+  aber klein, wenn die Vorhänge gut abgespannt sind: Es geht darum, den Wind zu bremsen, nicht um
+  eine luftdichte Halle (der offene Streifen an der Westseite bleibt ohnehin).
+- **Fazit:** Für ein Problem an etwa 5–10 Tagen im Jahr ist die Vorhanglösung das bessere
+  Verhältnis aus Kosten und Nutzen und erhält den offenen Charakter im Sommer. Eine feste
+  Verglasung lohnt sich nur, wenn die Halle ohnehin geschlossen und im Winter beheizt werden soll.
+
 **Offener Streifen zwischen Wand und Dach.** Über die ganze Länge der Längsseite strömt hier Luft
 herein. Ein Windschutznetz oder Lichtplatten verringern das. Vorsicht: Der Streifen lüftet auch
 das Dach. Ohne ihn kann sich Kondenswasser unter dem Blechdach bilden und auf die Bahn tropfen.
