@@ -141,6 +141,24 @@ Vorhänge. Skizze: [Hallenbilder/skizze-quertraeger-plexiglas-vorhaenge.jpg](Hal
 - **Vorteile:** Das Dreieck bleibt hell und ist dauerhaft dicht. Der Träger ist eine gerade,
   tragfähige Kante für die Laufschiene; die Vorhänge müssen nur das Rechteck darunter schließen.
   Zwei Bahnen sind schnell auf- und zugezogen.
+- **Ohne Pfosten, nur Bodenanker alle 5 m:** Je ein Anker an jedem Stoß der Bahnen (5–7 Stück).
+  - Der Winddruck auf die Vorhänge geht dann je etwa zur Hälfte in den Querträger und in die
+    Anker. Bei Sturm sind das auf 100–120 m² grob 30–70 kN, also einige Tonnen; jeder Anker muss
+    einige Hundert Kilogramm halten (Schwerlastanker oder kleines Fundament).
+  - **Der Träger muss die ganzen 25–30 m frei überspannen**, weil keine Pfosten mittragen. Er wird
+    damit groß und teuer (eher oberes Ende von 8.000–20.000 €).
+  - Zwischen den Ankern ist die Unterkante 5 m lang frei: Der Vorhang flattert und hebt sich,
+    unten zieht Luft durch. Abhilfe: ein **Spannseil** am Boden zwischen den Ankern, an dem der
+    Saum etwa alle 1 m eingehakt wird, oder ein Beschwerungsrohr bzw. eine Kette im Saum.
+  - An den Stößen kann je ein senkrechter Spanngurt vom Träger zum Anker die Überlappung dicht
+    halten. Tragen kann er den Wind aber nicht wie ein Pfosten.
+  - **Kosten:** Anker 100–250 € je Stück, Spannseil mit Spannern 300–600 €; zusammen grob
+    1.000–2.500 € statt 4.000–8.000 € für Pfosten mit Hülsen und Betonstreifen. Weil der Träger
+    dafür größer wird, ist die Variante **insgesamt nicht unbedingt günstiger**.
+  - **Bedienung:** einfacher, es gibt nichts ein- und auszubauen; die Anker bleiben bündig im
+    Boden.
+  - Der Statiker sollte beide Varianten vergleichen (Träger frei gespannt gegen Träger mit
+    Pfosten).
 - **Anzahl der Vorhänge:** Bei 2 großen Bahnen (je 13–15 m) ist das Öffnen und Schließen am
   schnellsten. Mit Steckpfosten alle 5 m bietet sich eher **eine Bahn je Feld** an, also **5 Bahnen
   bei 25 m oder 6 bei 30 m** Breite (genaues Maß noch nehmen). Vorteile: je etwa 5 × 4 m = 20 m²,
