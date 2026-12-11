@@ -251,6 +251,42 @@ ca. 4 m). Darüber das Giebeldreieck fest mit transparenten Platten schließen, 
   Boden, das ist der Zweck. Gleichzeitig bleibt die Halle nach einer Kältephase etwas länger kalt.
   Weil die Menge an feuchter Luft der begrenzende Faktor ist, sollte der Nutzen überwiegen; sicher
   sagen lässt sich das erst mit Messungen (Provisorium und Bodenfühler).
+- **Vorgabe (12.12.2026): im Winter zu und möglichst dicht, im Sommer offen.** Die Vorhänge
+  sind dafür gedacht: Im Sommer liegen sie an der Seite, die Halle ist so offen wie heute.
+- **Sommerhitze im Giebeldreieck:** Das Polycarbonat oben bleibt das ganze Jahr und zeigt nach
+  Süden (ca. 30 m²). Glasklare Platten lassen die Sonne fast ganz durch, unter dem First sammelt
+  sich warme Luft, und die kann an der Giebelseite nicht mehr abziehen. Dagegen hilft:
+  - **opales oder wärmereflektierendes Polycarbonat:** Es lässt Licht durch, aber deutlich weniger
+    Wärme.
+  - **Lüftungsklappen** ganz oben im Dreieck (siehe unten).
+  - Ob die Bäume die Südseite im Sommer beschatten, ist noch zu klären.
+- **Lüftungsklappen im Giebeldreieck:** ein bis zwei Klappen links und rechts vom First, wo es am
+  wärmsten ist, zusammen einige Quadratmeter. Sie sitzen zwischen den Hängern bzw. in den
+  5-m-Feldern. Für Polycarbonat-Stegplatten mit Alu-Rahmen gibt es fertige Klappen zum Einsetzen.
+  - **Bauart:** oben angeschlagen, nach außen öffnend. Der Flügel wirkt wie ein Vordach, Regen
+    kommt kaum herein. **Umlaufende Dichtung**, damit sie im Winter dicht schließen.
+  - **Keine festen Lüftungsgitter:** Sie wären billiger (200–400 €/m²), lassen aber auch im
+    Winter Luft herein. Das widerspricht der Vorgabe.
+  - **Sommer:** Die Vorhänge sind unten offen, die Klappen oben auch. Die Luft strömt unten
+    herein, und die warme Luft zieht oben ab (Kamineffekt).
+  - **Bedienung** (5–6 m hoch): Kurbelgestänge vom Boden aus, ca. 500–1.500 € je Klappe, oder
+    elektrischer Kettenantrieb, ca. 1.000–2.500 € je Klappe, dazu Kabel. Richtwerte ohne Angebot.
+  - **Automatik mit Shelly:** Ein Shelly Plus 2PM im Rollladen-Modus kann 230-V-Antriebe mit zwei
+    Laufrichtungen steuern. **Öffnen**, wenn es unter dem Dach warm ist; dafür einen zweiten
+    Sensor oben am First, denn der HT1 misst weiter unten. **Schließen** bei Regen und Sturm
+    (WS90) und wenn das Frühwarnsystem Kondenswasser erwartet. Antriebe mit eigenem Wind- und
+    Regenwächter schließen auch ohne Netz sicher.
+  - **Zu beachten:** Der Statiker prüft die Rahmen mit dem Querträger, auch offen bei Südwind. Ein
+    Ballschutznetz innen schützt die Mechanik. Motoren und Dichtungen sind nur mit Hubbühne
+    erreichbar, also einmal im Jahr warten.
+- **Was „dicht“ im Winter heißt:** Undicht sind vor allem die Stöße zwischen den Bahnen, die
+  Unterkante, die Türen und die Klappen. Stöße überlappen lassen oder mit Klett schließen, unten
+  eine Schürze anbringen, Klappen mit Dichtung bauen. Zwei Ausnahmen bleiben:
+  - **Dachlüftung:** Der offene Streifen zwischen Wand und Dach lüftet das Blechdach. Ohne ihn
+    kann sich darunter Kondenswasser bilden und auf die Bahn tropfen (siehe „Offener Streifen“).
+  - **Abtrocknen:** Ist die Bahn nach einer nassen Phase noch feucht, an trockenen, kalten Tagen
+    (Taupunkt außen deutlich unter dem Boden) öffnen und lüften. Eine dichte Halle trocknet sonst
+    nur langsam.
 - **Türen:** vier Reißverschlusstüren von je etwa 1,1 × 2,2 m in den Vorhängen: in der Mitte,
   links und rechts davon und ganz rechts außen. Zugang zum Kiesplatz und Rettungswege.
 - **Träger:** Er überspannt 25–30 m ohne Zwischenstütze und muss den Winddruck auf Platten und
