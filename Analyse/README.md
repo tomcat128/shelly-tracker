@@ -153,7 +153,7 @@ Regen vom DWD (bis 10.12.) und von der WS90.
 
 | Tag | max. Überschuss | Stunden ≥ 1,5 K (6–20 Uhr) | rH max | Regen 48 h (DWD / WS90) | Einschätzung |
 |---|---|---|---|---|---|
-| Mo, 30.11. | +2,3 K | 9 | 93 % | 3,6 / 2,9 mm | **möglich**: ähnlich wie 25.10. (nass) und 14.10. (trocken) |
+| Mo, 30.11. | +2,3 K | 9 | 93 % | 3,6 / 2,9 mm | **möglich**: ähnlich wie 25.10. (nass) und 14.10. (trocken). Später geklärt: **trocken** |
 | Do, 10.12. | **+3,5 K** | **15** | 96 % | 7,3 / 3,1 mm, dazu 5 mm am Tag | **wahrscheinlich nass** |
 | alle anderen Tage | ≤ +0,9 K | 0 | | | gering |
 
@@ -218,6 +218,44 @@ stieg etwa **2 Stunden früher** über die geschätzte Bodentemperatur (9.12. um
 Ereignis.
 
 Folgerung für den Bodenfühler: Er gehört an die **Waldseite**, wo die Bahn zuerst nass wird.
+
+## Dritte Auswertung: alle übrigen Tage trocken, Frühwarnsystem (Stand 11.12.2026)
+
+**Neue Information:** An allen Tagen, die nicht ausdrücklich als nass gemeldet sind, war die Bahn
+in der Regel trocken. Damit sind alle 95 Tage vom 05.09. bis 10.12.2026 beschriftet: 5 nass,
+90 trocken. Auch der **30.11.** war also trocken, obwohl die Auswertung ihn als „möglich“
+eingestuft hatte.
+
+**Kalibrierung** mit [`kalibrierung.py`](kalibrierung.py) an allen Tagen:
+- Wahrscheinlichkeit je Stunde = `0,9 · s(4 · (Überschuss − 1,5 K)) · s(0,8 · (Luftfeuchte − 91 %))`
+  mit der logistischen Kurve `s`.
+- Wahrscheinlichkeit eines Tages = höchster Stundenwert zwischen 8 und 20 Uhr.
+
+| | nasse Tage | auffällige trockene Tage | übrige trockene Tage |
+|---|---|---|---|
+| Wahrscheinlichkeit | 51–88 % (25.10.: 62 %, 11.11.: 51 %) | 14.10.: 53 %, 30.11.: 35 %, 16.11.: 34 % | höchstens 1 % |
+
+- **Obergrenze 90 %:** Der 16.11. sieht in allen Messwerten aus wie ein nasser Tag. Das Modell
+  gibt deshalb nie mehr als 90 % aus.
+- **Bewusst flach gewählt:** Eine schärfere Kurve passt rechnerisch etwas besser, ist bei nur 5 nassen
+  Tagen aber wahrscheinlich überangepasst.
+- **Umgesetzt in** `app/warn.py`, als Seite `/warnsystem` des Trackers: Wahrscheinlichkeit jetzt,
+  heute und morgen. Für morgen wird eine Wettervorhersage verwendet, die an die Hallenwerte
+  angepasst ist.
+
+## Neue Beobachtungen melden und das Modell nachführen
+
+1. Den Tag in [`beobachtungen.csv`](beobachtungen.csv) eintragen.
+   - Spalte `zustand`: `nass`, `trocken` oder `unbekannt`.
+   - Spalte `notiz`: möglichst mit Uhrzeit und wo die Bahn nass war.
+   - Nicht eingetragene Tage gelten als trocken.
+2. `.venv/bin/python Analyse/kalibrierung.py` ausführen.
+   - Die Hallenwerte nach dem 11.12.2026 holt das Skript vom Server-Tracker.
+   - Es zeigt die Wahrscheinlichkeit jedes auffälligen Tags mit den aktuellen Parametern und
+     mit den besten aus einer Rastersuche.
+3. Wenn nötig, die Parameter in `app/warn.py` anpassen (`EXCESS_MID`, `EXCESS_SLOPE`, `RH_MID`,
+   `RH_SLOPE`, `P_MAX`) und `MODEL_STAND` aktualisieren.
+4. Tests laufen lassen, committen, das Image neu bauen und ausrollen.
 
 ## Nächste Schritte
 

@@ -94,6 +94,12 @@ class Settings:
     request_timeout: float = 15.0
     timezone: str = "Europe/Berlin"
     raw_retention_months: int = 18  # older minute data is reduced to hourly stats; 0 = keep forever
+    # Early warning (/warnsystem): device codes and forecast location
+    warn_hall_device: str = "HT1"
+    warn_outdoor_device: str = "WS90"
+    warn_lat: float = 47.66
+    warn_lon: float = 9.18
+    warn_forecast: bool = True
     devices: list[DeviceConfig] = field(default_factory=list)
     global_aliases: dict[str, str] = field(default_factory=dict)
     global_exclude: list[str] = field(default_factory=lambda: list(DEFAULT_EXCLUDE))
@@ -185,6 +191,11 @@ def load_settings() -> Settings:
         request_timeout=float(os.environ.get("REQUEST_TIMEOUT_SECONDS", "15")),
         timezone=os.environ.get("TIMEZONE", "Europe/Berlin"),
         raw_retention_months=_int("RAW_RETENTION_MONTHS", 18),
+        warn_hall_device=os.environ.get("WARN_HALL_DEVICE", "HT1").strip(),
+        warn_outdoor_device=os.environ.get("WARN_OUTDOOR_DEVICE", "WS90").strip(),
+        warn_lat=float(os.environ.get("WARN_LAT", "47.66")),
+        warn_lon=float(os.environ.get("WARN_LON", "9.18")),
+        warn_forecast=_bool("WARN_FORECAST", True),
     )
     devices, aliases, exclude = load_devices(settings.config_file)
     settings.devices = devices

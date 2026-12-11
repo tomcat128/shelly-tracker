@@ -1,0 +1,127 @@
+import os
+
+os.environ["SHELLY_TRACKER_NO_AUTOAPP"] = "1"
+
+from datetime import timedelta
+
+import httpx
+import pytest
+from fastapi.testclient import TestClient
+
+from app import warn
+from app.config import DeviceConfig, Settings
+from app.db import HourlyStat, utcnow
+from app.main import create_app
+from app.shelly import ShellyCloud
+
+HT = "7c2c67aabbcc"
+WS = "XB1234567890"
+
+
+def test_probability_matches_observed_days():
+    # values at 15 Uhr of observed days (Analyse/README.md)
+    assert warn.wet_probability(3.4, 94) > 0.8   # 10.12. wet
+    assert warn.wet_probability(2.7, 94) > 0.8   # 10.11. wet
+    assert warn.wet_probability(2.1, 92) > 0.5   # 25.10. wet
+    assert warn.wet_probability(2.8, 86) < 0.2   # 14.10. dry
+    assert warn.wet_probability(-0.5, 88) < 0.05  # 15.11. dry
+    assert warn.wet_probability(-3.0, 97) < 0.01  # humid, but floor warmer than dew point
+    assert warn.wet_probability(10, 100) <= warn.P_MAX
+
+
+def test_dewpoint_and_humidity_roundtrip():
+    td = warn.dewpoint(10.0, 80.0)
+    assert 6.5 < td < 6.8
+    assert abs(warn.humidity(10.0, td) - 80.0) < 0.01
+
+
+class FakeForecast:
+    """Open-Meteo answer: warm and humid from the next hour on."""
+
+    def __init__(self, fail=False):
+        self.fail = fail
+        self.calls = 0
+
+    def handler(self, request: httpx.Request) -> httpx.Response:
+        self.calls += 1
+        if self.fail:
+            return httpx.Response(503, text="down")
+        start = utcnow().replace(minute=0, second=0, microsecond=0) - timedelta(hours=48)
+        times, t, rh, td = [], [], [], []
+        for k in range(48 + 72):
+            ts = start + timedelta(hours=k)
+            times.append(ts.strftime("%Y-%m-%dT%H:%M"))
+            warm = k > 48 + 20  # tomorrow: mild and humid air after the cold days
+            t.append(9.0 if warm else 2.0)
+            rh.append(96.0 if warm else 85.0)
+            td.append(round(warn.dewpoint(t[-1], rh[-1]), 2))
+        return httpx.Response(200, json={"hourly": {"time": times, "temperature_2m": t,
+                                                    "relative_humidity_2m": rh, "dew_point_2m": td}})
+
+
+def make_app(tmp_path, fake):
+    settings = Settings(shelly_host="cloud.example", shelly_auth_key="secret",
+                        database_url=f"sqlite:///{tmp_path}/test.db", timezone="Europe/Berlin",
+                        devices=[DeviceConfig(id=WS, code="WS90"), DeviceConfig(id=HT, code="HT1")])
+    cloud = ShellyCloud(settings.base_url, "secret", transport=httpx.MockTransport(lambda r: httpx.Response(500)))
+    forecast = warn.Forecast(47.66, 9.18, transport=httpx.MockTransport(fake.handler))
+    return create_app(settings, cloud=cloud, start_poller=False, forecast=forecast)
+
+
+def put_hours(app, device_id, values):
+    """values: [(hours ago, temperature, humidity)] as hourly statistics."""
+    now_hour = utcnow().replace(minute=0, second=0, microsecond=0)
+    with app.state.session_factory() as s:
+        for ago, t, rh in values:
+            hour = now_hour - timedelta(hours=ago)
+            for metric, v in ((warn.T_METRIC, t), (warn.RH_METRIC, rh)):
+                s.add(HourlyStat(device_id=device_id, hour=hour, metric=metric, count=60, sum=v * 60, min=v, max=v))
+        s.commit()
+
+
+@pytest.fixture
+def fake():
+    return FakeForecast()
+
+
+def test_warnsystem_cold_then_humid(tmp_path, fake):
+    app = make_app(tmp_path, fake)
+    with TestClient(app) as client:
+        # two cold days, then mild humid air for the last 4 hours: condensation on the cold floor
+        put_hours(app, HT, [(ago, 2.0, 85.0) for ago in range(5, 60)] + [(ago, 8.0, 95.0) for ago in range(1, 5)])
+        put_hours(app, WS, [(ago, 8.5, 96.0) for ago in range(1, 3)])
+        data = client.get("/api/warnsystem").json()
+        assert data["available"] and data["forecast"]
+        now = data["now"]
+        assert now["probability"] > 0.8 and now["level"] == "high"
+        assert now["hall"]["dewpoint_above_floor"] > 3
+        assert now["forest_side_probability"] > 0.8
+        assert data["tomorrow"]["probability"] > 0.5  # forecast: mild and humid after cold days
+        assert data["tomorrow"]["measured"] is False
+        assert data["hours"][0]["measured"] is True and data["hours"][-1]["measured"] is False
+        page = client.get("/warnsystem")
+        assert page.status_code == 200 and "sehr wahrscheinlich nass" in page.text
+        assert client.get("/warnsystem/", follow_redirects=False).status_code == 307
+        client.get("/api/warnsystem")
+        assert fake.calls == 1  # forecast is cached
+
+
+def test_warnsystem_dry_and_without_forecast(tmp_path):
+    fake = FakeForecast(fail=True)
+    app = make_app(tmp_path, fake)
+    with TestClient(app) as client:
+        put_hours(app, HT, [(ago, 6.0, 75.0) for ago in range(1, 60)])
+        data = client.get("/api/warnsystem").json()
+        assert data["available"] and not data["forecast"]
+        assert data["now"]["probability"] < 0.05 and data["now"]["level"] == "low"
+        assert data["tomorrow"] is None and data["forecast_error"]
+        page = client.get("/warnsystem")
+        assert page.status_code == 200 and "Wettervorhersage gerade nicht erreichbar" in page.text
+
+
+def test_warnsystem_without_data(tmp_path, fake):
+    app = make_app(tmp_path, fake)
+    with TestClient(app) as client:
+        data = client.get("/api/warnsystem").json()
+        assert data["available"] is False and data["reason"]
+        assert client.get("/warnsystem").status_code == 200

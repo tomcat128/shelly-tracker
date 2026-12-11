@@ -182,6 +182,30 @@ Wenn die App aus dem Internet erreichbar ist, gehört sie hinter einen Reverse-P
 | `SKIP_UNCHANGED` | `true` | identische Werte ohne Geräte-Zeitstempel nicht erneut speichern |
 | `PUID` / `PGID` | `1000` | Besitzer der Dateien in `./data` |
 | `HOST_PORT` | `9090` | Port auf dem Host |
+| `WARN_HALL_DEVICE` | `HT1` | Frühwarnsystem: Code des Sensors in der Halle |
+| `WARN_OUTDOOR_DEVICE` | `WS90` | Frühwarnsystem: Code der Wetterstation (leer = ohne) |
+| `WARN_LAT` / `WARN_LON` | `47.66` / `9.18` | Frühwarnsystem: Ort der Wettervorhersage (Konstanz) |
+| `WARN_FORECAST` | `true` | Frühwarnsystem: Wettervorhersage abrufen |
+
+## Frühwarnsystem: Ist die Bahn nass? (`/warnsystem`)
+
+Die Seite `/warnsystem` zeigt, wie wahrscheinlich die Rollsportbahn gerade nass ist, weil sich
+Kondenswasser auf dem Beton bildet („die Bahn schwitzt“). Sie zeigt auch die Wahrscheinlichkeit
+für den Rest des Tages, für morgen (8–22 Uhr) und einen Stundenverlauf. Dieselben Werte liefert
+`GET /api/warnsystem` als JSON. Beides ist öffentlich, auch wenn `API_TOKEN` oder `PAGE_PIN`
+gesetzt sind.
+
+- **Modell** (`app/warn.py`):
+  - Die Bodentemperatur wird geschätzt als Mittel der Hallenluft der letzten 48 Stunden.
+  - Wahrscheinlichkeit = `P_MAX · s(Taupunkt − Boden) · s(Luftfeuchte)` mit logistischen Kurven `s`.
+  - Kondenswasser trocknet nicht sofort: Die Werte der letzten zwei Stunden wirken nach.
+  - Die Wetterstation (`WARN_OUTDOOR_DEVICE`) dient als Hinweis für die Waldseite, wo die Bahn zuerst nass wird.
+- **Vorhersage:**
+  - Stundenwerte von [Open-Meteo](https://open-meteo.com/) (CC BY 4.0), alle 30 Minuten abgerufen.
+  - Sie werden um die mittlere Abweichung zum Hallensensor der letzten 24 Stunden korrigiert.
+  - Ohne Vorhersage zeigt die Seite nur den aktuellen Stand.
+- **Kalibrierung:** Die Parameter sind an den beobachteten Tagen in `Analyse/beobachtungen.csv`
+  angepasst. Siehe [Analyse/README.md](Analyse/README.md) und `Analyse/kalibrierung.py`.
 
 ## Datenmodell
 
@@ -251,6 +275,22 @@ HTML-Schnipsel, JavaScript, CSS und Icons. Einbau und lokaler Test stehen in
 python3 -m venv .venv && .venv/bin/pip install -r requirements.txt pytest
 .venv/bin/python -m pytest
 ```
+
+Für die Auswertungen in `Analyse/` (PDF-Bericht, Grafiken) zusätzlich
+`.venv/bin/pip install -r Analyse/requirements.txt`.
+
+## Ordner
+
+| Ordner | Inhalt |
+|---|---|
+| `app/` | die Anwendung (FastAPI): Abruf, Speicherung, Export, Startseite, Frühwarnsystem |
+| `tests/` | Tests (`pytest`) |
+| `config/` | Geräteliste (`devices.yaml` ist nicht im Repo, Vorlage: `devices.example.yaml`) |
+| `deploy/` | `docker-compose.yml` für den Server, Anleitung in `docs/INSTALL-SERVER.md` |
+| `krec-homepage/` | Schnipsel für die Vereinshomepage |
+| `scripts/` | einmalige Hilfsskripte, z.B. Import der HT1-Historie aus der Shelly Cloud |
+| `history/` | gesicherte Messreihen als CSV (HT1-Stundenwerte ab 04.09.2026) |
+| `Analyse/` | Untersuchung „Bahn schwitzt“: Beobachtungen, Auswertungen, Kalibrierung, PDF-Bericht |
 
 ## Hinweis
 

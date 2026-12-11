@@ -193,7 +193,7 @@ def chart_overview(days: dict, observed: dict, path: Path) -> None:
     ax.xaxis.set_minor_locator(mdates.WeekdayLocator(byweekday=0))
     from matplotlib.patches import Patch
     ax.legend(handles=[Patch(color=WET, label="beobachtet: nass"), Patch(color=DRY, label="beobachtet: trocken"),
-                       Patch(color=MUTED, label="keine Beobachtung")], loc="upper left", ncol=3, fontsize=8)
+                       Patch(color=MUTED, label="übrige Tage (in der Regel trocken)")], loc="upper left", ncol=3, fontsize=8)
     fig.tight_layout()
     fig.savefig(path)
     plt.close(fig)
@@ -208,16 +208,16 @@ def chart_scatter(days: dict, observed: dict, path: Path) -> None:
     ax.axvline(88.5, color=BLUE, lw=1, ls=(0, (4, 3)))
     other = [d["h15"] for k, d in days.items() if k not in observed and d["h15"]]
     ax.scatter([h["rh"] for h in other], [h["excess"] for h in other], s=14, color=MUTED, lw=0,
-               label="übrige Tage (ohne Beobachtung)")
+               label="übrige Tage (in der Regel trocken)")
     for state, color, label in (("trocken", DRY, "beobachtet: trocken"), ("nass", WET, "beobachtet: nass")):
         pts = [(k, days[k]["h15"]) for k, s in observed.items() if s == state and k in days and days[k]["h15"]]
         ax.scatter([h["rh"] for _, h in pts], [h["excess"] for _, h in pts], s=70, color=color,
                    edgecolor="white", lw=1.5, label=label, zorder=3)
-        offsets = {"2026-10-14": (-30, 6), "2026-11-16": (-8, -14), "2026-11-17": (6, 6)}
+        offsets = {"2026-10-14": (-30, 6), "2026-11-16": (-8, -14), "2026-11-17": (6, 6), "2026-11-30": (6, -12)}
         for k, h in pts:
             ax.annotate(de_date(k, weekday=False), (h["rh"], h["excess"]), xytext=offsets.get(k, (6, 4)),
                         textcoords="offset points", fontsize=8, color=TEXT)
-    ax.text(88.9, 4.55, "über ca. 89 % Luftfeuchte\nbleibt das Wasser liegen", fontsize=7.5, color=BLUE, va="top")
+    ax.text(88.9, 4.55, "ab ca. 89 % Luftfeuchte:\nhohes Risiko", fontsize=7.5, color=BLUE, va="top")
     ax.text(70.5, -5.5, "unter der Nulllinie: Boden wärmer als Taupunkt, kein Kondenswasser",
             fontsize=7.5, color=TEXT2)
     ax.set_xlim(70, 100)
@@ -308,7 +308,6 @@ def build_pdf(days: dict, observed: dict) -> None:
 
     obs = sorted(observed)
     n_wet = sum(1 for s in observed.values() if s == "nass")
-    n_dry = sum(1 for s in observed.values() if s == "trocken")
     s = []
     # Seite 1
     s += [Paragraph("Warum die Bahn „schwitzt“", h1),
@@ -318,8 +317,9 @@ def build_pdf(days: dict, observed: dict) -> None:
         "Waldseite und trifft auf die noch kalte Betonplatte. Ist der Boden kälter als der <b>Taupunkt</b> der "
         "Luft, schlägt sich Wasser nieder – wie an einer kalten Flasche aus dem Kühlschrank.",
         "Das passiert typischerweise bei einem <b>Wetterumschwung von kalt zu mild und feucht</b>.",
-        f"An allen {n_wet} beobachteten nassen Tagen lag der Taupunkt der Hallenluft über der geschätzten "
-        "Bodentemperatur und die Luftfeuchte bei 89 % oder mehr. An den trockenen Tagen nicht beides zugleich.",
+        f"An allen {n_wet} nassen Tagen lag der Taupunkt der Hallenluft deutlich über der geschätzten "
+        "Bodentemperatur, bei hoher Luftfeuchte. Von den rund 90 übrigen, trockenen Tagen sah das nur an "
+        "drei Tagen ähnlich aus.",
         "Der <b>10.12.2026</b> wurde allein aus den Daten als „wahrscheinlich nass“ eingestuft – und war es auch. "
         "Eine Vorwarnung ist also grundsätzlich möglich.",
     ])))
@@ -353,20 +353,22 @@ def build_pdf(days: dict, observed: dict) -> None:
         "04.09.2026 aus der Shelly Cloud, seit 23.11.2026 zusätzlich minütlich vom eigenen Tracker.",
         "<b>Außen:</b> Wetterstation am Clubheim (Shelly WS90) seit 23.11.2026; Regen zusätzlich von der "
         "DWD-Station Konstanz (Quelle: Deutscher Wetterdienst).",
-        f"<b>Beobachtungen:</b> {n_wet} Tage, an denen die Bahn sicher nass war, und {n_dry} Tage, an denen "
-        "bis mindestens 20 Uhr trainiert werden konnte.",
+        f"<b>Beobachtungen:</b> {n_wet} Tage, an denen die Bahn sicher nass war. An allen übrigen Tagen war "
+        "sie in der Regel trocken; an drei auffälligen Tagen konnte nachweislich bis mindestens 20 Uhr "
+        "trainiert werden.",
     ])
     s.append(PageBreak())
     # Seite 3
     s += [Paragraph("Was die Daten zeigen", h2), img("03-uebersicht.png"), Paragraph(
         "Höchster Abstand zwischen Taupunkt und geschätzter Bodentemperatur je Tag (6–20 Uhr). Null heißt: Der "
         "Boden war den ganzen Tag wärmer als der Taupunkt, Kondenswasser war nicht möglich. An den meisten Tagen "
-        "ist das so. Die beobachteten nassen Tage gehören alle zu den Spitzen.", cap)]
+        "ist das so. Die nassen Tage gehören alle zu den Spitzen – aber nicht jede Spitze war nass.", cap)]
     s += [img("04-feuchte.png"), Paragraph(
         "Jeder Punkt ist ein Tag, gemessen um 15 Uhr. Nasse Tage liegen oben rechts: Taupunkt über dem Boden "
         "<b>und</b> hohe Luftfeuchte. Die trockenen Tage 14.10. und 16.11. hatten zwar Kondensationspotenzial, aber "
-        "nur 86–88 % Luftfeuchte – dann verdunstet das Wasser offenbar schnell genug wieder. Von den Tagen ohne "
-        "Beobachtung liegt nur der 30.11. deutlich in diesem Bereich; die Bahn war dort vermutlich ebenfalls nass.", cap)]
+        "nur 86–88 % Luftfeuchte – dann verdunstet das Wasser offenbar schnell genug wieder. Der 30.11. liegt "
+        "dagegen im Bereich der nassen Tage und war trotzdem trocken: Die Grenze ist nicht scharf. Das "
+        "Frühwarnsystem gibt deshalb eine Wahrscheinlichkeit an und kein Ja/Nein.", cap)]
     s.append(PageBreak())
     # Seite 4: Tabelle, Grenzen, Empfehlungen
     rows = [["Tag", "Beobachtung", "Taupunkt über Boden\n(max. 6–20 Uhr)", "Luftfeuchte\n15 Uhr",
@@ -392,9 +394,10 @@ def build_pdf(days: dict, observed: dict) -> None:
         "Taupunkt und Bodentemperatur aus den Hallenwerten berechnet; Bodentemperatur geschätzt.", cap)]
     s += [Paragraph("Wie sicher ist das?", h2)]
     s += bullets([
-        "Der Zusammenhang mit Kondenswasser ist physikalisch gut begründet und passt zu allen beobachteten Tagen.",
-        f"Die Datenbasis ist aber noch klein: {n_wet} nasse und {n_dry} trockene Tage. Die Grenze bei rund 89 % "
-        "Luftfeuchte liegt knapp zwischen den Tagen und kann sich mit weiteren Beobachtungen noch verschieben.",
+        "Der Zusammenhang mit Kondenswasser ist physikalisch gut begründet und passt zu allen nassen Tagen.",
+        f"Die Datenbasis ist aber noch klein: {n_wet} nasse Tage. Drei trockene Tage (14.10., 16.11., 30.11.) "
+        "sahen in den Messwerten ähnlich aus wie nasse. Eine sichere Ja/Nein-Vorhersage ist deshalb noch nicht "
+        "möglich, wohl aber eine Wahrscheinlichkeit, die mit jeder Meldung genauer wird.",
         "Die Temperatur des Betons wird nicht gemessen, sondern geschätzt. Das ist die größte Unsicherheit.",
         "Ob Feuchte von unten (nach starkem Regen) mitspielt, lässt sich mit den vorhandenen Daten nicht sicher "
         "trennen.",
@@ -405,8 +408,9 @@ def build_pdf(days: dict, observed: dict) -> None:
         "Schätzung eine Messung – der wichtigste nächste Schritt.",
         "<b>Beobachtungen weiter festhalten:</b> an jedem Trainingstag kurz notieren, ob die Bahn nass oder "
         "trocken war (mit Uhrzeit). Jeder Tag macht die Aussage sicherer.",
-        "<b>Vorwarnung einrichten:</b> Wenn sich das Muster bestätigt, kann die vorhandene Technik automatisch "
-        "anzeigen „Bahn heute wahrscheinlich nass“ – etwa auf der Homepage oder als Nachricht an die Trainer. "
+        "<b>Vorwarnung nutzen:</b> Ein Frühwarnsystem ist technisch vorbereitet: eine Webseite mit der "
+        "Wahrscheinlichkeit für jetzt und für morgen (aus Sensoren und Wettervorhersage). Später auch auf der "
+        "Homepage oder als Nachricht an die Trainer möglich. "
         "Die Wetterstation am Clubheim reagierte am 10.12. etwa zwei Stunden früher als der Hallensensor und "
         "eignet sich damit als Frühwarnung.",
         "<b>Gegenmaßnahmen prüfen:</b> Was gegen Kondenswasser hilft (z. B. die offene Seite bei Warnlage "

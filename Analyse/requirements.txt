@@ -1,0 +1,3 @@
+# Für bericht_vorstand.py (PDF und Grafiken). kalibrierung.py braucht nur die App-Abhängigkeiten.
+matplotlib
+reportlab

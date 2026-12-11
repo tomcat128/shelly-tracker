@@ -9,6 +9,8 @@ from zoneinfo import ZoneInfo
 from fastapi import FastAPI
 
 from .api import router
+from .warn import Forecast
+from .warnpage import router as warn_router
 from .web import router as web_router
 from .config import Settings, load_settings
 from .db import init_db, make_engine
@@ -27,7 +29,7 @@ log = logging.getLogger("shelly-tracker")
 
 
 def create_app(settings: Settings | None = None, cloud: ShellyCloud | None = None,
-               start_poller: bool = True) -> FastAPI:
+               start_poller: bool = True, forecast: Forecast | None = None) -> FastAPI:
     settings = settings or load_settings()
 
     @asynccontextmanager
@@ -45,12 +47,15 @@ def create_app(settings: Settings | None = None, cloud: ShellyCloud | None = Non
         )
         poller = Poller(settings, session_factory, client)
         rollup = RollupJob(session_factory, settings.raw_retention_months)
+        warn_forecast = forecast or Forecast(settings.warn_lat, settings.warn_lon,
+                                             enabled=settings.warn_forecast)
 
         app.state.settings = settings
         app.state.tz = ZoneInfo(settings.timezone)
         app.state.session_factory = session_factory
         app.state.poller = poller
         app.state.rollup = rollup
+        app.state.forecast = warn_forecast
         log.info(
             "Tracking %d device(s): %s",
             len(settings.devices),
@@ -65,6 +70,7 @@ def create_app(settings: Settings | None = None, cloud: ShellyCloud | None = Non
             rollup.stop()
             poller.stop()
             client.close()
+            warn_forecast.close()
             engine.dispose()
 
     app = FastAPI(
@@ -75,6 +81,7 @@ def create_app(settings: Settings | None = None, cloud: ShellyCloud | None = Non
     )
     app.include_router(router)
     app.include_router(web_router)
+    app.include_router(warn_router)
     return app
 
 
