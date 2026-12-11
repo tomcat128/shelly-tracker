@@ -335,6 +335,10 @@ def build_pdf(days: dict, observed: dict) -> None:
     s += bullets([
         "<b>Die Halle ist offen.</b> Durch die offene Waldseite (25–30 m) und die Vorhangseite hat die Hallenluft "
         "praktisch das Außenklima, inklusive der hohen Feuchte von Wald und Bach.",
+        "<b>Es beginnt an der Waldseite.</b> Am 25.10. war die Bahn um 10 Uhr nur auf 1–2 m an der Waldseite nass, "
+        "gegen 14 Uhr dann komplett. Die Hallenwerte zeigen genau das: Um 10 Uhr lag der Taupunkt in der "
+        "Hallenmitte noch knapp unter dem Boden, ab 12 Uhr darüber, um 14 Uhr deutlich. Die feuchte Außenluft "
+        "trifft zuerst auf den Rand und verteilt sich dann in der Halle.",
         "<b>Die Betonplatte ist träge.</b> 20 × 40 m Beton brauchen Tage, um sich an eine neue Lufttemperatur "
         "anzupassen. Nach kalten Tagen bleibt sie kalt, auch wenn die Luft schon mild ist.",
         "<b>Taupunkt:</b> Die Temperatur, ab der Luft Wasser abgeben muss. Je feuchter die Luft, desto näher "
@@ -397,11 +401,14 @@ def build_pdf(days: dict, observed: dict) -> None:
     ])
     s.append(KeepTogether([Paragraph("Empfehlungen", h2)] + bullets([
         "<b>Bodentemperatur messen:</b> ein Temperaturfühler direkt auf oder knapp unter der Betonoberfläche "
-        "(geringe Kosten). Damit wird aus der Schätzung eine Messung – der wichtigste nächste Schritt.",
+        "(geringe Kosten), am besten an der Waldseite, wo die Bahn zuerst nass wird. Damit wird aus der "
+        "Schätzung eine Messung – der wichtigste nächste Schritt.",
         "<b>Beobachtungen weiter festhalten:</b> an jedem Trainingstag kurz notieren, ob die Bahn nass oder "
         "trocken war (mit Uhrzeit). Jeder Tag macht die Aussage sicherer.",
         "<b>Vorwarnung einrichten:</b> Wenn sich das Muster bestätigt, kann die vorhandene Technik automatisch "
-        "anzeigen „Bahn heute wahrscheinlich nass“ – etwa auf der Homepage oder als Nachricht an die Trainer.",
+        "anzeigen „Bahn heute wahrscheinlich nass“ – etwa auf der Homepage oder als Nachricht an die Trainer. "
+        "Die Wetterstation am Clubheim reagierte am 10.12. etwa zwei Stunden früher als der Hallensensor und "
+        "eignet sich damit als Frühwarnung.",
         "<b>Gegenmaßnahmen prüfen:</b> Was gegen Kondenswasser hilft (z. B. die offene Seite bei Warnlage "
         "schließen, Luftbewegung über der Fläche, Wärmedämmung oder Beschichtung des Bodens), sollte erst nach "
         "der Bodenmessung und mit fachlicher Beratung bewertet werden.",

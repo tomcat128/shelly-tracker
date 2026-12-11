@@ -197,6 +197,28 @@ Die Grenze liegt zwischen 88 und 89 %. Das ist knapp und kann Zufall sein. Physi
 passt es aber: Bei 86–88 % verdunstet Wasser auf dem Boden schneller wieder, als es sich
 niederschlägt. Bei über 90 % bleibt es liegen.
 
+## Verlauf über den Tag: Es beginnt an der Waldseite
+
+Am 25.10. war die Bahn um 10 Uhr nur auf 1–2 m an der Waldseite nass, der Rest noch in
+Ordnung. Gegen 14 Uhr war die ganze Bahn nass. Die Hallenwerte zeigen denselben Ablauf:
+
+| Uhrzeit | Taupunkt über Boden (HT1, Halle) | Beobachtung |
+|---|---|---|
+| 10 Uhr | −0,8 K | nur Streifen an der Waldseite nass |
+| 12 Uhr | +0,5 K | |
+| 14 Uhr | +1,6 K | ganze Bahn nass |
+
+Der HT1 am Musikpult misst die durchmischte Hallenluft. Die feuchte Außenluft trifft aber
+zuerst auf den Rand an der Waldseite. Dort kann der Boden auch kälter sein (Schatten,
+Waldnähe).
+
+Passend dazu am 9./10.12.: Der Taupunkt außen (WS90) lag 0,3–0,5 K über dem in der Halle und
+stieg etwa **2 Stunden früher** über die geschätzte Bodentemperatur (9.12. um 18 statt
+20 Uhr). Die WS90 eignet sich damit als **Frühindikator**. Das beruht bisher auf einem
+Ereignis.
+
+Folgerung für den Bodenfühler: Er gehört an die **Waldseite**, wo die Bahn zuerst nass wird.
+
 ## Nächste Schritte
 
 - **10.12. und 30.11. prüfen:** War die Bahn an diesen Tagen nass? Damit lässt sich die
