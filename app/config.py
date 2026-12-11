@@ -100,6 +100,8 @@ class Settings:
     warn_lat: float = 47.66
     warn_lon: float = 9.18
     warn_forecast: bool = True
+    warn_push: bool = True  # browser notifications on /warnsystem
+    warn_push_subject: str = ""  # VAPID contact (https URL or mailto:); empty = URL of the page
     devices: list[DeviceConfig] = field(default_factory=list)
     global_aliases: dict[str, str] = field(default_factory=dict)
     global_exclude: list[str] = field(default_factory=lambda: list(DEFAULT_EXCLUDE))
@@ -196,6 +198,8 @@ def load_settings() -> Settings:
         warn_lat=float(os.environ.get("WARN_LAT", "47.66")),
         warn_lon=float(os.environ.get("WARN_LON", "9.18")),
         warn_forecast=_bool("WARN_FORECAST", True),
+        warn_push=_bool("WARN_PUSH", True),
+        warn_push_subject=os.environ.get("WARN_PUSH_SUBJECT", "").strip(),
     )
     devices, aliases, exclude = load_devices(settings.config_file)
     settings.devices = devices

@@ -186,6 +186,8 @@ Wenn die App aus dem Internet erreichbar ist, gehört sie hinter einen Reverse-P
 | `WARN_OUTDOOR_DEVICE` | `WS90` | Frühwarnsystem: Code der Wetterstation (leer = ohne) |
 | `WARN_LAT` / `WARN_LON` | `47.66` / `9.18` | Frühwarnsystem: Ort der Wettervorhersage (Konstanz) |
 | `WARN_FORECAST` | `true` | Frühwarnsystem: Wettervorhersage abrufen |
+| `WARN_PUSH` | `true` | Frühwarnsystem: Benachrichtigungen (Web-Push) anbieten |
+| `WARN_PUSH_SUBJECT` | leer | Kontakt für die Push-Dienste (`https://…` oder `mailto:…`); leer = Adresse von `/warnsystem` |
 
 ## Frühwarnsystem: Ist die Bahn nass? (`/warnsystem`)
 
@@ -206,6 +208,36 @@ gesetzt sind.
   - Ohne Vorhersage zeigt die Seite nur den aktuellen Stand.
 - **Kalibrierung:** Die Parameter sind an den beobachteten Tagen in `Analyse/beobachtungen.csv`
   angepasst. Siehe [Analyse/README.md](Analyse/README.md) und `Analyse/kalibrierung.py`.
+
+### Benachrichtigungen
+
+Auf `/warnsystem` kann man mit einem Haken Benachrichtigungen abonnieren (Web-Push, ohne App und
+ohne Anmeldung). Man wählt die Stufe: ab „möglicherweise nass“ (20 %), „wahrscheinlich nass“ (50 %)
+oder „sehr wahrscheinlich nass“ (80 %).
+
+- **Wann gemeldet wird:** Alle 10 Minuten prüft der Server den Status der Bahn. Das ist der höhere
+  Wert von „jetzt“ und „heute bis 22 Uhr“ (Messung und Vorhersage). Erreicht der Status die gewählte
+  Stufe, kommt eine Meldung. Steigt er am selben Tag weiter, kommt eine weitere. Jede Stufe wird
+  höchstens einmal am Tag gemeldet, so gibt es kein Hin und Her an einer Schwelle. Zwischen 22 und
+  7 Uhr wird nichts gesendet; eine Meldung aus der Nacht kommt um 7 Uhr.
+- **Browser:**
+  - Chrome, Edge, Firefox und Safari (macOS) auf dem Rechner sowie Chrome und Firefox auf Android
+    funktionieren direkt.
+  - Auf dem iPhone/iPad (ab iOS 16.4) muss die Seite über „Teilen → Zum Home-Bildschirm“
+    hinzugefügt und von dort geöffnet werden.
+  - Die Seite muss über HTTPS laufen.
+- **Technik** (`app/push.py`):
+  - Web-Push (VAPID, aes128gcm), umgesetzt mit `cryptography`; es gibt keine weitere Abhängigkeit.
+  - Der VAPID-Schlüssel wird beim ersten Start erzeugt und in der Datenbank gespeichert (Tabelle
+    `app_settings`). Geht er verloren, müssen alle neu abonnieren.
+  - Abonnements liegen in `push_subscriptions`. Abgelaufene Abonnements (Antwort 404/410 oder dreimal
+    hintereinander ein Fehler) werden gelöscht.
+  - Angenommen werden nur Endpunkte der bekannten Push-Dienste von Google, Mozilla, Microsoft und
+    Apple, höchstens 1000 Abonnements.
+- **API** (öffentlich, wie die Seite):
+  - `GET /api/warnsystem/push` liefert den öffentlichen Schlüssel.
+  - `POST …/push/subscribe`, `…/push/unsubscribe` und `…/push/status` verwalten das Abonnement.
+  - `POST …/push/test` schickt eine Testmeldung an das eigene Abonnement, höchstens einmal pro Minute.
 
 ## Datenmodell
 

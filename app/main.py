@@ -9,6 +9,7 @@ from zoneinfo import ZoneInfo
 from fastapi import FastAPI
 
 from .api import router
+from .push import Notifier, Sender, Vapid
 from .warn import Forecast
 from .warnpage import router as warn_router
 from .web import router as web_router
@@ -29,7 +30,8 @@ log = logging.getLogger("shelly-tracker")
 
 
 def create_app(settings: Settings | None = None, cloud: ShellyCloud | None = None,
-               start_poller: bool = True, forecast: Forecast | None = None) -> FastAPI:
+               start_poller: bool = True, forecast: Forecast | None = None,
+               push_transport=None) -> FastAPI:
     settings = settings or load_settings()
 
     @asynccontextmanager
@@ -56,6 +58,13 @@ def create_app(settings: Settings | None = None, cloud: ShellyCloud | None = Non
         app.state.poller = poller
         app.state.rollup = rollup
         app.state.forecast = warn_forecast
+        sender = notifier = None
+        if settings.warn_push:
+            vapid = Vapid.load(session_factory, settings.warn_push_subject)
+            sender = Sender(vapid, transport=push_transport)
+            notifier = Notifier(settings, session_factory, app.state.tz, warn_forecast, sender)
+        app.state.push_sender = sender
+        app.state.notifier = notifier
         log.info(
             "Tracking %d device(s): %s",
             len(settings.devices),
@@ -64,9 +73,15 @@ def create_app(settings: Settings | None = None, cloud: ShellyCloud | None = Non
         if start_poller:
             poller.start()
             rollup.start()
+            if notifier:
+                notifier.start()
         try:
             yield
         finally:
+            if notifier:
+                notifier.stop()
+            if sender:
+                sender.close()
             rollup.stop()
             poller.stop()
             client.close()

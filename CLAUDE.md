@@ -11,6 +11,7 @@ Englisch, Oberfläche und Dokumentation (README, Analyse) auf Deutsch.
   - Startseite `/` mit optionaler PIN.
   - Frühwarnsystem `/warnsystem` (+ `/api/warnsystem`): Wahrscheinlichkeit, dass die Bahn durch
     Kondenswasser nass ist, jetzt / heute / morgen. Modell in `app/warn.py`, Vorhersage von Open-Meteo.
+  - Benachrichtigungen per Web-Push (Haken auf `/warnsystem`), `app/push.py`, wenn der Status steigt.
 - **Produktiv:** <https://shelly.konstanzer-rec.de/>, Docker-Image `fehrenbacher/shelly-tracker:latest`.
   Server-Installation: `docs/INSTALL-SERVER.md`.
 - **Analyse (`Analyse/`):** Untersuchung „die Bahn schwitzt“: Beobachtungen, Auswertungen,

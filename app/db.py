@@ -118,6 +118,32 @@ class HourlyStat(Base):
     max: Mapped[float] = mapped_column(Float)
 
 
+class PushSubscription(Base):
+    """Browser push subscription for the early warning (/warnsystem)."""
+
+    __tablename__ = "push_subscriptions"
+
+    id: Mapped[str] = mapped_column(String(64), primary_key=True)  # sha256 of the endpoint
+    endpoint: Mapped[str] = mapped_column(Text)
+    p256dh: Mapped[str] = mapped_column(String(128))
+    auth: Mapped[str] = mapped_column(String(64))
+    min_level: Mapped[str] = mapped_column(String(16), default="possible")
+    created_at: Mapped[datetime] = mapped_column(DateTime, default=utcnow)
+    # last notification: local date and level, so a level is announced once per day
+    notified_day: Mapped[str | None] = mapped_column(String(10), nullable=True)
+    notified_level: Mapped[str | None] = mapped_column(String(16), nullable=True)
+    failures: Mapped[int] = mapped_column(Integer, default=0)
+
+
+class AppSetting(Base):
+    """Small key/value store (e.g. the VAPID key for push notifications)."""
+
+    __tablename__ = "app_settings"
+
+    key: Mapped[str] = mapped_column(String(64), primary_key=True)
+    value: Mapped[str] = mapped_column(Text)
+
+
 # Indexes of earlier versions that are no longer needed.
 _OBSOLETE_INDEXES = [("measurements", "ix_measurement_metric"), ("readings", "ix_reading_device_ts")]
 

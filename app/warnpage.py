@@ -1,13 +1,16 @@
 """Early warning page (/warnsystem) and its JSON (/api/warnsystem)."""
 from __future__ import annotations
 
+import time
 from datetime import datetime
 from html import escape
 
-from fastapi import APIRouter, Request
+from fastapi import APIRouter, HTTPException, Request, Response
 from fastapi.responses import HTMLResponse, RedirectResponse
+from pydantic import BaseModel, Field
 
-from . import warn
+from . import push, warn
+from .db import PushSubscription
 
 router = APIRouter()
 
@@ -36,14 +39,258 @@ def warnsystem_page(request: Request) -> HTMLResponse:
     s = _summary(request)
     tz = request.app.state.tz
     stand = escape(datetime.now(tz).strftime("%d.%m.%Y %H:%M"))
+    push_on = getattr(request.app.state, "push_sender", None) is not None
+    card, script = (PUSH_CARD, PUSH_SCRIPT) if push_on else ("", "")
     if not s["available"]:
         body = (f'<section class="card"><h2>Keine Einschätzung möglich</h2>'
-                f'<p class="muted">{escape(s["reason"] or "")}</p></section>')
+                f'<p class="muted">{escape(s["reason"] or "")}</p></section>') + card
     else:
         body = _now_card(s) + '<div class="days">' + _day_card("Heute", s["today"], "bis 22 Uhr") \
             + _day_card("Morgen", s["tomorrow"], "8–22 Uhr", missing=_tomorrow_missing(s)) + "</div>" \
-            + _hours_card(s["hours"])
-    return HTMLResponse(PAGE.format(body=body, explain=_explain(s), stand=stand))
+            + card + _hours_card(s["hours"])
+    return HTMLResponse(PAGE.format(body=body, explain=_explain(s), stand=stand, script=script))
+
+
+# -- push notifications ----------------------------------------------------------------
+class PushKeys(BaseModel):
+    p256dh: str = Field(max_length=200)
+    auth: str = Field(max_length=100)
+
+
+class PushSubscribe(BaseModel):
+    endpoint: str = Field(max_length=1024)
+    keys: PushKeys
+    level: str = "possible"
+
+
+class PushEndpoint(BaseModel):
+    endpoint: str = Field(max_length=1024)
+
+
+def _sender(request: Request) -> push.Sender:
+    sender = getattr(request.app.state, "push_sender", None)
+    if sender is None:
+        raise HTTPException(404, "Benachrichtigungen sind abgeschaltet")
+    return sender
+
+
+def _page_url(request: Request) -> str:
+    proto = request.headers.get("x-forwarded-proto", request.url.scheme).split(",")[0].strip()
+    host = request.headers.get("x-forwarded-host", request.headers.get("host", ""))
+    return f"{proto}://{host}{request.scope.get('root_path', '')}/warnsystem"
+
+
+@router.get("/api/warnsystem/push", tags=["warnsystem"])
+def push_info(request: Request) -> dict:
+    """Public VAPID key for subscribing in the browser."""
+    sender = getattr(request.app.state, "push_sender", None)
+    return {"enabled": sender is not None, "public_key": sender.vapid.public_key if sender else None,
+            "levels": {k: warn_label(k) for k in push.SUBSCRIBE_LEVELS}}
+
+
+@router.post("/api/warnsystem/push/subscribe", tags=["warnsystem"])
+def push_subscribe(body: PushSubscribe, request: Request) -> dict:
+    """Subscribe (or change the level of) a browser push subscription."""
+    sender = _sender(request)
+    if body.level not in push.SUBSCRIBE_LEVELS:
+        raise HTTPException(422, "Unbekannte Stufe")
+    reason = push.valid_subscription(body.endpoint, body.keys.p256dh, body.keys.auth)
+    if reason:
+        raise HTTPException(422, reason)
+    factory = request.app.state.session_factory
+    sender.vapid.remember_subject(factory, _page_url(request))
+    sub_id = push.subscription_id(body.endpoint)
+    with factory() as session:
+        sub = session.get(PushSubscription, sub_id)
+        if sub is None:
+            count = session.query(PushSubscription).count()
+            if count >= push.MAX_SUBSCRIPTIONS:
+                raise HTTPException(429, "Zu viele Abonnements")
+            sub = PushSubscription(id=sub_id, endpoint=body.endpoint)
+            session.add(sub)
+        elif sub.min_level != body.level:
+            sub.notified_day = sub.notified_level = None  # new level: announce the current status again
+        sub.p256dh, sub.auth, sub.min_level, sub.failures = body.keys.p256dh, body.keys.auth, body.level, 0
+        session.commit()
+    return {"subscribed": True, "level": body.level}
+
+
+@router.post("/api/warnsystem/push/unsubscribe", tags=["warnsystem"])
+def push_unsubscribe(body: PushEndpoint, request: Request) -> dict:
+    with request.app.state.session_factory() as session:
+        sub = session.get(PushSubscription, push.subscription_id(body.endpoint))
+        if sub is not None:
+            session.delete(sub)
+            session.commit()
+    return {"subscribed": False}
+
+
+@router.post("/api/warnsystem/push/status", tags=["warnsystem"])
+def push_status(body: PushEndpoint, request: Request) -> dict:
+    with request.app.state.session_factory() as session:
+        sub = session.get(PushSubscription, push.subscription_id(body.endpoint))
+        return {"subscribed": sub is not None, "level": sub.min_level if sub else None}
+
+
+TEST_INTERVAL = 60  # s between two test messages of one subscription
+
+
+@router.post("/api/warnsystem/push/test", tags=["warnsystem"])
+def push_test(body: PushEndpoint, request: Request) -> dict:
+    """Send a test notification to this subscription only."""
+    sender = _sender(request)
+    sub_id = push.subscription_id(body.endpoint)
+    last = request.app.state.__dict__.setdefault("push_tests", {})
+    if time.monotonic() - last.get(sub_id, -TEST_INTERVAL) < TEST_INTERVAL:
+        raise HTTPException(429, "Bitte eine Minute warten")
+    with request.app.state.session_factory() as session:
+        sub = session.get(PushSubscription, sub_id)
+        if sub is None:
+            raise HTTPException(404, "Nicht abonniert")
+        last[sub_id] = time.monotonic()
+        ok = sender.deliver(session, sub, {"title": "Frühwarnung: Test", "tag": "warnsystem-test",
+                                           "body": "Benachrichtigungen funktionieren. "
+                                                   f"Meldung ab: {warn_label(sub.min_level)}."})
+        session.commit()
+    if not ok:
+        raise HTTPException(502, "Der Push-Dienst hat die Meldung abgelehnt")
+    return {"sent": True}
+
+
+def warn_label(key: str) -> str:
+    return next(label for _, k, label in warn.LEVELS if k == key)
+
+
+SERVICE_WORKER = """// Service worker of the early warning: shows push notifications.
+self.addEventListener('install', () => self.skipWaiting());
+self.addEventListener('activate', e => e.waitUntil(self.clients.claim()));
+self.addEventListener('push', e => {
+  let d = {};
+  try { d = e.data ? e.data.json() : {}; } catch (_) { d = {body: e.data.text()}; }
+  e.waitUntil(self.registration.showNotification(d.title || 'Frühwarnung Bahn', {
+    body: d.body || '', tag: d.tag || 'warnsystem', renotify: true,
+    data: {url: new URL('warnsystem', self.registration.scope).href},
+  }));
+});
+self.addEventListener('notificationclick', e => {
+  e.notification.close();
+  const url = e.notification.data && e.notification.data.url;
+  e.waitUntil(self.clients.matchAll({type: 'window', includeUncontrolled: true}).then(list => {
+    for (const c of list) if (c.url.split('?')[0] === url && 'focus' in c) return c.focus();
+    return self.clients.openWindow(url);
+  }));
+});
+"""
+
+
+@router.get("/warnsystem-sw.js", include_in_schema=False)
+def service_worker() -> Response:
+    return Response(SERVICE_WORKER, media_type="text/javascript",
+                    headers={"Cache-Control": "no-cache"})
+
+
+@router.get("/warnsystem.webmanifest", include_in_schema=False)
+def manifest() -> Response:
+    data = ('{"name":"Frühwarnung: Ist die Bahn nass?","short_name":"Bahn nass?",'
+            '"start_url":"warnsystem","scope":"./","display":"standalone",'
+            '"background_color":"#f6f7f9","theme_color":"#1d2330","lang":"de"}')
+    return Response(data, media_type="application/manifest+json")
+
+
+PUSH_CARD = """<section class="card push" id="push">
+    <h2>Benachrichtigung</h2>
+    <label class="check"><input type="checkbox" id="push-on" disabled>
+      <span>Melden, wenn die Bahn heute nass werden könnte</span></label>
+    <label class="level">ab
+      <select id="push-level">
+        <option value="possible">möglicherweise nass (ab 20 %)</option>
+        <option value="likely">wahrscheinlich nass (ab 50 %)</option>
+        <option value="high">sehr wahrscheinlich nass (ab 80 %)</option>
+      </select></label>
+    <button type="button" id="push-test" hidden>Testmeldung senden</button>
+    <p class="push-msg" id="push-msg" role="status" aria-live="polite"></p>
+    <p class="muted small">Die Meldung kommt, sobald die Einschätzung für heute (jetzt oder später am Tag)
+      die gewählte Stufe erreicht oder weiter steigt: höchstens einmal je Stufe und Tag, nicht zwischen 22 und
+      7 Uhr. Gilt für dieses Gerät und diesen Browser. Auf dem iPhone/iPad nur, wenn die Seite über
+      „Teilen → Zum Home-Bildschirm“ hinzugefügt und von dort geöffnet wird.</p>
+  </section>"""
+
+PUSH_SCRIPT = r"""<script>
+(() => {
+  const box = document.getElementById('push-on'), sel = document.getElementById('push-level');
+  const test = document.getElementById('push-test'), msg = document.getElementById('push-msg');
+  if (!box) return;
+  const say = (text, bad) => { msg.textContent = text; msg.classList.toggle('bad', !!bad); };
+  const ios = /iPad|iPhone|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+  if (!('serviceWorker' in navigator) || !('PushManager' in window) || !('Notification' in window)) {
+    say(ios ? 'Auf dem iPhone/iPad: Seite über „Teilen → Zum Home-Bildschirm“ hinzufügen und von dort öffnen, dann hier den Haken setzen.'
+            : 'Dieser Browser unterstützt keine Benachrichtigungen.', true);
+    sel.disabled = true;
+    return;
+  }
+  sel.value = localStorage.getItem('warnsystem-level') || 'possible';
+  const post = (path, data) => fetch('api/warnsystem/push/' + path, {method: 'POST',
+    headers: {'Content-Type': 'application/json'}, body: JSON.stringify(data)}).then(async r => {
+      const j = await r.json().catch(() => ({}));
+      if (!r.ok) throw new Error(j.detail || ('Fehler ' + r.status));
+      return j;
+    });
+  const b64 = s => { const p = (s + '='.repeat((4 - s.length % 4) % 4)).replace(/-/g, '+').replace(/_/g, '/');
+    return Uint8Array.from(atob(p), c => c.charCodeAt(0)); };
+  const reg = () => navigator.serviceWorker.register('warnsystem-sw.js').then(() => navigator.serviceWorker.ready);
+  const current = async () => { const r = await navigator.serviceWorker.getRegistration();
+    return r ? r.pushManager.getSubscription() : null; };
+  const levelText = () => sel.options[sel.selectedIndex].text.replace(/ \(.*/, '');
+  const show = on => { box.checked = on; test.hidden = !on;
+    say(on ? 'Aktiv: Meldung ab „' + levelText() + '“.' : ''); };
+
+  async function subscribe() {
+    const perm = await Notification.requestPermission();
+    if (perm !== 'granted') throw new Error('Benachrichtigungen sind für diese Seite blockiert. Bitte in den Browser-Einstellungen erlauben.');
+    const info = await fetch('api/warnsystem/push').then(r => r.json());
+    if (!info.enabled) throw new Error('Benachrichtigungen sind auf dem Server abgeschaltet.');
+    const r = await reg();
+    let sub = await r.pushManager.getSubscription();
+    if (!sub) sub = await r.pushManager.subscribe({userVisibleOnly: true, applicationServerKey: b64(info.public_key)});
+    await post('subscribe', Object.assign(sub.toJSON(), {level: sel.value}));
+  }
+  async function unsubscribe() {
+    const sub = await current();
+    if (sub) { await post('unsubscribe', {endpoint: sub.endpoint}).catch(() => {}); await sub.unsubscribe(); }
+  }
+
+  box.addEventListener('change', async () => {
+    box.disabled = true;
+    try { if (box.checked) { await subscribe(); show(true); } else { await unsubscribe(); show(false); } }
+    catch (e) { show(false); say(e.message, true); }
+    box.disabled = false;
+  });
+  sel.addEventListener('change', async () => {
+    localStorage.setItem('warnsystem-level', sel.value);
+    if (!box.checked) return;
+    try { await subscribe(); show(true); } catch (e) { say(e.message, true); }
+  });
+  test.addEventListener('click', async () => {
+    test.disabled = true;
+    try { const sub = await current(); await post('test', {endpoint: sub.endpoint});
+      say('Testmeldung gesendet. Sie sollte in wenigen Sekunden erscheinen.'); }
+    catch (e) { say(e.message, true); }
+    setTimeout(() => { test.disabled = false; }, 3000);
+  });
+
+  (async () => {
+    try {
+      const sub = await current();
+      if (sub && Notification.permission === 'granted') {
+        const st = await post('status', {endpoint: sub.endpoint});
+        if (st.subscribed) { sel.value = st.level; show(true); }
+        else { await post('subscribe', Object.assign(sub.toJSON(), {level: sel.value})); show(true); }
+      }
+    } catch (e) { say(e.message, true); }
+    box.disabled = false;
+  })();
+})();
+</script>"""
 
 
 # -- pieces --------------------------------------------------------------------
@@ -164,6 +411,8 @@ PAGE = """<!doctype html>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta http-equiv="refresh" content="300">
 <title>Frühwarnung: Bahn nass?</title>
+<link rel="manifest" href="warnsystem.webmanifest">
+<meta name="theme-color" content="#1d2330">
 <style>
   :root {{
     --bg: #f6f7f9; --card: #fff; --text: #1d2330; --muted: #667085; --line: #e4e7ec; --link: #175cd3;
@@ -235,6 +484,16 @@ PAGE = """<!doctype html>
   a {{ color: var(--link); text-decoration: none; }}
   a:hover {{ text-decoration: underline; }}
   footer {{ color: var(--muted); font-size: 13px; margin-top: 20px; }}
+  .push label {{ display: flex; align-items: center; gap: 8px; }}
+  .push .check {{ font-weight: 600; cursor: pointer; }}
+  .push .check input {{ width: 20px; height: 20px; margin: 0; accent-color: var(--link); }}
+  .push .level {{ margin: 10px 0 0 28px; color: var(--muted); font-size: 14px; flex-wrap: wrap; }}
+  .push select, .push button {{ font: inherit; font-size: 14px; color: var(--text); background: var(--card);
+           border: 1px solid var(--line); border-radius: 6px; padding: 4px 8px; }}
+  .push button {{ margin: 10px 0 0 28px; cursor: pointer; color: var(--link); }}
+  .push-msg {{ margin: 10px 0 0 28px; font-size: 14px; }}
+  .push-msg:empty {{ display: none; }}
+  .push-msg.bad {{ color: var(--likely); }}
 </style>
 </head>
 <body>
@@ -246,6 +505,7 @@ PAGE = """<!doctype html>
   <footer>Stand {stand} · aktualisiert sich alle 5 Minuten · Wettervorhersage:
     <a href="https://open-meteo.com/">Open-Meteo.com</a> (CC BY 4.0) · <a href="./">Shelly Tracker</a></footer>
 </main>
+{script}
 </body>
 </html>
 """
