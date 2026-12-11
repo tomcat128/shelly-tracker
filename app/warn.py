@@ -43,11 +43,12 @@ RH_MID, RH_SLOPE = 91.0, 0.8  # %
 P_MAX = 0.9
 WATER_STAYS = (1.0, 0.85, 0.7)  # condensed water does not vanish at once: weights for t, t-1h, t-2h
 DAY_HOURS = range(8, 23)  # "today" / "tomorrow" = 08:00-22:59 local time
-# Day after tomorrow: only a coarse trend. Two days ahead the forecast error of temperature and
-# dew point (~2 K) is larger than the margin that decides wet or dry, so no percentage is shown.
-# Later days are not assessed at all.
-TREND_FROM = 0.2  # from "möglicherweise nass" on: elevated risk
-TREND_MIN_HOURS = 12  # forecast must cover most of 08-22 Uhr
+# Day after tomorrow: probability per part of the day, rounded to 10 % because two days ahead
+# the forecast error of temperature and dew point (~2 K) is about the margin that decides wet or
+# dry. Later days are not assessed at all.
+DAY_PARTS = (("morning", "Vormittag", range(8, 12)), ("afternoon", "Nachmittag", range(12, 17)),
+             ("evening", "Abend", range(17, 23)))
+ROUGH_STEP = 0.1
 
 LEVELS = [  # (from probability, key, label)
     (0.8, "high", "sehr wahrscheinlich nass"),
@@ -263,18 +264,22 @@ def day_max(hours: list[Hour], day, tz: ZoneInfo) -> Hour | None:
     return max(cands, key=lambda h: h.p, default=None)
 
 
-def trend(hours: list[Hour], day, tz: ZoneInfo) -> dict | None:
-    """Coarse outlook for a day two days ahead: 'elevated' or 'normal', no percentage."""
-    cands = [h for h in hours if h.p is not None
-             and (local := h.ts.replace(tzinfo=timezone.utc).astimezone(tz)).date() == day
-             and local.hour in DAY_HOURS]
-    if len(cands) < TREND_MIN_HOURS:
-        return None
-    peak = max(cands, key=lambda h: h.p)
-    elevated = peak.p >= TREND_FROM
-    return {"day": day.isoformat(), "trend": "elevated" if elevated else "normal",
-            "label": "erhöhtes Risiko" if elevated else "unauffällig",
-            "peak": peak.ts.replace(tzinfo=timezone.utc).astimezone(tz).isoformat(timespec="minutes")}
+def day_parts(hours: list[Hour], day, tz: ZoneInfo) -> dict | None:
+    """Day after tomorrow: highest probability in the morning, afternoon and evening (rounded)."""
+    by_hour = {local.hour: h for h in hours if h.p is not None
+               and (local := h.ts.replace(tzinfo=timezone.utc).astimezone(tz)).date() == day}
+    parts = []
+    for key, name, part_hours in DAY_PARTS:
+        values = [by_hour[x].p for x in part_hours if x in by_hour]
+        if len(values) * 2 < len(part_hours):  # forecast does not cover this part
+            return None
+        p = round(max(values) / ROUGH_STEP) * ROUGH_STEP
+        lvl, label = level(p)
+        parts.append({"part": key, "name": name, "from": part_hours[0], "to": min(part_hours[-1] + 1, 22),
+                      "probability": round(p, 2), "level": lvl, "label": label})
+    top = max(parts, key=lambda x: x["probability"])
+    return {"day": day.isoformat(), "probability": top["probability"], "level": top["level"],
+            "label": top["label"], "rough": True, "parts": parts}
 
 
 def summary(a: Assessment, tz: ZoneInfo) -> dict:
@@ -306,7 +311,7 @@ def summary(a: Assessment, tz: ZoneInfo) -> dict:
     out["today"] = block(day_max([h for h in a.hours if h.ts >= a.measured_at], today, tz), today.isoformat())
     out["tomorrow"] = block(day_max(future, today + timedelta(days=1), tz),
                             (today + timedelta(days=1)).isoformat()) if a.forecast_ok else None
-    out["day_after"] = trend(future, today + timedelta(days=2), tz) if a.forecast_ok else None
+    out["day_after"] = day_parts(future, today + timedelta(days=2), tz) if a.forecast_ok else None
     out["hours"] = [{"hour": local(h.ts), "probability": round(h.p, 3), "measured": h.measured,
                      "temperature": round(h.t, 1), "humidity": round(h.rh, 1),
                      "dewpoint_above_floor": round(h.excess, 1)}

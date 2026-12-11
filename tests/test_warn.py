@@ -98,11 +98,14 @@ def test_warnsystem_cold_then_humid(tmp_path, fake):
         assert now["forest_side_probability"] > 0.8
         assert data["tomorrow"]["probability"] > 0.5  # forecast: mild and humid after cold days
         assert data["tomorrow"]["measured"] is False
-        assert data["day_after"]["trend"] == "elevated" and "probability" not in data["day_after"]
+        after = data["day_after"]
+        assert [x["part"] for x in after["parts"]] == ["morning", "afternoon", "evening"]
+        assert after["probability"] > 0.5 and after["rough"]
+        assert all(abs(x["probability"] * 10 - round(x["probability"] * 10)) < 1e-9 for x in after["parts"])
         assert data["hours"][0]["measured"] is True and data["hours"][-1]["measured"] is False
         page = client.get("/warnsystem")
         assert page.status_code == 200 and "sehr wahrscheinlich nass" in page.text
-        assert "Übermorgen" in page.text and "erhöhtes Risiko" in page.text
+        assert "Übermorgen" in page.text and "Nachmittag" in page.text and "ca. " in page.text
         assert client.get("/warnsystem/", follow_redirects=False).status_code == 307
         client.get("/api/warnsystem")
         assert fake.calls == 1  # forecast is cached

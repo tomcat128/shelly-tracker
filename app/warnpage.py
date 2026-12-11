@@ -24,8 +24,9 @@ def _summary(request: Request) -> dict:
 
 @router.get("/api/warnsystem", tags=["warnsystem"])
 def warnsystem_json(request: Request) -> dict:
-    """How likely the track is wet from condensation: now, today and tomorrow, a coarse trend
-    for the day after tomorrow, plus hourly values (measured and forecast). Public, like the page."""
+    """How likely the track is wet from condensation: now, today and tomorrow, the day after
+    tomorrow by part of the day (rounded to 10 %), plus hourly values (measured and forecast).
+    Public, like the page."""
     return _summary(request)
 
 
@@ -47,7 +48,7 @@ def warnsystem_page(request: Request) -> HTMLResponse:
     else:
         body = _now_card(s) + '<div class="days">' + _day_card("Heute", s["today"], "bis 22 Uhr") \
             + _day_card("Morgen", s["tomorrow"], "8–22 Uhr", missing=_tomorrow_missing(s)) + "</div>" \
-            + _trend_card(s.get("day_after")) + card + _hours_card(s["hours"])
+            + _day_after_card(s.get("day_after")) + card + _hours_card(s["hours"])
     return HTMLResponse(PAGE.format(body=body, explain=_explain(s), stand=stand, script=script))
 
 
@@ -344,22 +345,23 @@ def _day_card(title: str, d: dict | None, hours: str, missing: str = "") -> str:
 WEEKDAYS = ["Mo", "Di", "Mi", "Do", "Fr", "Sa", "So"]
 
 
-def _trend_card(t: dict | None) -> str:
+def _day_after_card(t: dict | None) -> str:
     if t is None:
         return ""
     d = datetime.fromisoformat(t["day"])
     day = f"{WEEKDAYS[d.weekday()]}, {d.day:02d}.{d.month:02d}."
-    lvl = "possible" if t["trend"] == "elevated" else "low"
-    hour = int(t["peak"][11:13])
-    part = "vormittags" if hour < 12 else "nachmittags" if hour < 17 else "abends"
-    hint = (f"Die Vorhersage deutet auf Kondenswasser hin, am ehesten {part}. "
-            "Morgen genauer nachsehen." if t["trend"] == "elevated"
-            else "Nach der Vorhersage kein Anzeichen für eine nasse Bahn.")
-    return f"""<section class="card trend lvl-{lvl}">
-    <h2>Übermorgen <span class="muted">{day} · nur Tendenz</span></h2>
-    <p class="trend-line"><span class="badge">{escape(t['label'])}</span> <span>{escape(hint)}</span></p>
-    <p class="muted small">Zwei Tage im Voraus ist die Wettervorhersage zu ungenau für eine Prozentzahl.
-      Weiter voraus gibt es keine Einschätzung.</p>
+    parts = "".join(
+        f"""<div class="part lvl-{x['level']}"><div class="part-name">{x['name']}
+        <span class="muted">{x['from']}–{x['to']} Uhr</span></div>
+        <div class="part-pct">ca. {_pct(x['probability'])}</div>
+        <span class="badge">{escape(x['label'])}</span></div>"""
+        for x in t["parts"])
+    return f"""<section class="card dayafter lvl-{t['level']}">
+    <h2>Übermorgen <span class="muted">{day} · Vorhersage, unsicherer</span></h2>
+    <div class="parts">{parts}</div>
+    <p class="muted small">Zwei Tage im Voraus liegt die Wettervorhersage oft um 2 °C daneben – so viel
+      entscheidet über nass oder trocken. Die Werte sind deshalb auf 10 % gerundet. Weiter voraus gibt
+      es keine Einschätzung.</p>
   </section>"""
 
 
@@ -462,8 +464,16 @@ PAGE = """<!doctype html>
   .card {{ background: var(--card); border: 1px solid var(--line); border-radius: 10px;
            padding: 16px 20px; margin-bottom: 14px; }}
   .now {{ border-left: 6px solid var(--lvl); }}
-  .trend {{ border-left: 4px solid var(--lvl); padding-top: 12px; padding-bottom: 12px; }}
-  .trend-line {{ display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin: 0; }}
+  .dayafter {{ border-top: 4px solid var(--lvl); }}
+  .parts {{ display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }}
+  .part {{ border-left: 4px solid var(--lvl); padding: 2px 0 2px 10px; }}
+  .part-name {{ font-weight: 600; font-size: 14px; }}
+  .part-name .muted {{ font-weight: 400; font-size: 13px; display: block; }}
+  .part-pct {{ font-size: 24px; font-weight: 700; font-variant-numeric: tabular-nums; margin: 2px 0 4px; }}
+  .part .badge {{ font-size: 12px; padding: 2px 8px; }}
+  @media (max-width: 560px) {{ .parts {{ grid-template-columns: 1fr; }}
+    .part {{ display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }}
+    .part-pct {{ margin: 0; font-size: 20px; }} }}
   .days {{ display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }}
   .days .card {{ margin-bottom: 14px; border-top: 4px solid var(--lvl, var(--line)); }}
   @media (max-width: 560px) {{ .days {{ grid-template-columns: 1fr; gap: 0; }} }}
