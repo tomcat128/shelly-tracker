@@ -646,6 +646,9 @@ PAGE = """<!doctype html>
   .parts .muted {{ font-size: 13px; }}
   .dot {{ width: 10px; height: 10px; border-radius: 50%; background: var(--bar); flex: none; display: inline-block; }}
   td .dot {{ margin-right: 6px; vertical-align: 0; }}
+  .forecasts {{ list-style: none; margin: 0; padding: 0; }}
+  .forecasts li {{ display: flex; align-items: center; flex-wrap: wrap; gap: 6px; padding: 4px 0; }}
+  .forecasts .verdict {{ color: var(--muted); }}
   .dew-warn, tr.night td.dew-warn {{ color: var(--possible); background: var(--possible-bg); font-weight: 600; }}
   .dew-crit, tr.night td.dew-crit {{ color: var(--high); background: var(--high-bg); font-weight: 700;
             box-shadow: inset 3px 0 0 var(--bar-high); }}

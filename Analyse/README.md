@@ -353,6 +353,33 @@ Seite zum Zeitpunkt der Meldung angezeigt hat.
 - Kalibrierung mit dem Stand vom 11.12. unverändert: alle 5 nassen Tage ≥ 50 %, einziger
   Fehlalarm ≥ 50 % bleibt der 14.10. Die Parameter in `app/warn.py` bleiben, wie sie sind.
 
+## Vorhersagen festhalten und prüfen (ab 11.12.2026)
+
+Ob das Warnsystem taugt, zeigt sich an Vorhersagen, die vorher gemacht wurden. Die Prüfung im
+Nachhinein an Messwerten reicht dafür nicht. Der Server speichert deshalb jeden Abend ab 18 Uhr die
+Vorhersage für morgen und übermorgen. Für übermorgen ist das die Tagesspitze der groben Werte je
+Tageszeit.
+
+```bash
+.venv/bin/python Analyse/vorhersagen.py            # vom Server übernehmen und auswerten
+.venv/bin/python Analyse/vorhersagen.py --jetzt    # aktuelle Vorhersage sofort festhalten
+```
+
+- Die Vorhersagen liegen in [`daten/vorhersagen.csv`](daten/vorhersagen.csv). Spalte `quelle`:
+  `server` (vom Abend gespeichert) oder `manuell` (mit `--jetzt` festgehalten).
+- Bewertung: ab 50 % gilt die Vorhersage als „nass“. Nicht gemeldete Tage gelten nach Ablauf als
+  trocken, „unbekannt“ wird nicht bewertet. Dazu kommt der Brier-Score (mittlere quadratische
+  Abweichung, 0 = perfekt).
+- Erste Vorhersagen (11.12., 23:59 Uhr, von Hand festgehalten):
+
+| Für | Vorlauf | Vorhersage |
+|---|---|---|
+| Sa, 12.12. | 1 Tag | 0 %, „voraussichtlich trocken“ |
+| So, 13.12. | 2 Tage | 90 %, „sehr wahrscheinlich nass“: vormittags und mittags 0 %, nachmittags 80 %, abends 90 % |
+
+- Wichtig sind deshalb auch Meldungen für den 12. und 13.12., gerade wenn die Bahn trocken war.
+  Ein trockener 13.12. wäre ein klarer Fehlalarm.
+
 ## Neue Beobachtungen melden und das Modell nachführen
 
 1. Den Tag in [`beobachtungen.csv`](beobachtungen.csv) eintragen.
@@ -366,6 +393,8 @@ Seite zum Zeitpunkt der Meldung angezeigt hat.
 3. Wenn nötig, die Parameter in `app/warn.py` anpassen (`EXCESS_MID`, `EXCESS_SLOPE`, `RH_MID`,
    `RH_SLOPE`, `P_MAX`) und `MODEL_STAND` aktualisieren.
 4. Tests laufen lassen, committen, das Image neu bauen und ausrollen.
+5. `.venv/bin/python Analyse/vorhersagen.py` zeigt, ob die gespeicherten Vorhersagen für die
+   gemeldeten Tage gestimmt haben.
 
 ## Nächste Schritte
 

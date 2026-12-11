@@ -135,6 +135,23 @@ class PushSubscription(Base):
     failures: Mapped[int] = mapped_column(Integer, default=0)
 
 
+class Prediction(Base):
+    """Forecast of the early warning for a later day, kept to check it against observations."""
+
+    __tablename__ = "predictions"
+    __table_args__ = (UniqueConstraint("made_day", "target_day", name="uq_prediction_days"),)
+
+    id: Mapped[int] = mapped_column(Integer, primary_key=True, autoincrement=True)
+    made_day: Mapped[str] = mapped_column(String(10))  # local date the forecast was made
+    target_day: Mapped[str] = mapped_column(String(10), index=True)  # local date it is about
+    lead: Mapped[int] = mapped_column(Integer)  # days ahead: 1 = tomorrow, 2 = day after tomorrow
+    made_at: Mapped[datetime] = mapped_column(DateTime, default=utcnow)
+    probability: Mapped[float] = mapped_column(Float)
+    level: Mapped[str] = mapped_column(String(16))
+    model: Mapped[str] = mapped_column(String(255), default="")
+    detail: Mapped[str | None] = mapped_column(Text, nullable=True)  # JSON: peak hour or parts of the day
+
+
 class AppSetting(Base):
     """Small key/value store (e.g. the VAPID key for push notifications)."""
 

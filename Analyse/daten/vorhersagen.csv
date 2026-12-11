@@ -1,0 +1,3 @@
+erstellt_am,erstellt_tag,ziel_tag,vorlauf,wahrscheinlichkeit,stufe,details,modell,quelle
+2026-12-11T23:59+01:00,2026-12-11,2026-12-12,1,0.004,low,Spitze 08:00 Uhr,"11.12.2026, an 94 Tagen geprüft (5 nass, übrige trocken; 30.11. unklar)",manuell
+2026-12-11T23:59+01:00,2026-12-11,2026-12-13,2,0.900,high,Vm 0 % · Mi 0 % · Nm 80 % · Ab 90 %,"11.12.2026, an 94 Tagen geprüft (5 nass, übrige trocken; 30.11. unklar)",manuell

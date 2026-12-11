@@ -18,7 +18,7 @@ from fastapi import APIRouter, Query, Request
 from fastapi.responses import HTMLResponse, RedirectResponse
 from sqlalchemy import func, select
 
-from . import warn
+from . import predictions, warn
 from .history import dwd_rain
 from .aggregate import Interval, aggregate
 from .db import HourlyStat, Reading
@@ -167,6 +167,18 @@ def day_summary(rows: list[dict]) -> dict:
 
 
 # -- routes --------------------------------------------------------------------------
+@router.get("/api/warnsystem/vorhersagen", tags=["warnsystem"])
+def predictions_json(request: Request) -> dict:
+    """Stored forecasts for tomorrow (lead 1) and the day after tomorrow (lead 2), made once per
+    evening, with what was observed and whether the forecast was right. Public."""
+    state = request.app.state
+    observations = load_observations(state.settings.observations_file)
+    with state.session_factory() as session:
+        rows = predictions.listing(session, observations, datetime.now(state.tz).date())
+    return {"wet_from": predictions.WET_FROM, "recorded_from_hour": predictions.RECORD_HOUR,
+            "score": predictions.score(rows), "predictions": rows}
+
+
 @router.get("/warnsystem/archiv/", include_in_schema=False)
 def archive_slash(request: Request) -> RedirectResponse:
     query = f"?{request.url.query}" if request.url.query else ""
@@ -180,7 +192,8 @@ def archive_json(request: Request, tag: date | None = Query(None, description="T
     return {"day": ctx["day"].isoformat(), "available_from": ctx["first"].isoformat() if ctx["first"] else None,
             "available_to": ctx["last"].isoformat() if ctx["last"] else None,
             "available_days": [d.isoformat() for d in ctx["days"]],
-            "observation": ctx["observations"].get(ctx["day"]), "summary": ctx["summary"], "hours": ctx["rows"]}
+            "observation": ctx["observations"].get(ctx["day"]), "summary": ctx["summary"],
+            "predictions": ctx["predictions"], "hours": ctx["rows"]}
 
 
 @router.get("/warnsystem/archiv", response_class=HTMLResponse, include_in_schema=False)
@@ -216,7 +229,8 @@ def _context(request: Request, day: date | None) -> dict:
             day = min(days, key=lambda d: (abs((d - day).days), d))
         day = max(day, ARCHIVE_FROM)
         rows = day_history(session, settings, tz, day)
-    return {"day": day, "days": days, "first": days[0] if days else None, "last": days[-1] if days else None,
+        logged = predictions.listing(session, observations, today)
+    return {"day": day, "predictions": [p for p in logged if p["day"] == day.isoformat()], "logged": logged, "days": days, "first": days[0] if days else None, "last": days[-1] if days else None,
             "today": today, "rows": rows, "summary": day_summary(rows), "observations": observations}
 
 
@@ -310,11 +324,73 @@ def _body(ctx: dict) -> str:
     <div class="chips"><span class="muted small">Gemeldete Tage:</span>
       {chips or '<span class="muted small">noch keine</span>'}</div>
   </section>"""
-    return picker + _summary_cards(ctx) + _rows_card(ctx) + _hours_card(
+    return picker + _summary_cards(ctx) + _forecast_card(ctx) + _rows_card(ctx) + _hours_card(
         [{"hour": r["hour"], "probability": r["hall"]["probability"], "measured": True,
           "temperature": r["hall"]["temperature"], "humidity": r["hall"]["humidity"]}
          for r in ctx["rows"] if r["hall"] and r["hall"]["probability"] is not None],
-        title="Verlauf", note=f"{_label(day)}, Modell aus den Hallenwerten")
+        title="Verlauf", note=f"{_label(day)}, Modell aus den Hallenwerten") + _track_record_card(ctx)
+
+
+LEAD_TEXT = {1: "am Vorabend", 2: "zwei Tage vorher"}
+VERDICT_TEXT = {True: "✓ getroffen", False: "✗ daneben", None: "noch offen"}
+
+
+def _verdict(p: dict) -> str:
+    if p["correct"] is None and p["observed"] == "unbekannt":
+        return "nicht prüfbar (unklar)"
+    return VERDICT_TEXT[p["correct"]]
+
+
+def _forecast_card(ctx: dict) -> str:
+    """What the early warning had forecast for this day (stored forecasts)."""
+    rows = sorted(ctx["predictions"], key=lambda p: -p["lead"])
+    if not rows:
+        return ""
+    items = "".join(
+        f'<li class="lvl-{p["level"]}"><span class="dot"></span>{LEAD_TEXT.get(p["lead"], "")} '
+        f'({date.fromisoformat(p["made_on"]):%d.%m.}): <b>{_pct(p["probability"])}</b> {escape(p["label"])}'
+        f' · <span class="verdict">{_verdict(p)}</span></li>' for p in rows)
+    return (f'<section class="card"><h2>Vorhersage für diesen Tag</h2><ul class="forecasts">{items}</ul>'
+            f'<p class="muted small">Gespeichert jeweils am Abend ab {predictions.RECORD_HOUR} Uhr. Als „nass“ '
+            f'vorhergesagt gilt ab {_pct(predictions.WET_FROM)}.</p></section>')
+
+
+def _track_record_card(ctx: dict) -> str:
+    """All stored forecasts of the last weeks next to what was observed."""
+    by_day: dict[str, dict] = {}
+    for p in ctx["logged"]:
+        by_day.setdefault(p["day"], {})[p["lead"]] = p
+    if not by_day:
+        return ""
+
+    def cell(p: dict | None) -> str:
+        if p is None:
+            return "<td class=num>–</td>"
+        mark = {True: " ✓", False: " ✗", None: ""}[p["correct"]]
+        return f'<td class="num lvl-{p["level"]}"><span class=dot></span>{_pct(p["probability"])}{mark}</td>'
+
+    body = []
+    for day in sorted(by_day, reverse=True)[:28]:
+        any_p = next(iter(by_day[day].values()))
+        state = any_p["observed"] or "offen"
+        seen = state + ("" if any_p["reported"] or state == "offen" else " (nicht gemeldet)")
+        d = date.fromisoformat(day)
+        body.append(f'<tr><td><a href="?tag={day}">{_label(d)}</a></td>{cell(by_day[day].get(2))}'
+                    f'{cell(by_day[day].get(1))}<td>{escape(seen)}</td></tr>')
+    sc = predictions.score(ctx["logged"])
+    hits = " · ".join(f'{name}: {s["correct"]} von {s["judged"]} getroffen'
+                      for name, s in (("Vorabend", sc["tomorrow"]), ("zwei Tage vorher", sc["day_after"]))
+                      if s["judged"])
+    return f"""<section class="card">
+    <h2>Vorhersagen im Rückblick</h2>
+    <div class="table-wrap"><table class="archive">
+      <tr><th>Tag</th><th>2 Tage vorher</th><th>Vorabend</th><th>Beobachtet</th></tr>
+      {''.join(body)}
+    </table></div>
+    <p class="muted small">{escape(hits) + ". " if hits else ""}✓ getroffen, ✗ daneben: als nass vorhergesagt gilt ab
+      {_pct(predictions.WET_FROM)}. Nicht gemeldete Tage gelten nach Ablauf als trocken. Unklare Tage werden nicht
+      bewertet. Ältere Vorhersagen: <a href="../api/warnsystem/vorhersagen">/api/warnsystem/vorhersagen</a>.</p>
+  </section>"""
 
 
 def _summary_cards(ctx: dict) -> str:

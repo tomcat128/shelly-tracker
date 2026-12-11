@@ -11,6 +11,7 @@ from fastapi import FastAPI
 from .api import router
 from .history import import_hall_history
 from .archive import router as archive_router
+from .predictions import PredictionLog
 from .push import Notifier, Sender, Vapid
 from .warn import Forecast
 from .warnpage import router as warn_router
@@ -69,6 +70,8 @@ def create_app(settings: Settings | None = None, cloud: ShellyCloud | None = Non
             vapid = Vapid.load(session_factory, settings.warn_push_subject)
             sender = Sender(vapid, transport=push_transport)
             notifier = Notifier(settings, session_factory, app.state.tz, warn_forecast, sender)
+        prediction_log = PredictionLog(settings, session_factory, app.state.tz, warn_forecast)
+        app.state.prediction_log = prediction_log
         app.state.push_sender = sender
         app.state.notifier = notifier
         log.info(
@@ -79,11 +82,13 @@ def create_app(settings: Settings | None = None, cloud: ShellyCloud | None = Non
         if start_poller:
             poller.start()
             rollup.start()
+            prediction_log.start()
             if notifier:
                 notifier.start()
         try:
             yield
         finally:
+            prediction_log.stop()
             if notifier:
                 notifier.stop()
             if sender:

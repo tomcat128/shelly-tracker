@@ -242,6 +242,20 @@ stehen die Beobachtung des Tages, der höchste Wert des Modells und der Regen am
   also erst nach dem nächsten Image.** Mit `OBSERVATIONS_FILE` kann man eine andere Datei angeben.
 - Dieselben Werte liefert `GET /api/warnsystem/archiv?tag=2026-12-10` als JSON.
 
+### Vorhersagen speichern und prüfen
+
+Der Server speichert jeden Abend einmal die Vorhersage für morgen und übermorgen. Das geschieht bei
+der ersten Prüfung ab 18 Uhr, Tabelle `predictions` (`app/predictions.py`). So lässt sich später prüfen,
+ob sie eingetroffen ist.
+
+- Im Archiv steht bei jedem Tag, was am Vorabend und zwei Tage vorher vorhergesagt war, mit
+  „getroffen“ oder „daneben“. Unten auf der Seite steht der Rückblick über die letzten Tage.
+- Als „nass“ vorhergesagt gilt ab 50 %. Nicht gemeldete Tage gelten nach Ablauf als trocken. Tage
+  mit „unbekannt“ werden nicht bewertet.
+- `GET /api/warnsystem/vorhersagen` liefert alle gespeicherten Vorhersagen mit Beobachtung,
+  Ergebnis und Trefferquote als JSON (öffentlich).
+- `Analyse/vorhersagen.py` übernimmt sie nach `Analyse/daten/vorhersagen.csv` und wertet sie aus.
+
 ### Benachrichtigungen
 
 Auf `/warnsystem` kann man mit dem Knopf „Meldungen abonnieren“ Benachrichtigungen abonnieren und dort auch wieder abbestellen (Web-Push, ohne App und
