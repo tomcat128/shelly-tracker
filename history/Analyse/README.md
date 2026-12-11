@@ -30,3 +30,38 @@ Rollsportanlage, Salesianerweg 12, Konstanz.
 - **HT1 ab 04.09.2026:** Stundenwerte aus der Shelly Cloud, siehe [`../ht1/`](../ht1/).
 - **Beide Geräte ab 23.11.2026:** Minutenwerte des Trackers, abrufbar über die Export-API.
 - **Lücken:** Die lokale Aufzeichnung hat bisher Lücken nachts und an Wochenenden.
+
+## Problem: Der Boden „schwitzt“
+
+An manchen Tagen ist die Betonfläche so nass, dass Rollschuhfahren unmöglich und gefährlich
+ist. Dabei regnet es nicht herein, denn die Halle ist überdacht. Das Wasser bildet sich auf
+der Fläche selbst.
+
+Ziel der Analyse: verstehen, **unter welchen Bedingungen** das passiert. Daraus soll sich
+ableiten lassen, wann es **vorherzusehen** ist und was **dagegen hilft**.
+
+## Vermutete Ursachen (noch nicht geprüft)
+
+1. **Kondensation (Tauwasser) von oben.** Wasser schlägt sich nieder, wenn eine Oberfläche
+   kälter ist als der Taupunkt der Luft darüber. Der Beton ist eine große, schwere Platte und
+   folgt Temperaturänderungen nur langsam. Typischer Fall: Nach kalten Tagen kommt plötzlich
+   warme, feuchte Luft (Wetterumschwung, Tauwetter, Föhn-Ende). Durch die offene Waldseite
+   strömt sie ungehindert in die Halle, und der noch kalte Boden beschlägt.
+   Wahrscheinlich ist das die Hauptursache.
+2. **Feuchte von unten.** Der Untergrund ist ehemaliges Sumpfgebiet und liegt am Bach. Ohne
+   wirksame Sperrschicht kann Feuchte durch den Beton nach oben ziehen. Das hielte den Boden
+   dauerhaft eher feucht und kalt (Verdunstungskälte) und verstärkt Ursache 1.
+3. **Wenig Luftaustausch über der Fläche.** Feuchte Luft vom Wald und Bach steht bei
+   Windstille über dem Boden, und die Fläche trocknet schlecht ab.
+
+Die Daten können Ursache 1 prüfen. Liegt der Taupunkt der Hallenluft an den „Schwitztagen“
+über der Bodentemperatur, ist es Kondensation.
+
+## Was für die Analyse fehlt
+
+- **Bodentemperatur:** Der HT1 misst die Luft am Musikpult, nicht den Beton. Bis ein Fühler
+  direkt auf oder knapp unter der Betonoberfläche liegt, lässt sich die Bodentemperatur nur
+  schätzen, zum Beispiel über das Mittel der Lufttemperatur der vorangegangenen 1–3 Tage.
+- **Bekannte Schwitztage:** Daten (und wenn möglich Uhrzeiten), an denen der Boden nass war.
+  Auch Tage, an denen er sicher trocken war, helfen. Nur damit lässt sich prüfen, ob eine
+  Regel die Ereignisse wirklich vorhersagt.
