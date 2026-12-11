@@ -141,6 +141,19 @@ Vorhänge. Skizze: [Hallenbilder/skizze-quertraeger-plexiglas-vorhaenge.jpg](Hal
 - **Vorteile:** Das Dreieck bleibt hell und ist dauerhaft dicht. Der Träger ist eine gerade,
   tragfähige Kante für die Laufschiene; die Vorhänge müssen nur das Rechteck darunter schließen.
   Zwei Bahnen sind schnell auf- und zugezogen.
+- **Nebeneffekt Kälte:** Eine Plane dämmt kaum (eine Lage PVC lässt fast so viel Wärme durch wie
+  ein Einfachfenster). In der offenen Halle geht die Wärme aber vor allem mit dem **Wind** verloren,
+  nicht durch die Wand. Ist die Südseite zu, fehlt die Zugluft: Es fühlt sich beim Training
+  deutlich weniger kalt an, und die Hallenluft folgt der Außenluft langsamer. Der Boden liegt auf
+  Erdreich, das im Winter wärmer ist als die Luft; in einer geschlossenen Halle bleibt er näher an
+  dieser Temperatur, Frost auf der Bahn wird seltener. Richtig warm wird es ohne Heizung nicht,
+  zu erwarten sind an kalten, windigen Tagen eher 1–3 Grad mehr als draußen (Schätzung, mit dem
+  Provisorium und dem HT1 messbar). Das Polycarbonat im Südgiebel lässt zusätzlich etwas
+  Wintersonne herein, soweit die Bäume sie nicht abschatten.
+- **Wirkung auf die Nässe:** Mit weniger Luftaustausch kommt weniger feuchte Luft an den kalten
+  Boden, das ist der Zweck. Gleichzeitig bleibt die Halle nach einer Kältephase etwas länger kalt.
+  Weil die Menge an feuchter Luft der begrenzende Faktor ist, sollte der Nutzen überwiegen; sicher
+  sagen lässt sich das erst mit Messungen (Provisorium und Bodenfühler).
 - **Türen:** vier Reißverschlusstüren von je etwa 1,1 × 2,2 m in den Vorhängen: in der Mitte,
   links und rechts davon und ganz rechts außen. Zugang zum Kiesplatz und Rettungswege.
 - **Träger:** Er überspannt 25–30 m ohne Zwischenstütze und muss den Winddruck auf Platten und
