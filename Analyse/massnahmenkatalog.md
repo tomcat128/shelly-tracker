@@ -141,6 +141,13 @@ Vorhänge. Skizze: [Hallenbilder/skizze-quertraeger-plexiglas-vorhaenge.jpg](Hal
 - **Vorteile:** Das Dreieck bleibt hell und ist dauerhaft dicht. Der Träger ist eine gerade,
   tragfähige Kante für die Laufschiene; die Vorhänge müssen nur das Rechteck darunter schließen.
   Zwei Bahnen sind schnell auf- und zugezogen.
+- **Anzahl der Vorhänge:** Bei 2 großen Bahnen (je 13–15 m) ist das Öffnen und Schließen am
+  schnellsten. Mit Steckpfosten alle 5 m bietet sich eher **eine Bahn je Feld** an, also **5 Bahnen
+  bei 25 m oder 6 bei 30 m** Breite (genaues Maß noch nehmen). Vorteile: je etwa 5 × 4 m = 20 m²,
+  leicht zu handhaben und einzeln zu ersetzen, jede Bahn liegt seitlich an einem Pfosten an. Auf
+  einer durchgehenden Schiene außen vor den Pfosten lassen sie sich trotzdem alle zur Seite
+  schieben. Nachteil: mehr Stöße, an denen Luft durchkommt (mit Überlappung oder Klett lösbar),
+  und etwas teurer (grob 10–15 % mehr für Säume und Überlappungen).
 - **Nebeneffekt Kälte:** Eine Plane dämmt kaum (eine Lage PVC lässt fast so viel Wärme durch wie
   ein Einfachfenster). In der offenen Halle geht die Wärme aber vor allem mit dem **Wind** verloren,
   nicht durch die Wand. Ist die Südseite zu, fehlt die Zugluft: Es fühlt sich beim Training
