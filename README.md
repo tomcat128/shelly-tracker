@@ -224,6 +224,9 @@ und sieht pro Stunde die Werte des Hallensensors mit dem Modell (Taupunkt, gesch
 Wahrscheinlichkeit) neben der Wetterstation WS90 (Luft, Taupunkt, Waldseite, Regen, Wind). Oben
 stehen die Beobachtung des Tages, der höchste Wert des Modells und der Regen am Tag.
 
+- **Kritischer Taupunkt** ist farbig markiert, hier wie in den Dialogen der Warnseite: Rot heißt, der
+  Taupunkt liegt mindestens 1,5 K über dem geschätzten Boden (Kondenswasser wahrscheinlich), gelb,
+  dass er über dem Boden liegt (möglich). Der Taupunkt außen wird gegen denselben Boden verglichen.
 - Die gemeldeten Tage aus `Analyse/beobachtungen.csv` stehen als Schnellauswahl über der Tabelle.
   Ohne Angabe zeigt die Seite den letzten gemeldeten nassen Tag.
 - Die Datei kommt mit dem Docker-Image auf den Server. **Neu gemeldete Tage erscheinen im Archiv

@@ -350,8 +350,8 @@ def _open_attrs(dialog: str, title: str) -> str:
 def _now_card(s: dict) -> str:
     n = s["now"]
     excess = n["hall"]["dewpoint_above_floor"]
-    reason = (f"Taupunkt {_num(excess)} K <b>über</b> dem Boden" if excess > 0
-              else f"Taupunkt {_num(-excess)} K unter dem Boden")
+    reason = (f'<span class="{dew_class(excess).strip()}">Taupunkt {_num(excess)} K <b>über</b> dem Boden</span>'
+              if excess > 0 else f"Taupunkt {_num(-excess)} K unter dem Boden")
     t = s.get("today")
     today = (f'Heute bis 22 Uhr: höchstens <b>{_pct(t["probability"])}</b> gegen {_clock(t["peak"])}'
              if t else "Heute: keine Werte mehr bis 22 Uhr")
@@ -416,18 +416,35 @@ def _table(hours: list[dict], source: bool = False, groups=None) -> str:
                 rows.append(f'<tr class="group"><td colspan="{8 if source else 7}">{title}</td></tr>')
         key = warn.level(h["probability"])[0]
         excess = h["dewpoint_above_floor"]
+        dew = dew_class(excess)
         rows.append(
             f"<tr><td>{h['hour'][11:16]}</td><td class=num>{_num(h['temperature'])} °C</td>"
-            f"<td class=num>{_num(h['humidity'], 0)} %</td><td class=num>{_num(h['dewpoint'])} °C</td>"
+            f"<td class=num>{_num(h['humidity'], 0)} %</td><td class=\"num{dew}\">{_num(h['dewpoint'])} °C</td>"
             f"<td class=num>{_num(h['floor_estimate'])} °C</td>"
-            f"<td class=\"num{' warm' if excess > 0 else ''}\">{_num(excess, sign=True)} K</td>"
+            f"<td class=\"num{dew}\">{_num(excess, sign=True)} K</td>"
             f"<td class=\"num lvl-{key}\"><span class=dot></span>{_pct(h['probability'])}</td>"
             + (f"<td>{'gemessen' if h['measured'] else 'Vorhersage'}</td>" if source else "") + "</tr>")
     return f'<div class="table-wrap"><table>{head}{"".join(rows)}</table></div>'
 
 
-FOOTNOTE = ('<p class="muted small">* Boden = Mittel der Hallenluft der 48 Stunden davor (geschätzt, nicht '
-            'gemessen). Kondenswasser bildet sich, wenn der Taupunkt über dem Boden liegt; bei hoher '
+CRITICAL_EXCESS = warn.EXCESS_MID  # K: from here on condensation is likely (with high humidity)
+
+
+def dew_class(excess: float | None) -> str:
+    """CSS class for a dew point cell: red when critical, orange when above the floor."""
+    if excess is None:
+        return ""
+    if excess >= CRITICAL_EXCESS:
+        return " dew-crit"
+    return " dew-warn" if excess > 0 else ""
+
+
+DEW_LEGEND = ('<p class="small dew-legend"><span class="dew-crit">rot</span> Taupunkt mindestens '
+              f'{str(CRITICAL_EXCESS).replace(".", ",")} K über dem Boden: kritisch, Kondenswasser wahrscheinlich · '
+              '<span class="dew-warn">gelb</span> Taupunkt über dem Boden: Kondenswasser möglich</p>')
+
+FOOTNOTE = (DEW_LEGEND + '<p class="muted small">* Boden = Mittel der Hallenluft der 48 Stunden davor (geschätzt, '
+            'nicht gemessen). Kondenswasser bildet sich, wenn der Taupunkt über dem Boden liegt; bei hoher '
             'Luftfeuchte (ab etwa 90 %) bleibt es liegen.</p>')
 
 
@@ -459,9 +476,9 @@ def _now_dialog(s: dict, day: dict) -> str:
                 f"<dd>{_pct(n['forest_side_probability'])}</dd></div>")
     facts = f"""<dl class="facts">
       <div><dt>Luft in der Halle</dt><dd>{_num(hall['temperature'])} °C · {_num(hall['humidity'], 0)} %</dd></div>
-      <div><dt>Taupunkt</dt><dd>{_num(hall['dewpoint'])} °C</dd></div>
+      <div><dt>Taupunkt</dt><dd><span class="{dew_class(excess).strip()}">{_num(hall['dewpoint'])} °C</span></dd></div>
       <div><dt>Boden (geschätzt)*</dt><dd>{_num(hall['floor_estimate'])} °C</dd></div>
-      <div><dt>Taupunkt − Boden</dt><dd>{_num(excess, sign=True)} K –
+      <div><dt>Taupunkt − Boden</dt><dd><span class="{dew_class(excess).strip()}">{_num(excess, sign=True)} K</span> –
         {'Kondenswasser möglich' if excess > 0 else 'kein Kondenswasser'}</dd></div>
       {edge}
     </dl>"""
@@ -629,7 +646,11 @@ PAGE = """<!doctype html>
   .parts .muted {{ font-size: 13px; }}
   .dot {{ width: 10px; height: 10px; border-radius: 50%; background: var(--bar); flex: none; display: inline-block; }}
   td .dot {{ margin-right: 6px; vertical-align: 0; }}
-  td.warm {{ font-weight: 600; }}
+  .dew-warn, tr.night td.dew-warn {{ color: var(--possible); background: var(--possible-bg); font-weight: 600; }}
+  .dew-crit, tr.night td.dew-crit {{ color: var(--high); background: var(--high-bg); font-weight: 700;
+            box-shadow: inset 3px 0 0 var(--bar-high); }}
+  span.dew-warn, span.dew-crit {{ padding: 1px 6px; border-radius: 4px; }}
+  .dew-legend {{ margin: 10px 0 0; color: var(--muted); }}
   tr.group td {{ background: var(--bg); font-weight: 600; font-size: 13px; padding-left: 8px; }}
   @media (max-width: 760px) {{ .outlook {{ grid-template-columns: 1fr; }} }}
   .pick {{ display: flex; align-items: center; gap: 10px 14px; flex-wrap: wrap; }}

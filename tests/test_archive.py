@@ -60,6 +60,7 @@ def test_archive_day_with_hall_and_outdoor(tmp_path):
         page = client.get(f"/warnsystem/archiv?tag={day}")
         assert page.status_code == 200
         assert "Stundenwerte" in page.text and "ab 15 Uhr nass" in page.text and "Waldseite" in page.text
+        assert page.text.count("dew-crit") > 10
         assert "10.11." not in page.text  # observations before the archive start are not listed
         assert client.get("/warnsystem/archiv").text.count(f'value="{day}"') == 1  # default: last wet day
         assert client.get("/warnsystem/archiv/", follow_redirects=False).status_code == 307

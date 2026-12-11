@@ -21,7 +21,7 @@ from sqlalchemy import func, select
 from . import warn
 from .aggregate import Interval, aggregate
 from .db import HourlyStat, Reading
-from .warnpage import FOOTNOTE, WEEKDAYS, _hours_card, _num, _pct, render_page
+from .warnpage import FOOTNOTE, WEEKDAYS, _hours_card, _num, _pct, dew_class, render_page
 
 log = logging.getLogger(__name__)
 router = APIRouter()
@@ -123,6 +123,8 @@ def day_history(session, settings, tz: ZoneInfo, day: date) -> list[dict]:
                 rain = max(0.0, cur[3] - (prev[3] if prev else cur[2]))
             row["outdoor"] = {"temperature": round(t_out, 1), "humidity": round(rh_out, 1),
                               "dewpoint": round(td_out, 1),
+                              "dewpoint_above_floor": round(td_out - h.floor, 1)
+                              if h is not None and h.floor is not None else None,
                               "forest_side_probability": round(edge, 3) if edge is not None else None,
                               "rain": round(rain, 1) if rain is not None else None,
                               "wind": _round(_mean(o, WIND_METRIC)), "gust": _round(o[GUST_METRIC][3])
@@ -289,17 +291,22 @@ def _rows_card(ctx: dict) -> str:
         ecell = (f'<td class="num lvl-{warn.level(ep)[0]}"><span class=dot></span>{_pct(ep)}</td>'
                  if ep is not None else "<td class=num>–</td>")
         ex = h.get("dewpoint_above_floor")
-        excell = (f'<td class="num{" warm" if ex > 0 else ""}">{_num(ex, sign=True)} K</td>'
+        excell = (f'<td class="num{dew_class(ex)}">{_num(ex, sign=True)} K</td>'
                   if ex is not None else "<td class=num>–</td>")
+        dew_in = (f'<td class="num{dew_class(ex)}">{_num(h["dewpoint"])} °C</td>'
+                  if h.get("dewpoint") is not None else "<td class=num>–</td>")
+        ex_out = o.get("dewpoint_above_floor")
+        dew_out = (f'<td class="num{dew_class(ex_out)}" title="{_num(ex_out, sign=True) + " K über dem Boden" if ex_out is not None else ""}">'
+                   f'{_num(o["dewpoint"])} °C</td>' if o.get("dewpoint") is not None else "<td class=num>–</td>")
         wind = (f"{_num(o['wind'])} ({_num(o['gust'])})" if o.get("wind") is not None and o.get("gust") is not None
                 else _num(o["wind"]) if o.get("wind") is not None else None)
         body.append(
             f'<tr class="{"" if 8 <= hour <= 22 else "night"}"><td>{r["hour"][11:16]}</td>'
             + _cell(h.get("temperature"), lambda x: f"{_num(x)} °C") + _cell(h.get("humidity"), lambda x: f"{_num(x, 0)} %")
-            + _cell(h.get("dewpoint"), lambda x: f"{_num(x)} °C") + _cell(h.get("floor_estimate"), lambda x: f"{_num(x)} °C")
+            + dew_in + _cell(h.get("floor_estimate"), lambda x: f"{_num(x)} °C")
             + excell + pcell
             + _cell(o.get("temperature"), lambda x: f"{_num(x)} °C") + _cell(o.get("humidity"), lambda x: f"{_num(x, 0)} %")
-            + _cell(o.get("dewpoint"), lambda x: f"{_num(x)} °C") + ecell
+            + dew_out + ecell
             + _cell(o.get("rain"), lambda x: f"{_num(x)}") + (f"<td class=num>{wind}</td>" if wind else "<td class=num>–</td>")
             + "</tr>")
     return f"""<section class="card">
@@ -313,7 +320,8 @@ def _rows_card(ctx: dict) -> str:
       {''.join(body)}
     </table></div>
     {FOOTNOTE}
-    <p class="muted small">** Waldseite: dasselbe Modell mit dem Taupunkt und der Luftfeuchte der Außenluft. An
+    <p class="muted small">Taupunkt außen: gegenüber demselben geschätzten Boden der Halle eingefärbt.
+      ** Waldseite: dasselbe Modell mit dem Taupunkt und der Luftfeuchte der Außenluft. An
       der offenen Waldseite kommt die Außenluft zuerst an, dort wird die Bahn meist zuerst nass. Dieser Wert
       ist nur ein Hinweis und nicht an beobachteten Tagen geprüft. Regen in mm je Stunde, Wind in m/s (stärkste
       Böe). Grau: Stunden außerhalb von 8–22 Uhr.</p>
