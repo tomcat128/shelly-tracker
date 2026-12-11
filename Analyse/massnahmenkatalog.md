@@ -154,6 +154,23 @@ Vorhänge. Skizze: [Hallenbilder/skizze-quertraeger-plexiglas-vorhaenge.jpg](Hal
 - **Grobe Kosten:** Träger mit Statik und Montage 8.000–20.000 €, Polycarbonat mit
   Unterkonstruktion 3.000–6.000 €, zwei Vorhänge mit Laufschiene 13.000–20.000 € (siehe unten);
   zusammen etwa 24.000–46.000 €. Richtwerte ohne Angebot.
+- **Verankerung im Boden:** sinnvoll, und zwar auf zwei Arten:
+  - **Bodenhülsen alle 5 m für Steckpfosten** (im Raster der Binder, also 5–7 Stück). Im Winter
+    stecken verzinkte Pfosten darin und werden oben mit dem Querträger verbunden. Das verkürzt die
+    Spannweite des Trägers von 25–30 m auf 5 m, der Träger kann deutlich leichter und günstiger
+    werden. Die Pfosten stehen **innen**, der Vorhang läuft außen davor auf der Schiene: Bei
+    Südwind drückt er sich gegen die Pfosten statt sich aufzublähen. Im Sommer kommen die Pfosten
+    heraus, die Hülsen werden bündig mit Deckeln verschlossen (keine Stolperkante). Die Vorhänge
+    können trotzdem durchgehend auf der Schiene laufen.
+  - **Abspannpunkte etwa alle 1–1,5 m** für die Unterkante der Vorhänge: Ringösen oder Haken im
+    Beton, dazu Ösen im Saum und Expander oder Spanngurte; alternativ ein Beschwerungsrohr im
+    unteren Saum. Unten 5–10 cm Abstand zum Boden mit Bürsten- oder Gummischürze, damit nichts
+    schleift.
+  - **Fundament:** Unter der Vorhanglinie liegt Kies. Hülsen und Ösen brauchen Beton, am besten
+    einen schmalen Streifen oder Einzelfundamente frostfrei (ca. 80 cm tief).
+  - **Grobe Kosten:** Bodenhülsen mit Fundament 150–300 € je Stück, Steckpfosten 150–300 € je
+    Stück, Betonstreifen mit Ösen 2.000–4.000 €; zusammen etwa 4.000–8.000 €. Dafür wird der
+    Querträger günstiger (eher am unteren Ende der Spanne oben).
 - **Vergleichswert:** Der kleine, um 90 Grad gedrehte Vorhang an der Hangseite hat **ca. 2.400 €**
   gekostet. Bei geschätzt 2–3 m × 4 m (8–12 m², Maße noch zu bestätigen) sind das 200–300 €/m²,
   davon ein fester Anteil für Aufmaß, Anfahrt und Montage (grob 800–1.200 €) und 120–160 €/m² für
