@@ -19,8 +19,9 @@ Stand 11.12.2026. Grundlage sind die Auswertungen in [README.md](README.md) und 
   höher, auf der anderen Seite fließt der Bach in 2–5 m Abstand. Regen- und Hangwasser läuft also
   vom Hang unter der Platte hindurch zum Bach. Das macht Feuchte von unten nach starkem Regen
   wahrscheinlicher.
-- **Auch bei geschlossenen Vorhängen** bleiben Lücken: eine Öffnung über dem kleinen, gedrehten
-  Vorhang und die Planen mit Netz in den beiden Feldern an der Waldseite.
+- **Wind:** Die offene Waldseite zeigt nach Süden. An allen nassen Tagen mit Winddaten wehte
+  kräftiger Wind aus WSW (4,5–5,9 m/s, DWD); vor Ort lenkt das Tal ihn auf Süd, also direkt in
+  die offene Seite. Das macht den Windschutz dort noch wichtiger.
 - **Häufigkeit:** Bisher 5 sicher nasse Tage zwischen September und Mitte Dezember. Wie oft es im
   Winter (Januar bis März) passiert, ist noch offen.
 - **Größenordnung:** An nassen Tagen liegt der Taupunkt bis zu **3,5 K** über dem Boden. Eine
@@ -45,7 +46,6 @@ Kosten sind **grobe Richtwerte ohne Angebot** (Stand 2026, brutto). Die Fläche 
 | 0 | Tropfentest: Ist der Beton beschichtet? | 0 € | Klärung | **sofort** |
 | 0 | Dachentwässerung, Hangseite und Auslauf der Drainage nach Regen prüfen | 0 € | Klärung, ggf. mittel | **sofort** |
 | 1 | Bodenfühler (Shelly 1 Gen3 + DS18B20) | ca. 100 € | bessere Warnung | **jetzt** |
-| 1 | Restlücken an der Vorhangseite schließen (Plane über dem kleinen Vorhang) | 50–300 € | gering | **jetzt** |
 | 1 | Wasserschieber und Mopps | 100–300 € | Abhilfe nach der Phase | **jetzt** |
 | 1 | Bodentrockner (Radialgebläse) | 300–800 € | schneller trocken nach der Phase | bei Bedarf |
 | 1 | Vorhandene Drainage spülen, ggf. Kamera und Rückstauklappe | 300–1.500 € | nur bei Feuchte von unten | nach Folientest |
@@ -110,10 +110,6 @@ lassen sich an echten Werten bewerten. Geräte und Anschluss:
 [einkaufsliste-bodensensor.md](einkaufsliste-bodensensor.md),
 [einkaufsliste-bodensensor-shellyparts.md](einkaufsliste-bodensensor-shellyparts.md).
 
-**Restlücken an der Vorhangseite schließen.** Über dem kleinen, um 90 Grad gedrehten Vorhang
-bleibt eine Öffnung zum Hang. Eine Plane oder ein Stück Vorhangstoff schließt sie für wenig Geld.
-Die Wirkung ist gering, solange die Waldseite offen ist, aber es kostet kaum etwas.
-
 **Wasserschieber und Mopps.** Breite Wasserschieber (60–75 cm, weiche Gummilippe) und
 Mikrofasermopps. Der Wasserfilm ist dünn und lässt sich abziehen. Das hilft erst, wenn die
 kritische Phase vorbei ist (Frühwarnsystem wieder grün); vorher bildet sich der Film neu.
@@ -132,7 +128,8 @@ Not auch, ist aber laut.
 ## Stufe 2: einige Tausend Euro
 
 **Windschutz an der Waldseite.** Das ist der größte Hebel ohne Heizung, denn fast die ganze
-Öffnung der Halle liegt hier. Ein schwerer Vorhang, eine PVC-Plane oder ein dichtes
+Öffnung der Halle liegt hier, und sie zeigt nach Süden, genau in den Wind, mit dem die milde,
+feuchte Luft kommt. Ein schwerer Vorhang, eine PVC-Plane oder ein dichtes
 Windschutznetz an der offenen Stirnseite (etwa 130–160 m², der Bogen reicht bis 6 m Höhe). Weniger Außenluft heißt weniger Wasser,
 das am Boden ankommen kann; die Luft in der Halle gleicht sich dann eher an den Boden an.
 Wichtig: auf- und zuziehbar, damit an trockenen Tagen gelüftet werden kann. Vorher klären:
@@ -206,4 +203,3 @@ Platte mit Heizrohren, neuer Belag. Wirkt sicher, ist aber mit Abstand am teuers
 - Gibt es an der Hangseite bereits eine Drainage oder Rinne? Wohin entwässert das Fallrohr an der
   Ecke zur Waldseite?
 - Wie hoch liegt die Platte über dem Wasserstand des Bachs, auch bei Hochwasser?
-- In welche Himmelsrichtung zeigen Waldseite und Vorhangseite?

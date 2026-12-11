@@ -31,9 +31,10 @@ keine GPS- oder Richtungsdaten, die Himmelsrichtung ist also weiter offen.
     bündig abschließt.
   - **Zum Winter hin sind alle Vorhänge geschlossen** (Stand 10.12.2026). Die nassen Tage im
     Dezember gab es also bei geschlossenen Vorhängen.
-  - Auch geschlossen bleibt Luft im Spiel (Innenbild): In den beiden Feldern direkt an der
-    Waldseite hängen Planen mit X-Verspannung und, von innen gesehen, einem Netz davor. **Über dem
-    kleinen, gedrehten Vorhang bleibt eine Öffnung**, durch die man Bäume und die Mauerkrone sieht.
+  - In den beiden Feldern direkt an der Waldseite hängen Planen mit X-Verspannung und, von innen
+    gesehen, einem Netz davor. Der kleine, gedrehte Vorhang ist **komplett geschlossen**; sein
+    oberer Teil ist eine **transparente Plane** (Sicht- und Lichtfenster). Durch sie sieht man auf
+    dem Innenbild Bäume und die Mauerkrone, es ist aber keine Öffnung.
   - Zwischen Wand und Dach ist auf der ganzen Länge ein **offener Streifen**.
   - Dahinter steht eine Mauer, das **Gelände dahinter liegt höher** als die Halle. Der Hang ist
     dicht bewaldet, zwischen Halle und Hang verläuft ein schmaler Weg.
@@ -53,6 +54,9 @@ keine GPS- oder Richtungsdaten, die Himmelsrichtung ist also weiter offen.
   damit vom Hang **unter der Platte hindurch zum Bach**. Das passt dazu, dass nasse Tage oft auf
   kräftigen Regen folgen, und stützt Ursache 2 (Feuchte von unten). Wie hoch die Platte über dem
   Wasserstand des Bachs liegt, ist nicht bekannt.
+- **Ausrichtung:** Die offene Waldseite zeigt nach **Süden** (Google Maps). Die Halle liegt also in
+  Nord-Süd-Richtung; nach dem Drohnenbild von Süden ist die Vorhang-/Hangseite im **Westen**, die
+  Bachseite im **Osten**, das Vereinsgebäude im Norden.
 - **Wald:** Die Halle ist auf allen Seiten dicht von Bäumen umgeben, die offene Stirnseite blickt
   auf eine Wiese mit Wald dahinter. Das Dach liegt großteils im Schatten und ist bemoost. Die Halle
   bekommt also wenig Sonne, Luft und Boden bleiben kühl und feucht; im Herbst fällt viel Laub
@@ -278,6 +282,40 @@ in der Regel trocken. Damit sind alle 95 Tage vom 05.09. bis 10.12.2026 beschrif
   heute und morgen. Für morgen wird eine Wettervorhersage verwendet, die an die Hallenwerte
   angepasst ist.
 
+## Vierte Auswertung: Wind (Stand 11.12.2026)
+
+Die offene Waldseite zeigt nach Süden. Wind aus Süd bis West kann also direkt in die Halle wehen.
+
+**DWD Konstanz (Station 2712)**, stündlicher Wind, Mittel 8–20 Uhr:
+
+| Tag | Beobachtung | Richtung | Wind (Mittel / max.) |
+|---|---|---|---|
+| 14.10. | trocken | Ost (114°) | 1,6 / 2,9 m/s |
+| 25.10. | **nass** | WSW (254°) | 5,9 / 8,4 m/s |
+| 16.11. | trocken | West (266°) | 4,0 / 5,9 m/s |
+| 17.11. | **nass** | WSW (254°) | 4,5 / 10,9 m/s |
+| 30.11. | unklar | ONO (71°) | 1,1 / 2,1 m/s |
+| 10.12. | **nass** | WSW (258°) | 4,8 / 8,7 m/s |
+
+Für 10.11., 11.11., 15.11. und 11.12. fehlen beim DWD die Windwerte. Im Mittel der Saison
+(05.09.–10.12.) wehte der Wind tagsüber mit 2,4 m/s.
+
+- **Alle vier nassen Tage mit Winddaten hatten kräftigen Wind aus WSW** (4,5–5,9 m/s im Mittel).
+  So kommt milde, feuchte Atlantikluft an. Der Wind drückt sie in die offene Südseite und bringt
+  sie schneller an den kalten Boden.
+- Zwei der drei „Doppelgänger“, die in Taupunkt und Luftfeuchte wie nasse Tage aussahen, hatten
+  nur **schwachen Ostwind** (14.10., 30.11.). Das kann erklären, warum sie trocken blieben bzw.
+  unklar sind.
+- Der 16.11. passt nicht ganz: West mit 4,0 m/s, trotzdem trocken. Er hatte aber nur 86–88 %
+  Luftfeuchte.
+- **WS90 vor Ort** (23.11.–11.12.): Die Station zeigt fast immer Süd bis Südsüdwest, auch bei
+  Windstille; im Tal wird der Wind offenbar umgelenkt. Am 9./10.12. kam er beständig aus
+  180–215°, also direkt in die offene Südseite, und war mit 1,3–1,6 m/s (Böen bis 8,4 m/s)
+  deutlich stärker als an den Tagen davor (0,2–0,8 m/s). Ob die Station genau nach Norden
+  ausgerichtet ist, ist nicht geprüft.
+- **Vorläufig:** Wind ist ein vielversprechender dritter Faktor neben Taupunkt und Regen, beruht
+  aber auf 6 Tagen. Für das Modell noch nicht genutzt.
+
 ## Laufende Prüfung des Frühwarnsystems
 
 Gemeldete Tage seit dem Start von `/warnsystem` (11.12.2026). Die Prozentwerte sind das, was die
@@ -321,9 +359,9 @@ Gegenmaßnahmen von kostenlos bis teuer: [massnahmenkatalog.md](massnahmenkatalo
 - **Weiter melden:** nasse Tage mit Uhrzeit und Stelle (Waldseite oder ganze Bahn). Auch
   trockene Tage helfen, an denen `/warnsystem` „möglicherweise nass“ oder mehr angezeigt hat.
   Und wann die Bahn nach einem nassen Tag wieder befahrbar war.
-- **Ausrichtung der Halle:** In welche Himmelsrichtung zeigen die offene Waldseite und die
-  Seite mit den Vorhängen? Dann lässt sich prüfen, ob Wind in die Halle hinein das Risiko
-  erhöht.
+- **Wind ins Modell?** Die Auswertung „Wind“ (oben) legt nahe, dass kräftiger West-/Südwestwind
+  das Risiko erhöht. Mit mehr Tagen prüfen; WS90-Windgeschwindigkeit ist ab 23.11. vorhanden.
+  Dazu klären, wie die WS90 montiert und nach Norden ausgerichtet ist.
 - **Bodentemperatur messen:** einen Fühler direkt auf oder knapp unter der Betonoberfläche,
   dann ist keine Schätzung mehr nötig. Das ist der wichtigste fehlende Messwert. Geräte, Links
   und Anschluss: [einkaufsliste-bodensensor.md](einkaufsliste-bodensensor.md).
