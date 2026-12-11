@@ -46,8 +46,8 @@ DAY_HOURS = range(8, 23)  # "today" / "tomorrow" = 08:00-22:59 local time
 # Day after tomorrow: probability per part of the day, rounded to 10 % because two days ahead
 # the forecast error of temperature and dew point (~2 K) is about the margin that decides wet or
 # dry. Later days are not assessed at all.
-DAY_PARTS = (("morning", "Vormittag", range(8, 12)), ("afternoon", "Nachmittag", range(12, 17)),
-             ("evening", "Abend", range(17, 23)))
+DAY_PARTS = (("morning", "Vormittag", range(8, 11)), ("midday", "Mittag", range(11, 14)),
+             ("afternoon", "Nachmittag", range(14, 17)), ("evening", "Abend", range(17, 20)))
 ROUGH_STEP = 0.1
 
 LEVELS = [  # (from probability, key, label)
@@ -275,7 +275,7 @@ def day_parts(hours: list[Hour], day, tz: ZoneInfo) -> dict | None:
             return None
         p = round(max(values) / ROUGH_STEP) * ROUGH_STEP
         lvl, label = level(p)
-        parts.append({"part": key, "name": name, "from": part_hours[0], "to": min(part_hours[-1] + 1, 22),
+        parts.append({"part": key, "name": name, "from": part_hours[0], "to": part_hours[-1] + 1,
                       "probability": round(p, 2), "level": lvl, "label": label})
     top = max(parts, key=lambda x: x["probability"])
     return {"day": day.isoformat(), "probability": top["probability"], "level": top["level"],

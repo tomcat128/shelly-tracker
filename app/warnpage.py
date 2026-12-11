@@ -351,6 +351,7 @@ def _day_card(title: str, d: dict | None, hours: str, missing: str = "") -> str:
 
 
 WEEKDAYS = ["Mo", "Di", "Mi", "Do", "Fr", "Sa", "So"]
+SHORT_LABELS = {"low": "trocken", "possible": "möglich", "likely": "wahrscheinlich", "high": "sehr wahrscheinlich"}
 
 
 def _day_after_card(t: dict | None) -> str:
@@ -362,7 +363,7 @@ def _day_after_card(t: dict | None) -> str:
         f"""<div class="part lvl-{x['level']}"><div class="part-name">{x['name']}
         <span class="muted">{x['from']}–{x['to']} Uhr</span></div>
         <div class="part-pct">ca. {_pct(x['probability'])}</div>
-        <span class="badge">{escape(x['label'])}</span></div>"""
+        <span class="badge" title="{escape(x['label'])}">{SHORT_LABELS[x['level']]}</span></div>"""
         for x in t["parts"])
     return f"""<section class="card dayafter lvl-{t['level']}">
     <h2>Übermorgen <span class="muted">{day} · Vorhersage, unsicherer</span></h2>
@@ -473,12 +474,12 @@ PAGE = """<!doctype html>
            padding: 16px 20px; margin-bottom: 14px; }}
   .now {{ border-left: 6px solid var(--lvl); }}
   .dayafter {{ border-top: 4px solid var(--lvl); }}
-  .parts {{ display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }}
+  .parts {{ display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; }}
   .part {{ border-left: 4px solid var(--lvl); padding: 2px 0 2px 10px; }}
   .part-name {{ font-weight: 600; font-size: 14px; }}
   .part-name .muted {{ font-weight: 400; font-size: 13px; display: block; }}
   .part-pct {{ font-size: 24px; font-weight: 700; font-variant-numeric: tabular-nums; margin: 2px 0 4px; }}
-  .part .badge {{ font-size: 12px; padding: 2px 8px; }}
+  .part .badge {{ font-size: 12px; padding: 2px 8px; white-space: nowrap; }}
   @media (max-width: 560px) {{ .parts {{ grid-template-columns: 1fr; }}
     .part {{ display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }}
     .part-pct {{ margin: 0; font-size: 20px; }} }}

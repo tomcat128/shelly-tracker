@@ -194,10 +194,10 @@ Wenn die App aus dem Internet erreichbar ist, gehört sie hinter einen Reverse-P
 Die Seite `/warnsystem` zeigt, wie wahrscheinlich die Rollsportbahn gerade nass ist, weil sich
 Kondenswasser auf dem Beton bildet („die Bahn schwitzt“). Sie zeigt auch die Wahrscheinlichkeit
 für den Rest des Tages, für morgen (8–22 Uhr) und einen Stundenverlauf. Für übermorgen zeigt sie
-die Wahrscheinlichkeit getrennt für Vormittag (8–12 Uhr), Nachmittag (12–17 Uhr) und Abend
-(17–22 Uhr), gerundet auf 10 %. Zwei Tage im Voraus liegt die Vorhersage von Temperatur und Taupunkt
-oft um 2 K daneben, und das ist etwa der Abstand, der über nass oder trocken entscheidet. Weiter
-voraus gibt es keine Einschätzung. Dieselben Werte liefert
+die Wahrscheinlichkeit getrennt für 8–11, 11–14, 14–17 und 17–20 Uhr, gerundet auf 10 %. Zwei Tage
+im Voraus liegt die Vorhersage von Temperatur und Taupunkt oft um 2 K daneben, und das ist etwa der
+Abstand, der über nass oder trocken entscheidet. Weiter voraus gibt es keine Einschätzung.
+Dieselben Werte liefert
 `GET /api/warnsystem` als JSON. Beides ist öffentlich, auch wenn `API_TOKEN` oder `PAGE_PIN`
 gesetzt sind.
 

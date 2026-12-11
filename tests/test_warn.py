@@ -99,7 +99,8 @@ def test_warnsystem_cold_then_humid(tmp_path, fake):
         assert data["tomorrow"]["probability"] > 0.5  # forecast: mild and humid after cold days
         assert data["tomorrow"]["measured"] is False
         after = data["day_after"]
-        assert [x["part"] for x in after["parts"]] == ["morning", "afternoon", "evening"]
+        assert [x["part"] for x in after["parts"]] == ["morning", "midday", "afternoon", "evening"]
+        assert [(x["from"], x["to"]) for x in after["parts"]] == [(8, 11), (11, 14), (14, 17), (17, 20)]
         assert after["probability"] > 0.5 and after["rough"]
         assert all(abs(x["probability"] * 10 - round(x["probability"] * 10)) < 1e-9 for x in after["parts"])
         assert data["hours"][0]["measured"] is True and data["hours"][-1]["measured"] is False
