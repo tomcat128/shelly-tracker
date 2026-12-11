@@ -11,7 +11,7 @@ sondern eine Suche nach passenden Artikeln.
 ## So hängt alles zusammen
 
 ```
-Fühler im Beton ──(3 Adern)──► Shelly Plus Add-on ──(aufgesteckt)──► Shelly Plus 1 ──(WLAN)──► Shelly Cloud ──► Tracker
+Fühler im Beton ──(3 Adern)──► Shelly Plus Add-on ──(aufgesteckt)──► Shelly 1 Gen3 ──(WLAN)──► Shelly Cloud ──► Tracker
                                                                           ▲
                                                            Strom: 12-V-Netzteil (Variante A)
                                                                oder 230 V (Variante B)
@@ -21,12 +21,16 @@ Fühler im Beton ──(3 Adern)──► Shelly Plus Add-on ──(aufgesteckt)
 
 | # | Gerät | Wofür | Menge | ca. Preis | Link |
 |---|---|---|---|---|---|
-| 1 | **Shelly Plus 1** | Schickt die Messwerte per WLAN in die Cloud. Kann mit 12 V Gleichstrom oder 230 V betrieben werden. | 1 | 15–20 € | [Amazon](https://www.amazon.de/Shelly-elektronischen-kostenloser-Kompatibel-Garagentore/dp/B0B96TLL7G) |
-| 2 | **Shelly Plus Add-on** | Wird auf den Shelly Plus 1 gesteckt. Hat die Klemmen VCC, DATA und GND für bis zu 5 Fühler und ist vom Netz getrennt. | 1 | 12–15 € | [Amazon](https://www.amazon.de/-/en/Shelly-Plus-Add-Interface-Temperature/dp/B0BRBMKB53) |
+| 1 | **Shelly 1 Gen3** (2er-Pack) | Schickt die Messwerte per WLAN in die Cloud. Läuft mit 12 V Gleichstrom (stabilisiert), 24–48 V Gleichstrom oder 230 V. Der zweite dient als Ersatz oder für einen weiteren Messpunkt. | 1 Pack | ca. 30 € | [Amazon](https://www.amazon.de/dp/B0DFHHFJ15) |
+| 2 | **Shelly Plus Add-on** | Wird auf den Shelly 1 Gen3 gesteckt. Hat die Klemmen VCC, DATA und GND für bis zu 5 Fühler und ist vom Netz getrennt. | 1 | 12–15 € | [Amazon](https://www.amazon.de/-/en/Shelly-Plus-Add-Interface-Temperature/dp/B0BRBMKB53) |
 | 3 | **Temperaturfühler DS18B20, Shelly, 3 Stück, 1 m Kabel** | Ein Fühler an der Oberfläche, einer 4–5 cm tief, einer als Ersatz | 1 Pack | ca. 16 € | [Amazon](https://www.amazon.de/SHELLY-Temperatursensor-DS18B20-3-St%C3%BCck/dp/B0CVL1ZJZR) |
 | 4 | **Feuchtraum-Abzweigdose IP65** mit Kabelverschraubungen | Gehäuse für Shelly und Add-on an der Wand | 1 | ca. 12 € | [Amazon](https://www.amazon.de/Abzweigdose-Wasserdicht-Aufputz-Verteilerkasten-150x110x70-Kabelverschraubungen/dp/B0F6YGYR7K) |
 | 5 | **Wärmeleitpaste** (z. B. Arctic MX-4, 4 g) | Guter Wärmekontakt zwischen Fühler und Beton | 1 | ca. 6 € | [Amazon](https://www.amazon.de/ARCTIC-MX-4-Gramm-Hochleistungs-W%C3%A4rmeleitpaste-W%C3%A4rmeleitf%C3%A4higkeit/dp/B0045JCFLY) |
 | 6 | **2K-Epoxid-Reparaturmörtel, 1 kg** | Bohrloch bündig verschließen | 1 | 15–25 € | [Amazon](https://www.amazon.de/SRM-50-Reparaturm%C3%B6rtel-auf-Epoxidharz-Basis/dp/B09W1BCYPJ) |
+
+**Alternative zu Nr. 1:** Shelly Plus 1, das Vorgängermodell. Er läuft ebenfalls mit 12 V und passt
+zum Add-on. [Amazon](https://www.amazon.de/Shelly-elektronischen-kostenloser-Kompatibel-Garagentore/dp/B0B96TLL7G).
+Achtung: Den **Shelly 1 Mini Gen3** nicht nehmen, er steht nicht auf Shellys Liste der Geräte für das Add-on.
 
 **Alternative zu Nr. 3, wenn die Dose mehr als 1 m vom Messpunkt entfernt ist:** Fühler mit
 **3 m Kabel**. Dann ist kein Verlängern und keine Klemmstelle im feuchten Bereich nötig.
@@ -38,7 +42,8 @@ Das ist nicht das Original von Shelly, laut Verkäufer aber kompatibel.
 ### Variante A: 12-V-Steckernetzteil (empfohlen, wenn eine Steckdose in der Nähe ist)
 
 Hier gibt es keine 230-V-Arbeiten in der Dose, das kann jeder selbst anschließen. Der Shelly
-Plus 1 hat dafür eigene Klemmen (+12V und GND).
+1 Gen3 wird dabei über seine Klemmen L und N versorgt. Plus und Minus genau nach dem
+12-V-Schaltplan in der beiliegenden Anleitung anschließen.
 
 | # | Gerät | Wofür | Menge | ca. Preis | Link |
 |---|---|---|---|---|---|
@@ -49,7 +54,7 @@ Wichtig: Das Netzteil muss **stabilisiert** sein, so verlangt es Shelly.
 
 ### Variante B: fester 230-V-Anschluss
 
-Der Shelly Plus 1 wird an L und N angeschlossen. **Das darf nur ein Elektriker machen.** Es
+Der Shelly 1 Gen3 wird an L und N angeschlossen. **Das darf nur ein Elektriker machen.** Es
 fallen keine weiteren Teile von dieser Liste an, Leitung und Sicherung stellt der Elektriker.
 
 ## Bei Bedarf
@@ -64,8 +69,10 @@ fallen keine weiteren Teile von dieser Liste an, Leitung und Sicherung stellt de
 
 ## Summe
 
-- **Variante A** (12-V-Netzteil, ohne „bei Bedarf“): etwa **90–110 €**.
-- **Variante B** (230 V): etwa **75–95 €** plus Elektriker.
+- **Variante A** (12-V-Netzteil, ohne „bei Bedarf“): etwa **100–120 €**.
+- **Variante B** (230 V): etwa **85–105 €** plus Elektriker.
+
+Darin ist der 2er-Pack Shelly enthalten; mit nur einem Shelly etwa 15 € weniger.
 
 ## Anschluss der Fühler am Add-on
 
@@ -88,6 +95,8 @@ schwarzen an GND. Bei Fühlern anderer Hersteller gilt die Farbangabe im Datenbl
 
 ## Quellen
 
+- Shelly 1 Gen3, Versorgung 110–240 V AC, 24–48 V DC oder 12 V DC (stabilisiert):
+  <https://kb.shelly.cloud/knowledge-base/shelly-1-gen3>
 - Shelly Plus 1, Versorgung 110–240 V AC, 24–48 V DC oder 12 V DC:
   <https://www.shelly.com/de/blogs/documentation/shelly-plus-1>
 - Shelly Plus Add-on, kompatible Geräte und bis zu 5 DS18B20:
