@@ -15,3 +15,9 @@ Historie (04.09.2026) bis zur Stunde vor der ersten eigenen Messung des Trackers
 
 Abgerufen mit `scripts/import_ht1_history.py`, siehe [scripts/MANUAL.md](../../scripts/MANUAL.md).
 Dasselbe Skript schreibt die Werte auch in die Datenbank.
+
+## Fortsetzung ab 23.11.2026
+
+`ht1-stundenwerte-2026-11-23_2026-12-11.csv` setzt die Reihe lückenlos fort (23.11.2026,
+08:00 bis 11.12.2026, 10:00 Ortszeit; gleiche Spalten), ebenfalls aus der Shelly Cloud. Für
+diesen Zeitraum gibt es zusätzlich die Minutenwerte des Trackers.

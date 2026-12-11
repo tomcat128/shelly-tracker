@@ -1,5 +1,10 @@
 # Analyse: Halle der Rollsportanlage
 
+**Bericht für den Vorstand:** [`Bericht-Bahn-schwitzt.pdf`](Bericht-Bahn-schwitzt.pdf)
+(4 Seiten). Er wird mit `python3 Analyse/bericht_vorstand.py` neu erzeugt und braucht dafür
+matplotlib und reportlab. Die Grafiken liegen auch einzeln in `bilder/`. Die Regenwerte
+stammen vom DWD, Station Konstanz (`daten/`, Quelle: Deutscher Wetterdienst).
+
 ## Standort
 
 Rollsportanlage, Salesianerweg 12, Konstanz.
