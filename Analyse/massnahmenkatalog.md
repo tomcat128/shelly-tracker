@@ -50,7 +50,7 @@ Kosten sind **grobe Richtwerte ohne Angebot** (Stand 2026, brutto). Die Fläche 
 | 1 | Bodentrockner (Radialgebläse) | 300–800 € | schneller trocken nach der Phase | bei Bedarf |
 | 1 | Vorhandene Drainage spülen, ggf. Kamera und Rückstauklappe | 300–1.500 € | nur bei Feuchte von unten | nach Folientest |
 | 2 | Offenen Streifen zwischen Wand und Dach abdecken (Netz/Platten) | 2.000–6.000 € | gering bis mittel, unsicher | nach dem Windschutz |
-| 2 | Windschutz an der Waldseite: Winterplane bis Querträger mit Polycarbonat und 2 Vorhängen | 1.500–38.000 € | mittel, größter Hebel ohne Heizung | Provisorium diesen Winter |
+| 2 | Windschutz an der Waldseite: Winterplane bis Querträger mit Polycarbonat und 2 Vorhängen | 1.500–46.000 € | mittel, größter Hebel ohne Heizung | Provisorium diesen Winter |
 | 2 | Hydrophobierung des Betons | 4.000–12.000 € | unsicher | nur mit Probefläche |
 | 2 | Drainage an der Hangseite | 5.000–25.000 € | bei Feuchte von unten | nach Folientest |
 | 3 | Infrarot-Dunkelstrahler über der Bahn | 25.000–60.000 € + Betrieb | hoch | wenn viele nasse Tage |
@@ -152,8 +152,14 @@ Vorhänge. Skizze: [Hallenbilder/skizze-quertraeger-plexiglas-vorhaenge.jpg](Hal
   Seiten und in der Mitte eine Überlappung (Klett oder Reißverschluss), damit der Wind sie nicht
   aufbläht. Geöffnet liegen sie gebündelt an den Seiten der Öffnung.
 - **Grobe Kosten:** Träger mit Statik und Montage 8.000–20.000 €, Polycarbonat mit
-  Unterkonstruktion 3.000–6.000 €, zwei Vorhänge mit Laufschiene 6.000–12.000 €; zusammen etwa
-  17.000–38.000 €. Richtwerte ohne Angebot.
+  Unterkonstruktion 3.000–6.000 €, zwei Vorhänge mit Laufschiene 13.000–20.000 € (siehe unten);
+  zusammen etwa 24.000–46.000 €. Richtwerte ohne Angebot.
+- **Vergleichswert:** Der kleine, um 90 Grad gedrehte Vorhang an der Hangseite hat **ca. 2.400 €**
+  gekostet. Bei geschätzt 2–3 m × 4 m (8–12 m², Maße noch zu bestätigen) sind das 200–300 €/m²,
+  davon ein fester Anteil für Aufmaß, Anfahrt und Montage (grob 800–1.200 €) und 120–160 €/m² für
+  Plane, Fenster und Schiene. Hochgerechnet auf die Südseite (25–30 m × 4 m = 100–120 m²): fester
+  Anteil 1.500–2.500 € (mehr Montage, Hubbühne) plus 100–120 m² × 120–160 €/m², also etwa
+  **13.000–20.000 € für die beiden großen Vorhänge** mit Laufschiene, ohne Träger und Platten.
 
 Frühere Skizze mit sechs Bahnen und Netz im Giebeldreieck:
 [Hallenbilder/skizze-windschutz-suedseite.jpg](Hallenbilder/skizze-windschutz-suedseite.jpg)
