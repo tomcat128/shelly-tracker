@@ -50,7 +50,7 @@ Kosten sind **grobe Richtwerte ohne Angebot** (Stand 2026, brutto). Die Fläche 
 | 1 | Bodentrockner (Radialgebläse) | 300–800 € | schneller trocken nach der Phase | bei Bedarf |
 | 1 | Vorhandene Drainage spülen, ggf. Kamera und Rückstauklappe | 300–1.500 € | nur bei Feuchte von unten | nach Folientest |
 | 2 | Offenen Streifen zwischen Wand und Dach abdecken (Netz/Platten) | 2.000–6.000 € | gering bis mittel, unsicher | nach dem Windschutz |
-| 2 | Windschutz/Vorhang an der Waldseite | 5.000–20.000 € | mittel, größter Hebel ohne Heizung | Provisorium diesen Winter |
+| 2 | Windschutz/Vorhang an der Waldseite (Winterplane bis Rollvorhang) | 1.500–25.000 € | mittel, größter Hebel ohne Heizung | Provisorium diesen Winter |
 | 2 | Hydrophobierung des Betons | 4.000–12.000 € | unsicher | nur mit Probefläche |
 | 2 | Drainage an der Hangseite | 5.000–25.000 € | bei Feuchte von unten | nach Folientest |
 | 3 | Infrarot-Dunkelstrahler über der Bahn | 25.000–60.000 € + Betrieb | hoch | wenn viele nasse Tage |
@@ -129,12 +129,46 @@ Not auch, ist aber laut.
 
 **Windschutz an der Waldseite.** Das ist der größte Hebel ohne Heizung, denn fast die ganze
 Öffnung der Halle liegt hier, und sie zeigt nach Süden, genau in den Wind, mit dem die milde,
-feuchte Luft kommt. Ein schwerer Vorhang, eine PVC-Plane oder ein dichtes
-Windschutznetz an der offenen Stirnseite (etwa 130–160 m², der Bogen reicht bis 6 m Höhe). Weniger Außenluft heißt weniger Wasser,
-das am Boden ankommen kann; die Luft in der Halle gleicht sich dann eher an den Boden an.
-Wichtig: auf- und zuziehbar, damit an trockenen Tagen gelüftet werden kann. Vorher klären:
-Statik und Windlast, Brandschutz, ob eine Genehmigung nötig ist. Am besten zuerst mit einem
-günstigen Provisorium (Bauplane auf einem Teil der Breite) testen und mit dem Bodenfühler messen.
+feuchte Luft kommt. Die Stirnseite ist etwa 25–30 m breit, 4 m hoch an den Seiten und unter dem
+First höher, zusammen etwa 130–160 m². Weniger Außenluft heißt weniger Wasser, das am Boden
+ankommen kann; die Luft in der Halle gleicht sich dann eher an den Boden an.
+
+Mögliche Systeme (aus Stallbau und Reithallen bekannt):
+
+| System | Aufbau | Bedienung | grobe Kosten |
+|---|---|---|---|
+| **A: Winterplane** | Ösenplane (LKW-Plane), an Stahlseilen oder Rahmen mit Expandern abgespannt, im Frühjahr abgenommen | zweimal im Jahr | 1.500–4.000 € |
+| **B: Schiebevorhang** | Planenbahnen an Rollen in einer Laufschiene, seitlich zusammengeschoben, wie die vorhandenen Vorhänge | von Hand, jederzeit | 8.000–20.000 € |
+| **C: Rollvorhang** | Plane wickelt sich auf eine Welle, mit Seil- oder Schienenführung an den Stützen | Kurbel oder Motor | 10.000–25.000 € |
+| **D: Windschutznetz** | luftdurchlässiges Netz statt dichter Plane, als A, B oder C | wie oben | etwas günstiger als Plane |
+
+- **Giebeldreieck fest, unten beweglich:** Das Dreieck über 4 m (unter dem First) kann man das
+  ganze Jahr fest mit Netz oder Plane schließen. Beweglich muss nur der rechteckige Teil darunter
+  sein (25–30 m × 4 m). Das vereinfacht Schiene oder Rollo deutlich.
+- **Befestigung:** Die Stirnseite hat keine Zwischenstützen. Eine Laufschiene braucht Halt am
+  Giebelträger oder am letzten Binder; ein Rollvorhang braucht seitliche Führungen, also
+  Zwischenpfosten etwa alle 5 m (das passt zum Binderabstand). Alternativ den Vorhang am ersten
+  Binder **innen** vor der Bande aufhängen: Der Stahlträger ist ein fertiger, tragfähiger Rahmen
+  über die ganze Breite.
+- **Windlast:** Eine dichte Plane von 100–150 m² fängt bei Sturm viel Kraft ein. Ein Statiker muss
+  prüfen, was Träger und Fundament aushalten. **Windschutznetze** (z. B. 70–80 % Windbremsung)
+  verringern die Last deutlich und lassen etwas Luft durch. Für das Problem reicht das
+  wahrscheinlich: Es geht darum, den Wind abzubremsen, der die feuchte Luft hineindrückt, nicht
+  um eine dichte Halle.
+- **Licht:** Transparente Streifen in der Plane, wie beim kleinen Vorhang an der Hangseite.
+- **Durchgang und Rettungsweg:** Eine Tür in der Plane (Reißverschluss oder überlappende Bahnen)
+  für Zugang zum Kiesplatz; Brandschutz und Rettungswege mit der Gemeinde bzw. dem Eigentümer
+  klären.
+- **Anbieter:** Hersteller von Wind- und Wetterschutz für Ställe und Reithallen bieten
+  Rollvorhänge mit Kurbel oder Funkmotor und Schiebevorhänge aus Plane oder Netz an, z. B.
+  Siepmann ([Rollvorhang mit Seil](https://www.siepmann.net/download/651800/Rollvorhang%20mit%20Seil.pdf),
+  [Schiebevorhänge](https://www.siepmann.net/download/schiebevorhaenge-montageanleitung.pdf)) oder
+  Huesker (Lubratec, [agriexpo](https://www.agriexpo.online/de/prod/huesker-synthetic-gmbh/product-171862-25506.html)).
+  Ob ein System für eine Öffnung dieser Größe und die Windlast geeignet ist, muss der Anbieter
+  bestätigen.
+- **Empfehlung:** Zuerst diesen Winter ein Provisorium (Bauplane oder Netz auf einem Teil der
+  Breite, z. B. auf der Westhälfte, wo der Wind ankommt) und mit dem Bodenfühler messen. Wirkt es,
+  dann Angebote für B oder C mit festem Giebeldreieck einholen.
 
 **Offener Streifen zwischen Wand und Dach.** Über die ganze Länge der Längsseite strömt hier Luft
 herein. Ein Windschutznetz oder Lichtplatten verringern das. Vorsicht: Der Streifen lüftet auch
