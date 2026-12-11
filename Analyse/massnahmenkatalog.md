@@ -162,6 +162,21 @@ Vorhänge. Skizze: [Hallenbilder/skizze-quertraeger-plexiglas-vorhaenge.jpg](Hal
   - Einsparen lässt sich mit Eigenleistung, z. B. bei den Fundamenten der Bodenhülsen.
   - Mit den 6 Vorhängen (13.000–20.000 €) und den Abspannpunkten käme alles auf etwa
     **28.000–50.000 €**.
+- **Oben aufgehängt statt Pfosten (damit es nicht wie ein Gitter wirkt):** Skizze:
+  [Hallenbilder/skizze-quertraeger-aufgehaengt.jpg](Hallenbilder/skizze-quertraeger-aufgehaengt.jpg).
+  - **Hänger** alle 5 m vom schrägen Giebelrahmen senkrecht hinunter zum Querträger. Sie tragen
+    sein Gewicht und das der Vorhänge und sitzen in den Fugen der Polycarbonat-Platten, wirken
+    also wie Sprossen.
+  - **Windverband** auf 4 m Höhe: Diagonalen vom Querträger waagerecht nach innen zum ersten
+    vorhandenen Binder (5 m weiter). Er nimmt den Winddruck auf und leitet ihn in die Halle; für
+    den Wind ist der Träger damit nur noch 5 m frei gespannt. Von unten sieht man ihn kaum, er
+    liegt über Kopfhöhe im Dach.
+  - In der Öffnung steht **nichts**: unten nur Bodenanker alle 5 m mit Spannseil, an dem der Saum
+    etwa alle 1 m eingehakt wird.
+  - Der Statiker muss prüfen, ob Giebelrahmen und erster Binder die zusätzlichen Lasten aufnehmen.
+  - **Kosten:** Hänger und Windverband grob 3.000–6.000 € statt 2.000–4.000 € für Steckpfosten mit
+    Hülsen; der Träger selbst kann leicht bleiben. Insgesamt etwa gleich teuer wie die Variante
+    mit Pfosten, ohne jährliches Ein- und Ausbauen.
 - **Ohne Pfosten, nur Bodenanker alle 5 m:** Je ein Anker an jedem Stoß der Bahnen (5–7 Stück).
   - Der Winddruck auf die Vorhänge geht dann je etwa zur Hälfte in den Querträger und in die
     Anker. Bei Sturm sind das auf 100–120 m² grob 30–70 kN, also einige Tonnen; jeder Anker muss
