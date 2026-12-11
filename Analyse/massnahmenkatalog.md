@@ -138,8 +138,10 @@ ankommen kann; die Luft in der Halle gleicht sich dann eher an den Boden an.
 
 **Bevorzugte Variante (Vorschlag aus dem Verein, 11.12.2026):** Quer zur Halle einen neuen
 Stahlträger auf der Höhe einziehen, an der die Dachträger zur Mitte hin ansteigen (Traufhöhe,
-ca. 4 m). Darüber das Giebeldreieck fest mit transparenten Platten schließen, darunter zwei große
-Vorhänge. Skizze: [Hallenbilder/skizze-quertraeger-plexiglas-vorhaenge.jpg](Hallenbilder/skizze-quertraeger-plexiglas-vorhaenge.jpg).
+ca. 4 m). Darüber das Giebeldreieck fest mit transparenten Platten schließen, darunter Vorhänge
+(zuerst zwei große, inzwischen eher sechs, siehe unten). Skizzen:
+[mit Steckpfosten](Hallenbilder/skizze-quertraeger-6-vorhaenge-pfosten.jpg) und
+[oben aufgehängt, ohne Pfosten](Hallenbilder/skizze-quertraeger-aufgehaengt.jpg).
 
 - **Vorteile:** Das Dreieck bleibt hell und ist dauerhaft dicht. Der Träger ist eine gerade,
   tragfähige Kante für die Laufschiene; die Vorhänge müssen nur das Rechteck darunter schließen.
@@ -261,9 +263,6 @@ Vorhänge. Skizze: [Hallenbilder/skizze-quertraeger-plexiglas-vorhaenge.jpg](Hal
   Plane, Fenster und Schiene. Hochgerechnet auf die Südseite (25–30 m × 4 m = 100–120 m²): fester
   Anteil 1.500–2.500 € (mehr Montage, Hubbühne) plus 100–120 m² × 120–160 €/m², also etwa
   **13.000–20.000 € für die beiden großen Vorhänge** mit Laufschiene, ohne Träger und Platten.
-
-Frühere Skizze mit sechs Bahnen und Netz im Giebeldreieck:
-[Hallenbilder/skizze-windschutz-suedseite.jpg](Hallenbilder/skizze-windschutz-suedseite.jpg)
 
 Mögliche Systeme (aus Stallbau und Reithallen bekannt):
 
