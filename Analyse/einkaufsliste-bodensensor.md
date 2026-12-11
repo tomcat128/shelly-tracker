@@ -28,9 +28,8 @@ Fühler im Beton ──(3 Adern)──► Shelly Plus Add-on ──(aufgesteckt)
 | 5 | **Wärmeleitpaste** (z. B. Arctic MX-4, 4 g) | Guter Wärmekontakt zwischen Fühler und Beton | 1 | ca. 6 € | [Amazon](https://www.amazon.de/ARCTIC-MX-4-Gramm-Hochleistungs-W%C3%A4rmeleitpaste-W%C3%A4rmeleitf%C3%A4higkeit/dp/B0045JCFLY) |
 | 6 | **2K-Epoxid-Reparaturmörtel, 1 kg** | Bohrloch bündig verschließen | 1 | 15–25 € | [Amazon](https://www.amazon.de/SRM-50-Reparaturm%C3%B6rtel-auf-Epoxidharz-Basis/dp/B09W1BCYPJ) |
 
-**Alternative zu Nr. 1:** Shelly Plus 1, das Vorgängermodell. Er läuft ebenfalls mit 12 V und passt
-zum Add-on. [Amazon](https://www.amazon.de/Shelly-elektronischen-kostenloser-Kompatibel-Garagentore/dp/B0B96TLL7G).
-Achtung: Den **Shelly 1 Mini Gen3** nicht nehmen, er steht nicht auf Shellys Liste der Geräte für das Add-on.
+**Zu Nr. 1:** Das Vorgängermodell Shelly Plus 1 gibt es nicht mehr zu kaufen.
+Den **Shelly 1 Mini Gen3** nicht nehmen, er steht nicht auf Shellys Liste der Geräte für das Add-on.
 
 **Alternative zu Nr. 3, wenn die Dose mehr als 1 m vom Messpunkt entfernt ist:** Fühler mit
 **3 m Kabel**. Dann ist kein Verlängern und keine Klemmstelle im feuchten Bereich nötig.
@@ -97,7 +96,5 @@ schwarzen an GND. Bei Fühlern anderer Hersteller gilt die Farbangabe im Datenbl
 
 - Shelly 1 Gen3, Versorgung 110–240 V AC, 24–48 V DC oder 12 V DC (stabilisiert):
   <https://kb.shelly.cloud/knowledge-base/shelly-1-gen3>
-- Shelly Plus 1, Versorgung 110–240 V AC, 24–48 V DC oder 12 V DC:
-  <https://www.shelly.com/de/blogs/documentation/shelly-plus-1>
 - Shelly Plus Add-on, kompatible Geräte und bis zu 5 DS18B20:
   <https://www.shelly.com/de/blogs/documentation/shelly-plus-add-on>
