@@ -243,6 +243,23 @@ eingestuft hatte.
   heute und morgen. Für morgen wird eine Wettervorhersage verwendet, die an die Hallenwerte
   angepasst ist.
 
+## Laufende Prüfung des Frühwarnsystems
+
+Gemeldete Tage seit dem Start von `/warnsystem` (11.12.2026). Die Prozentwerte sind das, was die
+Seite zum Zeitpunkt der Meldung angezeigt hat.
+
+| Tag | Meldung | Warnsystem | Hallenwerte zur Meldung | passt? |
+|---|---|---|---|---|
+| Fr, 11.12. | 12 Uhr trocken, befahrbar | 10 %, „voraussichtlich trocken“ | 5,5 °C, 89 %, Taupunkt 1,2 K unter Boden (geschätzt) | ja |
+
+- **11.12.:** Taupunkt unter der geschätzten Bodentemperatur, also kein Kondenswasser. Die
+  Luftfeuchte von 89 % allein reicht nicht. Der Tag nach dem nassen 10.12. war damit trocken.
+- `kalibrierung.py` wertet nur abgeschlossene Tage aus. Der 11.12. geht also ab dem 12.12. in die
+  Prüfung ein. Die Meldung gilt für den Vormittag. Wird die Bahn später doch nass, den Eintrag in
+  `beobachtungen.csv` ändern.
+- Kalibrierung mit dem Stand vom 11.12. unverändert: alle 5 nassen Tage ≥ 50 %, einziger
+  Fehlalarm ≥ 50 % bleibt der 14.10. Die Parameter in `app/warn.py` bleiben, wie sie sind.
+
 ## Neue Beobachtungen melden und das Modell nachführen
 
 1. Den Tag in [`beobachtungen.csv`](beobachtungen.csv) eintragen.
@@ -259,12 +276,11 @@ eingestuft hatte.
 
 ## Nächste Schritte
 
-- **10.12. und 30.11. prüfen:** War die Bahn an diesen Tagen nass? Damit lässt sich die
-  Arbeitsregel bestätigen oder korrigieren. Bitte in `beobachtungen.csv` eintragen.
+- **Weiter melden:** nasse Tage mit Uhrzeit und Stelle (Waldseite oder ganze Bahn). Auch
+  trockene Tage helfen, an denen `/warnsystem` „möglicherweise nass“ oder mehr angezeigt hat.
+  Und wann die Bahn nach einem nassen Tag wieder befahrbar war.
 - **Ausrichtung der Halle:** In welche Himmelsrichtung zeigen die offene Waldseite und die
   Seite mit den Vorhängen? Dann lässt sich prüfen, ob Wind in die Halle hinein das Risiko
   erhöht.
 - **Bodentemperatur messen:** einen Fühler direkt auf oder knapp unter der Betonoberfläche,
   dann ist keine Schätzung mehr nötig. Das ist der wichtigste fehlende Messwert.
-- **Warnung:** Wenn sich die Regel bestätigt, kann der Tracker sie laufend auswerten, etwa
-  als „Bahn heute wahrscheinlich nass“ auf der Startseite.
