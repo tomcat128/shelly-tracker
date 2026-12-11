@@ -187,6 +187,7 @@ Wenn die App aus dem Internet erreichbar ist, gehört sie hinter einen Reverse-P
 | `WARN_LAT` / `WARN_LON` | `47.66` / `9.18` | Frühwarnsystem: Ort der Wettervorhersage (Konstanz) |
 | `WARN_FORECAST` | `true` | Frühwarnsystem: Wettervorhersage abrufen |
 | `WARN_PUSH` | `true` | Frühwarnsystem: Benachrichtigungen (Web-Push) anbieten |
+| `OBSERVATIONS_FILE` | `Analyse/beobachtungen.csv` | Archiv: Datei mit den gemeldeten Tagen |
 | `WARN_PUSH_SUBJECT` | leer | Kontakt für die Push-Dienste (`https://…` oder `mailto:…`); leer = Adresse von `/warnsystem` |
 
 ## Frühwarnsystem: Ist die Bahn nass? (`/warnsystem`)
@@ -215,6 +216,19 @@ gesetzt sind.
   - Ohne Vorhersage zeigt die Seite nur den aktuellen Stand.
 - **Kalibrierung:** Die Parameter sind an den beobachteten Tagen in `Analyse/beobachtungen.csv`
   angepasst. Siehe [Analyse/README.md](Analyse/README.md) und `Analyse/kalibrierung.py`.
+
+### Archiv (`/warnsystem/archiv`)
+
+Vergangene Tage ab dem 23.11.2026: Über einen Kalender (oder Vortag/Folgetag) wählt man einen Tag
+und sieht pro Stunde die Werte des Hallensensors mit dem Modell (Taupunkt, geschätzter Boden,
+Wahrscheinlichkeit) neben der Wetterstation WS90 (Luft, Taupunkt, Waldseite, Regen, Wind). Oben
+stehen die Beobachtung des Tages, der höchste Wert des Modells und der Regen am Tag.
+
+- Die gemeldeten Tage aus `Analyse/beobachtungen.csv` stehen als Schnellauswahl über der Tabelle.
+  Ohne Angabe zeigt die Seite den letzten gemeldeten nassen Tag.
+- Die Datei kommt mit dem Docker-Image auf den Server. **Neu gemeldete Tage erscheinen im Archiv
+  also erst nach dem nächsten Image.** Mit `OBSERVATIONS_FILE` kann man eine andere Datei angeben.
+- Dieselben Werte liefert `GET /api/warnsystem/archiv?tag=2026-12-10` als JSON.
 
 ### Benachrichtigungen
 

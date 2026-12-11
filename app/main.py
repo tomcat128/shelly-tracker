@@ -9,6 +9,7 @@ from zoneinfo import ZoneInfo
 from fastapi import FastAPI
 
 from .api import router
+from .archive import router as archive_router
 from .push import Notifier, Sender, Vapid
 from .warn import Forecast
 from .warnpage import router as warn_router
@@ -97,6 +98,7 @@ def create_app(settings: Settings | None = None, cloud: ShellyCloud | None = Non
     app.include_router(router)
     app.include_router(web_router)
     app.include_router(warn_router)
+    app.include_router(archive_router)
     return app
 
 

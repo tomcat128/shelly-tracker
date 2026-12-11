@@ -51,7 +51,21 @@ def warnsystem_page(request: Request) -> HTMLResponse:
                 + _day_after_card(s, days[2]) + "</div>"
                 + _now_dialog(s, days[0]) + _tomorrow_dialog(s, days[1]) + _day_after_dialog(s, days[2])
                 + card + _hours_card(s["hours"][:36]))
-    return HTMLResponse(PAGE.format(body=body, explain=_explain(s), stand=stand, script=script, dialog_script=DIALOG_SCRIPT))
+    return HTMLResponse(render_page(
+        title="Frühwarnung: Bahn nass?", heading="Frühwarnung: Ist die Bahn nass?",
+        sub='Rollsportanlage · Kondenswasser auf der Betonfläche · <a href="warnsystem/archiv">Archiv vergangener Tage ›</a>',
+        body=body, explain=_explain(s), script=script, root="./",
+        footer=f"Stand {stand} · aktualisiert sich alle 5 Minuten · Wettervorhersage: "
+               '<a href="https://open-meteo.com/">Open-Meteo.com</a> (CC BY 4.0)'))
+
+
+def render_page(*, title: str, heading: str, sub: str, body: str, footer: str, root: str,
+                explain: str = "", script: str = "", reload: bool = True) -> str:
+    """Page frame shared by /warnsystem and /warnsystem/archiv."""
+    dialog_script = DIALOG_SCRIPT if reload else DIALOG_SCRIPT.replace("setTimeout(reload, 300000);", "")
+    refresh = '<noscript><meta http-equiv="refresh" content="300"></noscript>' if reload else ""
+    return PAGE.format(title=title, heading=heading, sub=sub, body=body, explain=explain, footer=footer,
+                       root=root, script=script, dialog_script=dialog_script, refresh=refresh)
 
 
 # -- push notifications ----------------------------------------------------------------
@@ -487,7 +501,7 @@ def _tomorrow_missing(s: dict) -> str:
     return "Keine Vorhersage für morgen."
 
 
-def _hours_card(hours: list[dict]) -> str:
+def _hours_card(hours: list[dict], title: str = "Verlauf", note: str = "nächste Stunden") -> str:
     if not hours:
         return ""
     bars = []
@@ -509,7 +523,7 @@ def _hours_card(hours: list[dict]) -> str:
         f"<td>{'gemessen' if h['measured'] else 'Vorhersage'}</td></tr>"
         for h in hours)
     return f"""<section class="card">
-    <h2>Verlauf <span class="muted">nächste Stunden</span></h2>
+    <h2>{title} <span class="muted">{note}</span></h2>
     <div class="bars" role="img" aria-label="Wahrscheinlichkeit für eine nasse Bahn je Stunde">{''.join(bars)}</div>
     <div class="legend"><span class="lvl-low">voraussichtlich trocken</span><span class="lvl-possible">möglich</span>
       <span class="lvl-likely">wahrscheinlich</span><span class="lvl-high">sehr wahrscheinlich</span>
@@ -566,9 +580,9 @@ PAGE = """<!doctype html>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<noscript><meta http-equiv="refresh" content="300"></noscript>
-<title>Frühwarnung: Bahn nass?</title>
-<link rel="manifest" href="warnsystem.webmanifest">
+{refresh}
+<title>{title}</title>
+<link rel="manifest" href="{root}warnsystem.webmanifest">
 <meta name="theme-color" content="#1d2330">
 <style>
   :root {{
@@ -618,6 +632,25 @@ PAGE = """<!doctype html>
   td.warm {{ font-weight: 600; }}
   tr.group td {{ background: var(--bg); font-weight: 600; font-size: 13px; padding-left: 8px; }}
   @media (max-width: 760px) {{ .outlook {{ grid-template-columns: 1fr; }} }}
+  .pick {{ display: flex; align-items: center; gap: 10px 14px; flex-wrap: wrap; }}
+  .pick label {{ display: flex; align-items: center; gap: 8px; font-weight: 600; }}
+  .pick input, .pick button {{ font: inherit; font-size: 15px; color: var(--text); background: var(--card);
+           border: 1px solid var(--line); border-radius: 8px; padding: 6px 10px; }}
+  .pick button {{ cursor: pointer; }}
+  .navs {{ display: flex; gap: 14px; margin-left: auto; }}
+  .nav.off {{ color: var(--muted); opacity: .5; }}
+  .chips {{ display: flex; flex-wrap: wrap; align-items: center; gap: 6px 8px; margin-top: 12px; }}
+  .chip {{ display: inline-flex; align-items: center; gap: 6px; padding: 3px 10px; border-radius: 999px;
+           border: 1px solid var(--line); font-size: 13px; color: var(--text); }}
+  .chip.on {{ border-color: var(--lvl); background: var(--lvl-bg); font-weight: 600; }}
+  .chip:hover {{ text-decoration: none; border-color: var(--lvl); }}
+  table.archive tr.groups th {{ font-size: 12px; text-transform: uppercase; letter-spacing: .04em;
+           border-bottom: 0; padding-top: 0; }}
+  table.archive tr.night td {{ color: var(--muted); }}
+  table.archive {{ font-size: 13px; }}
+  table.archive th, table.archive td {{ padding-right: 8px; }}
+  table.archive td:nth-child(8), table.archive th:nth-child(8) {{ border-left: 1px solid var(--line); padding-left: 10px; }}
+  table.archive tr.groups th:nth-child(3) {{ border-left: 1px solid var(--line); padding-left: 10px; }}
   dialog {{ width: min(760px, calc(100% - 24px)); max-height: calc(100% - 48px); padding: 0; border: 1px solid var(--line);
             border-radius: 12px; background: var(--card); color: var(--text); box-shadow: 0 20px 50px rgba(0,0,0,.3); }}
   dialog::backdrop {{ background: rgba(16, 24, 40, .5); }}
@@ -693,12 +726,11 @@ PAGE = """<!doctype html>
 </head>
 <body>
 <main>
-  <h1>Frühwarnung: Ist die Bahn nass?</h1>
-  <p class="sub">Rollsportanlage · Kondenswasser auf der Betonfläche</p>
+  <h1>{heading}</h1>
+  <p class="sub">{sub}</p>
   {body}
   {explain}
-  <footer>Stand {stand} · aktualisiert sich alle 5 Minuten · Wettervorhersage:
-    <a href="https://open-meteo.com/">Open-Meteo.com</a> (CC BY 4.0) · <a href="./">Shelly Tracker</a></footer>
+  <footer>{footer} · <a href="{root}">Shelly Tracker</a></footer>
 </main>
 {dialog_script}
 {script}

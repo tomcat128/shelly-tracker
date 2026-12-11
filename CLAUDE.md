@@ -12,6 +12,8 @@ Englisch, Oberfläche und Dokumentation (README, Analyse) auf Deutsch.
   - Frühwarnsystem `/warnsystem` (+ `/api/warnsystem`): Wahrscheinlichkeit, dass die Bahn durch
     Kondenswasser nass ist, jetzt / heute / morgen. Modell in `app/warn.py`, Vorhersage von Open-Meteo.
   - Benachrichtigungen per Web-Push (Knopf auf `/warnsystem`), `app/push.py`, wenn der Status steigt.
+  - Archiv `/warnsystem/archiv` (`app/archive.py`): Stundenwerte vergangener Tage ab 23.11.2026 mit
+    WS90 und den gemeldeten Tagen aus `Analyse/beobachtungen.csv` (wird ins Image kopiert).
 - **Produktiv:** <https://shelly.konstanzer-rec.de/>, Docker-Image `fehrenbacher/shelly-tracker:latest`.
   Server-Installation: `docs/INSTALL-SERVER.md`.
 - **Analyse (`Analyse/`):** Untersuchung „die Bahn schwitzt“: Beobachtungen, Auswertungen,
@@ -40,6 +42,7 @@ Der Nutzer meldet beobachtete Tage laufend, damit die Vorhersage besser wird. Ab
    `app/warn.py` anpassen. Bei nur wenigen nassen Tagen lieber flache Kurven wählen statt der
    schärfsten Anpassung. `MODEL_STAND` und `Analyse/README.md` nachführen, Tests anpassen.
 4. Dem Nutzer berichten, was sich geändert hat. Committen; Image bauen und pushen nur, wenn er es möchte.
+   Hinweis: Im Archiv erscheint ein neu gemeldeter Tag erst mit dem nächsten Image.
 
 ## Nicht im Repo
 

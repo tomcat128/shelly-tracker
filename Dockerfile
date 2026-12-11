@@ -10,6 +10,8 @@ COPY requirements.txt .
 RUN pip install --no-cache-dir -r requirements.txt
 
 COPY app ./app
+# reported wet/dry days, shown on /warnsystem/archiv
+COPY Analyse/beobachtungen.csv ./Analyse/beobachtungen.csv
 COPY docker-entrypoint.sh /usr/local/bin/docker-entrypoint.sh
 
 RUN useradd --uid 1000 --create-home shelly \
