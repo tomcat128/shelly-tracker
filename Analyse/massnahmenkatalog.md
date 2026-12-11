@@ -1,0 +1,209 @@
+# Maßnahmenkatalog: Was hilft gegen die „schwitzende“ Bahn?
+
+Stand 11.12.2026. Grundlage sind die Auswertungen in [README.md](README.md) und das Frühwarnsystem.
+
+## Ausgangslage in Kürze
+
+- **Ursache:** Kondenswasser. Die Bahn wird nass, wenn der **Taupunkt der Luft über der
+  Temperatur des Betons** liegt und die Luftfeuchte hoch ist (ab etwa 90 %). Das passiert, wenn
+  nach kalten Tagen milde, feuchte Luft kommt. Der schwere Beton bleibt dann noch ein bis zwei
+  Tage kalt.
+- **Verstärkend:** Kräftiger Regen in den 48 Stunden davor. Der ehemalige Sumpfboden am Bach ist
+  dann durchnässt, die Platte wird womöglich zusätzlich von unten feucht und kalt. Das ist noch
+  nicht sicher belegt.
+- **Eintrittswege:** Die feuchte Luft kommt vor allem durch die offene Waldseite (Stirnseite,
+  25–30 m breit, 4–6 m hoch). Dort wird die Bahn meist zuerst nass. Dazu kommen an der Längsseite
+  mit der Anzeigetafel die Öffnung neben der Waldseite (etwa 1/6 der Länge, mit Vorhängen ganz
+  zu schließen) und ein offener Streifen zwischen Wand und Dach über die ganze Länge.
+- **Lage zwischen Hang und Bach:** Hinter der Mauer an der Vorhangseite liegt das Gelände
+  höher, auf der anderen Seite fließt der Bach in 2–5 m Abstand. Regen- und Hangwasser läuft also
+  vom Hang unter der Platte hindurch zum Bach. Das macht Feuchte von unten nach starkem Regen
+  wahrscheinlicher.
+- **Auch bei geschlossenen Vorhängen** bleiben Lücken: eine Öffnung über dem kleinen, gedrehten
+  Vorhang und die Planen mit Netz in den beiden Feldern an der Waldseite.
+- **Häufigkeit:** Bisher 5 sicher nasse Tage zwischen September und Mitte Dezember. Wie oft es im
+  Winter (Januar bis März) passiert, ist noch offen.
+- **Größenordnung:** An nassen Tagen liegt der Taupunkt bis zu **3,5 K** über dem Boden. Eine
+  Maßnahme muss also entweder die feuchte Luft fernhalten oder die Oberfläche um einige Grad
+  wärmer machen als die Luft es tut.
+
+Was **nicht** hilft: die Luft in der Halle heizen, ohne den Boden zu erwärmen (der Taupunkt
+bleibt gleich), und Ventilatoren **während** der kritischen Phase (sie bringen noch mehr feuchte
+Luft an den kalten Boden). Entfeuchter in der offenen Halle sind wirkungslos, weil ständig neue
+Außenluft nachströmt.
+
+## Übersicht
+
+Kosten sind **grobe Richtwerte ohne Angebot** (Stand 2026, brutto). Die Fläche ist 20 × 40 m =
+800 m², die offene Waldseite etwa 130–160 m² (25–30 m breit, 4–6 m hoch).
+
+| Stufe | Maßnahme | Kosten | Wirkung | Empfehlung |
+|---|---|---|---|---|
+| 0 | Frühwarnsystem und Push-Meldungen nutzen, Training planen | 0 € | keine Abhilfe, aber kein Leerlauf | **sofort** |
+| 0 | Alle Vorhänge nach Taupunkt schließen oder öffnen | 0 € | gering (kleine Öffnung) | nebenbei |
+| 0 | Folientest: Feuchte von unten? | ca. 5 € | Klärung | **sofort** |
+| 0 | Tropfentest: Ist der Beton beschichtet? | 0 € | Klärung | **sofort** |
+| 0 | Dachentwässerung, Hangseite und Auslauf der Drainage nach Regen prüfen | 0 € | Klärung, ggf. mittel | **sofort** |
+| 1 | Bodenfühler (Shelly 1 Gen3 + DS18B20) | ca. 100 € | bessere Warnung | **jetzt** |
+| 1 | Restlücken an der Vorhangseite schließen (Plane über dem kleinen Vorhang) | 50–300 € | gering | **jetzt** |
+| 1 | Wasserschieber und Mopps | 100–300 € | Abhilfe nach der Phase | **jetzt** |
+| 1 | Bodentrockner (Radialgebläse) | 300–800 € | schneller trocken nach der Phase | bei Bedarf |
+| 1 | Vorhandene Drainage spülen, ggf. Kamera und Rückstauklappe | 300–1.500 € | nur bei Feuchte von unten | nach Folientest |
+| 2 | Offenen Streifen zwischen Wand und Dach abdecken (Netz/Platten) | 2.000–6.000 € | gering bis mittel, unsicher | nach dem Windschutz |
+| 2 | Windschutz/Vorhang an der Waldseite | 5.000–20.000 € | mittel, größter Hebel ohne Heizung | Provisorium diesen Winter |
+| 2 | Hydrophobierung des Betons | 4.000–12.000 € | unsicher | nur mit Probefläche |
+| 2 | Drainage an der Hangseite | 5.000–25.000 € | bei Feuchte von unten | nach Folientest |
+| 3 | Infrarot-Dunkelstrahler über der Bahn | 25.000–60.000 € + Betrieb | hoch | wenn viele nasse Tage |
+| 4 | Waldseite schließen (Tor/Wand) + Entfeuchtung | 60.000–150.000 € | hoch | große Lösung |
+| 4 | Fußbodenheizung (neue Platte) | 150.000–250.000 € | sehr hoch | nur bei Sanierung |
+
+## Stufe 0: kostenlos, sofort
+
+**Frühwarnsystem nutzen.** Trainerinnen und Trainer abonnieren die Push-Meldungen auf
+<https://shelly.konstanzer-rec.de/warnsystem>. Bei „wahrscheinlich nass“ für morgen wird das
+Training früh abgesagt oder umgeplant (Athletik, Off-Skate, Ausweichhalle). Das verhindert keine
+Nässe, aber Leerfahrten und Stürze. Ein kurzer **Wischtest** vor dem Training (Hand oder Tuch auf
+die Bahn an der Waldseite) bleibt Pflicht.
+
+**Vorhänge nach Taupunkt steuern.** Faustregel:
+- **Alle schließen** (die vier großen und den kleinen rechts an der Mauer), wenn draußen der Taupunkt über dem Boden liegt (Frühwarnsystem gelb oder rot,
+  im Archiv „Taupunkt außen“ gelb/rot). Dann soll möglichst wenig Außenluft hinein.
+- **Öffnen und lüften**, wenn die Außenluft trocken oder kalt ist (Taupunkt außen deutlich unter
+  dem Boden). Dann trocknet die Fläche ab.
+
+Im Winter sind ohnehin alle Vorhänge zu (Stand 10.12.), und die Bahn wurde trotzdem nass. Die
+Vorhänge machen nur etwa 1/6 der Länge ihrer Seite aus, die Waldseite mit 25–30 m bleibt ganz
+offen; der weitaus größte Teil der feuchten Luft kommt dort herein. Mehr als zu lassen bringt hier
+also wenig. Allenfalls an **trockenen, kalten Tagen öffnen**, damit die Fläche nach einer nassen
+Phase schneller abtrocknet.
+
+**Folientest (Feuchte von unten?).** An einem trockenen Tag an drei Stellen (Waldseite, Mitte,
+Hangseite an der Mauer) ein Stück Baufolie, etwa 50 × 50 cm, ringsum dicht auf den Beton kleben. Nach
+24–48 Stunden ansehen: Ist es **unter** der Folie feucht oder dunkel, kommt Feuchte von unten
+(Ursache 2). Ist es **auf** der Folie nass, war es Kondenswasser. Das entscheidet, ob Drainage
+oder Hydrophobierung überhaupt sinnvoll sind.
+
+**Tropfentest (beschichtet oder nicht?).** Ein paar Tropfen Wasser auf eine trockene, saubere
+Stelle der Bahn geben. Zieht das Wasser in wenigen Minuten ein und wird der Beton dunkel, ist er
+offenporig. Bleiben die Tropfen stehen, ist er beschichtet oder versiegelt. Das ist wichtig für
+die Hydrophobierung (Stufe 2) und dafür, ob Feuchte von unten bis an die Oberfläche kommt.
+
+**Wasser vom Dach, vom Hang und Drainage.** Prüfen, wohin Fallrohre und Rinnen entwässern.
+An der Ecke zwischen Vorhangseite und Waldseite führt ein Fallrohr in den Boden: Wohin läuft
+dieses Wasser? Versickert es dort, landet es direkt am Hangfuß neben der Platte.
+An der Längsseite hinter der Mauer liegt das Gelände höher: Läuft dort nach Regen Wasser an der
+Mauer herunter oder steht es am Fuß der Platte? Gibt es dort eine Rinne? Und im Herbst: Sind die
+Dachrinnen frei von Laub? Die Halle steht dicht unter Bäumen. Versickert das
+Dachwasser direkt neben der Platte, kann man es mit einem Rohrstück wegleiten.
+An der Waldseite gibt es bereits eine Drainage, die in den Bach entwässert. Nach starkem Regen
+steigt aber auch der Bach. Liegt der Auslauf dann unter Wasser, staut sich die Drainage zurück
+und arbeitet genau dann nicht, wenn sie gebraucht wird. Deshalb den Auslauf **nach einem kräftigen
+Regen** ansehen: Läuft Wasser heraus, steht er im Bach, ist er verschlammt oder zugewachsen?
+Das passt zum Befund, dass nasse Tage oft auf starken Regen folgen.
+
+## Stufe 1: bis etwa 1.000 €
+
+**Bodenfühler.** Der wichtigste fehlende Messwert. Heute wird die Betontemperatur aus der
+Hallenluft der letzten 48 Stunden geschätzt; ein Fehler von 1 K entscheidet schon zwischen
+„trocken“ und „nass“. Mit dem Fühler wird die Warnung genauer, und alle weiteren Maßnahmen
+lassen sich an echten Werten bewerten. Geräte und Anschluss:
+[einkaufsliste-bodensensor.md](einkaufsliste-bodensensor.md),
+[einkaufsliste-bodensensor-shellyparts.md](einkaufsliste-bodensensor-shellyparts.md).
+
+**Restlücken an der Vorhangseite schließen.** Über dem kleinen, um 90 Grad gedrehten Vorhang
+bleibt eine Öffnung zum Hang. Eine Plane oder ein Stück Vorhangstoff schließt sie für wenig Geld.
+Die Wirkung ist gering, solange die Waldseite offen ist, aber es kostet kaum etwas.
+
+**Wasserschieber und Mopps.** Breite Wasserschieber (60–75 cm, weiche Gummilippe) und
+Mikrofasermopps. Der Wasserfilm ist dünn und lässt sich abziehen. Das hilft erst, wenn die
+kritische Phase vorbei ist (Frühwarnsystem wieder grün); vorher bildet sich der Film neu.
+
+**Vorhandene Drainage instand halten.** Wenn der Folientest Feuchte von unten zeigt: Drainage
+spülen lassen (Rohrreinigung mit Hochdruck), bei Bedarf mit Kamera prüfen. Steht der Auslauf
+bei Hochwasser im Bach, verhindert eine **Rückstauklappe** am Auslauf, dass Bachwasser in die
+Drainage drückt.
+
+**Bodentrockner.** Radialgebläse, wie sie Gebäudereiniger nach dem Nasswischen nutzen
+(ca. 2.000–4.000 m³/h, Strom 230 V). Zwei bis drei Geräte, auf die Fläche gerichtet, verkürzen
+das Abtrocknen von Stunden auf deutlich weniger. Auch hier gilt: **erst nach** der kritischen
+Phase einschalten, sonst bringen sie mehr feuchte Luft an den Boden. Ein Laubbläser tut es zur
+Not auch, ist aber laut.
+
+## Stufe 2: einige Tausend Euro
+
+**Windschutz an der Waldseite.** Das ist der größte Hebel ohne Heizung, denn fast die ganze
+Öffnung der Halle liegt hier. Ein schwerer Vorhang, eine PVC-Plane oder ein dichtes
+Windschutznetz an der offenen Stirnseite (etwa 130–160 m², der Bogen reicht bis 6 m Höhe). Weniger Außenluft heißt weniger Wasser,
+das am Boden ankommen kann; die Luft in der Halle gleicht sich dann eher an den Boden an.
+Wichtig: auf- und zuziehbar, damit an trockenen Tagen gelüftet werden kann. Vorher klären:
+Statik und Windlast, Brandschutz, ob eine Genehmigung nötig ist. Am besten zuerst mit einem
+günstigen Provisorium (Bauplane auf einem Teil der Breite) testen und mit dem Bodenfühler messen.
+
+**Offener Streifen zwischen Wand und Dach.** Über die ganze Länge der Längsseite strömt hier Luft
+herein. Ein Windschutznetz oder Lichtplatten verringern das. Vorsicht: Der Streifen lüftet auch
+das Dach. Ohne ihn kann sich Kondenswasser unter dem Blechdach bilden und auf die Bahn tropfen.
+Deshalb erst nach dem Windschutz an der Waldseite und nur nach Rücksprache mit einem Fachbetrieb.
+
+**Hydrophobierung.** Ein Silan/Siloxan-Imprägniermittel macht den Beton wasserabweisend und
+bremst Feuchte aus dem Untergrund. Gegen Kondenswasser von oben hilft es **nicht**; die Tropfen
+perlen dann eher ab, was für Rollschuhe auch rutschig sein kann. Nur sinnvoll, wenn der Folientest
+Feuchte von unten zeigt, und nur nach einer Probefläche. Auswirkungen auf den Grip mit dem
+Verband (DRIV) oder einer Fachfirma für Rollsportbeläge klären.
+
+**Drainage an der Hangseite.** Das Gelände hinter der Mauer liegt höher, der Bach fließt auf der
+anderen Seite: Hangwasser läuft also quer unter der Platte durch. Die Hangseite ist damit die
+wahrscheinlichste Stelle für Wasser von unten. Ein Drainagestrang oder eine Rigole am Fuß der
+Mauer fängt Hangwasser ab, bevor es unter die Platte läuft. Sinnvoll, wenn der Folientest an
+dieser Seite Feuchte zeigt oder dort nach Regen Wasser steht. Kosten stark abhängig von Länge und
+Boden.
+
+## Stufe 3: mehrere Zehntausend Euro
+
+**Infrarot-Dunkelstrahler.** Gasbetriebene Strahlrohre unter dem Dach erwärmen direkt die
+Oberfläche, nicht die Luft. Genau das braucht es: der Boden muss nur um 2–4 K wärmer werden als
+ohne Heizung, und nur an wenigen Tagen. Das Frühwarnsystem kann vorgeben, wann (am Vortag
+„wahrscheinlich nass“ → am Abend vorheizen).
+- Leistung grob 30–60 kW für 800 m², Betrieb 12–24 Stunden je Ereignis.
+- Betriebskosten je Ereignis etwa 100–300 € (Gas), bei 10 Ereignissen im Jahr also
+  1.000–3.000 €.
+- Voraussetzung: Gasanschluss oder Flüssiggastank, ausreichende Dachhöhe (4–6 m ist knapp, aber
+  üblich), Abgasführung. Elektrische Infrarotstrahler sind günstiger in der Anschaffung, aber
+  teurer im Betrieb.
+- Vorteil: auch an kalten Trainingstagen angenehm.
+
+## Stufe 4: große Lösung
+
+**Waldseite schließen und entfeuchten.** Eine feste Wand oder Sektionaltore an der Waldseite,
+dazu Vorhänge oder Tore an der zweiten Öffnung. Erst in einer weitgehend geschlossenen Halle
+wirken Entfeuchter (bei Temperaturen unter 10 °C Sorptionstrockner, nicht Kondenstrockner) oder
+eine Lüftungsanlage mit Taupunktsteuerung. Baugenehmigung, Brandschutz und Lüftungspflicht sind
+zu beachten; der Charakter der offenen Halle geht verloren.
+
+**Fußbodenheizung.** Nur im Zuge einer Sanierung der Lauffläche: Dämmung, Heizestrich oder neue
+Platte mit Heizrohren, neuer Belag. Wirkt sicher, ist aber mit Abstand am teuersten
+(grob 150–250 €/m²) und braucht eine Wärmequelle (z. B. Wärmepumpe).
+
+## Empfehlung
+
+1. **Jetzt (unter 500 €):** Frühwarnsystem mit Push für alle Trainer, Folien- und Tropfentest,
+   Dachentwässerung, Hangseite und Drainage-Auslauf nach Regen prüfen, Bodenfühler einbauen, Wasserschieber
+   kaufen. Vorhänge nach Taupunkt nebenbei.
+   Wenn möglich ein **Provisorium an der Waldseite** (Bauplane auf einem Teil der Breite) und mit
+   dem Bodenfühler messen, ob die Bahn dahinter seltener nass wird.
+2. **Diesen Winter:** weiter nasse und trockene Tage melden. Mit Bodenfühler und Folientest ist
+   im Frühjahr klar, wie oft es passiert, wie stark der Boden unter dem Taupunkt liegt und ob
+   Feuchte von unten mitspielt.
+3. **Danach entscheiden:** Sind es nur 5–10 Tage im Jahr, reichen Stufe 0–1 und ggf. ein
+   Windschutz. Sind es deutlich mehr oder fallen Wettkämpfe aus, lohnt ein Angebot für
+   Dunkelstrahler (Stufe 3); das ist die wirksamste Lösung, die die offene Halle erhält.
+
+## Offene Fragen für Angebote
+
+- Gibt es einen Gasanschluss, und welche Stromleistung ist in der Halle verfügbar?
+- Wem gehört die Halle (Stadt, Verein)? Wer genehmigt Umbauten an Seitenwänden und Dach?
+- Woraus besteht die Oberfläche genau (Beton blank, beschichtet, versiegelt)? Der Tropfentest gibt
+  einen ersten Hinweis; Bauunterlagen oder die Firma der letzten Sanierung wissen es genau.
+- Gibt es an der Hangseite bereits eine Drainage oder Rinne? Wohin entwässert das Fallrohr an der
+  Ecke zur Waldseite?
+- Wie hoch liegt die Platte über dem Wasserstand des Bachs, auch bei Hochwasser?
+- In welche Himmelsrichtung zeigen Waldseite und Vorhangseite?

@@ -11,18 +11,53 @@ Rollsportanlage, Salesianerweg 12, Konstanz.
 
 ## Halle
 
+Bilder: [Panorama von innen](https://www.konstanzer-rec.de/rollsportanlage.html) (Sommer) und
+[Hallenbilder/](Hallenbilder/): Innenansicht mit geschlossenen Vorhängen (`hal.jpg`), Luftbild aus
+80–100 m Höhe und Drohnenbild der Waldseite (beide 12.10.2026, `dji_fly_…`). Die Bilder haben
+keine GPS- oder Richtungsdaten, die Himmelsrichtung ist also weiter offen.
+
 - **Lauffläche:** Betonfläche, 20 × 40 m.
-- **Dach:** Die Halle ist überdacht und damit von oben vor Nässe geschützt.
+- **Dach:** Satteldach aus Wellplatten, innen Stahlbinder (leicht gebogen) im Abstand von 5 m.
+  Die Halle ist überdacht und damit von oben vor Nässe geschützt.
 - **Höhe:** außen 4 m, zur Mitte des Dachs ansteigend auf 6 m.
-- **Seitenwände:**
-  - Eine Seite ist zu etwa einem Drittel offen. Die Öffnung ist mit massiven Vorhängen geschützt.
-  - Eine andere Seite ist auf ca. 25–30 m Breite komplett offen. Das ist die Waldseite.
-  - Die Halle ist also nicht geschlossen: Außenluft, Wind und Luftfeuchte kommen direkt hinein.
+- **Länge:** nach dem Panorama etwa 10 Felder, also rund 50 m (geschätzt). Die Bahn liegt darin.
+- **Waldseite:** die Stirnseite gegenüber dem Vereinsgebäude. Sie ist auf ca. 25–30 m Breite und
+  bis unter den First offen, nur die Bande steht davor; zusammen etwa 130–160 m². Davor liegen ein
+  überdachter Kiesplatz mit Biertischen und einer Hütte, dann eine Wiese.
+- **Längsseite mit Anzeigetafel = Hangseite:**
+  - Im Bereich neben der Waldseite ist sie offen, auf etwa 1/6 der Länge. Die Öffnung lässt sich
+    mit massiven Vorhängen schließen: vier große Bahnen (auf dem Sommer-Panorama zwei zu, zwei
+    offen) und ein kleiner Vorhang rechts, um 90 Grad gedreht, der zwischen Stahlträger und Mauer
+    bündig abschließt.
+  - **Zum Winter hin sind alle Vorhänge geschlossen** (Stand 10.12.2026). Die nassen Tage im
+    Dezember gab es also bei geschlossenen Vorhängen.
+  - Auch geschlossen bleibt Luft im Spiel (Innenbild): In den beiden Feldern direkt an der
+    Waldseite hängen Planen mit X-Verspannung und, von innen gesehen, einem Netz davor. **Über dem
+    kleinen, gedrehten Vorhang bleibt eine Öffnung**, durch die man Bäume und die Mauerkrone sieht.
+  - Zwischen Wand und Dach ist auf der ganzen Länge ein **offener Streifen**.
+  - Dahinter steht eine Mauer, das **Gelände dahinter liegt höher** als die Halle. Der Hang ist
+    dicht bewaldet, zwischen Halle und Hang verläuft ein schmaler Weg.
+  - An der Ecke zur Waldseite führt ein **Fallrohr** vom Dach in den Boden (Drohnenbild). Wohin es
+    entwässert, ist nicht bekannt.
+- **Längsseite am Bach:** geschlossen (farbige Wände, Tribüne, Holzverkleidung); an der Ecke zur
+  Waldseite ein Gitter.
+- **Stirnseite am Vereinsgebäude:** Vereinsgebäude, dahinter Parkplatz und Straße.
+- **Oberfläche:** hell, mit Linien für Rollhockey. Ob der Beton beschichtet oder versiegelt ist,
+  ist nicht bekannt.
+- Die Halle ist also nicht geschlossen: Außenluft, Wind und Luftfeuchte kommen direkt hinein.
 
 ## Umgebung
 
-- **Wald:** an der offenen Seite der Halle.
-- **Bach:** führt seitlich an der Halle entlang.
+- **Lage zwischen Hang und Bach:** Auf der einen Längsseite steigt der bewaldete Hang an, auf der
+  anderen fließt der **Bach in 2–5 m Abstand** an der Halle entlang. Regen- und Hangwasser läuft
+  damit vom Hang **unter der Platte hindurch zum Bach**. Das passt dazu, dass nasse Tage oft auf
+  kräftigen Regen folgen, und stützt Ursache 2 (Feuchte von unten). Wie hoch die Platte über dem
+  Wasserstand des Bachs liegt, ist nicht bekannt.
+- **Wald:** Die Halle ist auf allen Seiten dicht von Bäumen umgeben, die offene Stirnseite blickt
+  auf eine Wiese mit Wald dahinter. Das Dach liegt großteils im Schatten und ist bemoost. Die Halle
+  bekommt also wenig Sonne, Luft und Boden bleiben kühl und feucht; im Herbst fällt viel Laub
+  (Dachrinnen!).
+- **Drainage:** An der Waldseite gibt es bereits eine Drainage, die in den Bach entwässert.
 - **Boden:** Das Gelände war früher Sumpfgebiet. Der Boden ist deshalb grundsätzlich etwas feuchter.
 
 ## Messdaten
@@ -280,6 +315,8 @@ Seite zum Zeitpunkt der Meldung angezeigt hat.
 4. Tests laufen lassen, committen, das Image neu bauen und ausrollen.
 
 ## Nächste Schritte
+
+Gegenmaßnahmen von kostenlos bis teuer: [massnahmenkatalog.md](massnahmenkatalog.md).
 
 - **Weiter melden:** nasse Tage mit Uhrzeit und Stelle (Waldseite oder ganze Bahn). Auch
   trockene Tage helfen, an denen `/warnsystem` „möglicherweise nass“ oder mehr angezeigt hat.
