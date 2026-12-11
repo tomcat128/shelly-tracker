@@ -133,6 +133,9 @@ feuchte Luft kommt. Die Stirnseite ist etwa 25–30 m breit, 4 m hoch an den Sei
 First höher, zusammen etwa 130–160 m². Weniger Außenluft heißt weniger Wasser, das am Boden
 ankommen kann; die Luft in der Halle gleicht sich dann eher an den Boden an.
 
+Skizze des Vorschlags (System B mit festem Giebeldreieck):
+[Hallenbilder/skizze-windschutz-suedseite.jpg](Hallenbilder/skizze-windschutz-suedseite.jpg)
+
 Mögliche Systeme (aus Stallbau und Reithallen bekannt):
 
 | System | Aufbau | Bedienung | grobe Kosten |
