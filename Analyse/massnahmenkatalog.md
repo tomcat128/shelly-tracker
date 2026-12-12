@@ -21,7 +21,9 @@ Stand 12.12.2026 (Südseite vermessen). Grundlage sind die Auswertungen in [READ
 - **Lage zwischen Hang und Bach:** Hinter der Mauer an der Vorhangseite liegt das Gelände
   höher, auf der anderen Seite fließt der Bach in 2–5 m Abstand. Regen- und Hangwasser läuft also
   vom Hang unter der Platte hindurch zum Bach. Das macht Feuchte von unten nach starkem Regen
-  wahrscheinlicher.
+  denkbar. Allerdings: Bei Starkregen im Sommer kommt kein Wasser von unten durch die Platte,
+  nur durch das undichte Dach. Hangwasser ist also höchstens ein verstärkender Faktor (kältere,
+  feuchtere Platte), keine direkte Ursache.
 - **Wind:** Die offene Waldseite zeigt nach Süden. An allen nassen Tagen mit Winddaten wehte
   kräftiger Wind aus WSW (4,5–5,9 m/s, DWD); vor Ort lenkt das Tal ihn auf Süd, also direkt in
   die offene Seite. Das macht den Windschutz dort noch wichtiger.
@@ -97,7 +99,8 @@ An der Ecke zwischen Vorhangseite und Waldseite führt ein Fallrohr in den Boden
 dieses Wasser? Versickert es dort, landet es direkt am Hangfuß neben der Platte.
 An der Längsseite hinter der Mauer liegt das Gelände höher: Läuft dort nach Regen Wasser an der
 Mauer herunter oder steht es am Fuß der Platte? Gibt es dort eine Rinne? Und im Herbst: Sind die
-Dachrinnen frei von Laub? Die Halle steht dicht unter Bäumen. Versickert das
+Dachrinnen frei von Laub? Bei Starkregen im Sommer tropft Wasser durch das undichte Dach:
+Die Stellen markieren und bei der Dachprüfung mitgeben. Die Halle steht dicht unter Bäumen. Versickert das
 Dachwasser direkt neben der Platte, kann man es mit einem Rohrstück wegleiten.
 An der Waldseite gibt es bereits eine Drainage, die in den Bach entwässert. Nach starkem Regen
 steigt aber auch der Bach. Liegt der Auslauf dann unter Wasser, staut sich die Drainage zurück
@@ -513,7 +516,8 @@ Verband (DRIV) oder einer Fachfirma für Rollsportbeläge klären.
 anderen Seite: Hangwasser läuft also quer unter der Platte durch. Die Hangseite ist damit die
 wahrscheinlichste Stelle für Wasser von unten. Ein Drainagestrang oder eine Rigole am Fuß der
 Mauer fängt Hangwasser ab, bevor es unter die Platte läuft. Sinnvoll, wenn der Folientest an
-dieser Seite Feuchte zeigt oder dort nach Regen Wasser steht. Kosten stark abhängig von Länge und
+dieser Seite Feuchte zeigt oder dort nach Regen Wasser steht. Da auch bei Starkregen im Sommer kein Wasser von
+unten durch die Platte kommt, ist diese Maßnahme eher nachrangig. Kosten stark abhängig von Länge und
 Boden.
 
 ## Stufe 3: mehrere Zehntausend Euro

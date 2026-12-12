@@ -25,7 +25,9 @@ keine GPS- oder Richtungsdaten, die Himmelsrichtung ist also weiter offen.
 
 - **Lauffläche:** Betonfläche, 20 × 40 m.
 - **Dach:** Satteldach aus Wellplatten, innen Stahlbinder (leicht gebogen) im Abstand von 5 m.
-  Die Halle ist überdacht und damit von oben vor Nässe geschützt.
+  Die Halle ist überdacht und damit von oben weitgehend vor Nässe geschützt. Bei Starkregen im
+  Sommer tropft aber stellenweise Wasser durch das **undichte Dach** auf die Bahn (Meldung
+  12.12.2026).
   - **Baujahr 1996:** Das Dach über dem Rollfeld wurde im Mai 1996 eingeweiht, rund 1.350 m²
     (Vereinsseite konstanzer-rec.de: Geschichte und Spendeninformation).
     Ein Bericht von 1998 spricht von einer „teils gläsernen Überdachung“, es gibt also wohl auch
@@ -74,6 +76,11 @@ keine GPS- oder Richtungsdaten, die Himmelsrichtung ist also weiter offen.
   damit vom Hang **unter der Platte hindurch zum Bach**. Das passt dazu, dass nasse Tage oft auf
   kräftigen Regen folgen, und stützt Ursache 2 (Feuchte von unten). Wie hoch die Platte über dem
   Wasserstand des Bachs liegt, ist nicht bekannt.
+  - **Beobachtung Sommer (Meldung 12.12.2026):** Bei Starkregen im Sommer wird die Bahn nicht von
+    unten oder vom Hang her nass. Wasser auf der Bahn kommt dann nur durch das undichte Dach.
+    Selbst bei viel Hangwasser drückt also keine sichtbare Nässe durch die Platte. Das schwächt
+    die Theorie vom Hangwasser als direkte Ursache. Offen bleibt, ob ein durchnässter Untergrund
+    die Platte im Winter **kälter** hält und sie so schneller beschlägt (indirekte Wirkung).
 - **Ausrichtung:** Die offene Waldseite zeigt nach **Süden** (Google Maps). Die Halle liegt also in
   Nord-Süd-Richtung; nach dem Drohnenbild von Süden ist die Vorhang-/Hangseite im **Westen**, die
   Bachseite im **Osten**, das Vereinsgebäude im Norden.
@@ -288,6 +295,8 @@ wird sie **gleichmäßig von Süden her** feucht.
 - Käme die Feuchte an der Westseite von unten aus dem Hang (Ursache 2), hätte ein Vorhang daran
   nichts geändert. Für die Westseite spricht die Beobachtung also gegen Feuchte von unten als
   Hauptursache; ganz ausschließen lässt sie sich damit nicht (Folientest).
+- Dazu passt: Auch bei Starkregen im Sommer kommt kein Wasser von unten oder vom Hang durch die
+  Platte, nur durch das undichte Dach (Meldung 12.12.2026).
 - Für die Maßnahmen ist das der bisher beste Hinweis: **Ein Vorhang an der Südseite sollte dort
   genauso wirken** wie der kleine Vorhang an der Westseite. Es beruht auf einem Vergleich über
   zwei Jahre, nicht auf Messungen.
