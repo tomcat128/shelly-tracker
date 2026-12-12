@@ -317,7 +317,7 @@ Daraus folgt:
 - **Was „dicht“ im Winter heißt:** Undicht sind vor allem die Stöße zwischen den Bahnen, die
   Unterkante, die Türen und die Klappen. Stöße überlappen lassen oder mit Klett schließen, unten
   eine Schürze anbringen, Klappen mit Dichtung bauen. Zwei Ausnahmen bleiben:
-  - **Dachlüftung:** Der offene Streifen zwischen Wand und Dach lüftet das Blechdach. Ohne ihn
+  - **Dachlüftung:** Der offene Streifen zwischen Wand und Dach lüftet das Dach. Ohne ihn
     kann sich darunter Kondenswasser bilden und auf die Bahn tropfen (siehe „Offener Streifen“).
   - **Abtrocknen:** Ist die Bahn nach einer nassen Phase noch feucht, an trockenen, kalten Tagen
     (Taupunkt außen deutlich unter dem Boden) öffnen und lüften. Eine dichte Halle trocknet sonst
@@ -427,7 +427,7 @@ Richtwerte ohne Angebot):
 
 **Offener Streifen zwischen Wand und Dach.** Über die ganze Länge der Längsseite strömt hier Luft
 herein. Ein Windschutznetz oder Lichtplatten verringern das. Vorsicht: Der Streifen lüftet auch
-das Dach. Ohne ihn kann sich Kondenswasser unter dem Blechdach bilden und auf die Bahn tropfen.
+das Dach. Ohne ihn kann sich Kondenswasser unter den Wellplatten bilden und auf die Bahn tropfen.
 Deshalb erst nach dem Windschutz an der Waldseite und nur nach Rücksprache mit einem Fachbetrieb.
 
 **Hydrophobierung.** Ein Silan/Siloxan-Imprägniermittel macht den Beton wasserabweisend und
@@ -515,7 +515,10 @@ Für die anderen Maßnahmen im Katalog:
 
 Mit in jede Anfrage: Fotos und Panorama, Aufmaß (Breite, Höhen, Profile), die Skizze der
 gewählten Variante, Lasten aus der Statik, gewünschte Ausführung (Lichtstreifen, Türen, im Sommer
-zur Seite schiebbar) und der Hinweis auf die Windrichtung (Süd bis Südwest).
+zur Seite schiebbar) und der Hinweis auf die Windrichtung (Süd bis Südwest). Dazu der Hinweis
+zum Dach: Faserzement-Wellplatten von 1996, **asbestfrei** laut Prüfbericht CRB 26-17097 vom
+18.11.2026 (siehe [README.md](README.md)); Anschlüsse am Ortgang sind also ohne Asbest-Auflagen
+möglich. Die Platten nicht betreten (Durchsturzgefahr), nur von Hubbühne oder Gerüst arbeiten.
 
 ## Offene Fragen für Angebote
 
@@ -528,13 +531,16 @@ zur Seite schiebbar) und der Hinweis auf die Windrichtung (Süd bis Südwest).
 - Abstand der Bande zur Außenkante und Untergrund auf der Vorhanglinie (Kies wie tief, darunter?)
 - Maße des kleinen Vorhangs an der Hangseite (für den Preis je m²)
 
-- Gibt es einen Gasanschluss, und welche Stromleistung ist in der Halle verfügbar?
+- Das Clubheim hat seit dem Umbau ab 1996 eine Gasheizung (Vereinsseite), Gas liegt also auf dem
+  Gelände. Reicht der Anschluss für 30–60 kW Dunkelstrahler, und welche Stromleistung ist in der
+  Halle verfügbar?
 - Die Halle gehört dem Verein, das **Grundstück ist gepachtet**. Im Pachtvertrag nachsehen:
   Dürfen bauliche Änderungen ohne Zustimmung des Verpächters gemacht werden? Laufzeit, und was
   bei Pachtende mit den Einbauten geschieht (Rückbaupflicht)? Genehmigungen: Baurechtsamt
   Konstanz.
 - Woraus besteht die Oberfläche genau (Beton blank, beschichtet, versiegelt)? Der Tropfentest gibt
-  einen ersten Hinweis; Bauunterlagen oder die Firma der letzten Sanierung wissen es genau.
+  einen ersten Hinweis. Das Rollfeld wurde in den Baujahren ab 1996 saniert (Vereinsseite);
+  Unterlagen dazu oder die damalige Firma wissen es genau.
 - Gibt es an der Hangseite bereits eine Drainage oder Rinne? Wohin entwässert das Fallrohr an der
   Ecke zur Waldseite?
 - Wie hoch liegt die Platte über dem Wasserstand des Bachs, auch bei Hochwasser?
