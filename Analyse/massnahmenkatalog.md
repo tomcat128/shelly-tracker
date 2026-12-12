@@ -54,7 +54,7 @@ First; gemessen am 12.12.2026).
 | 1 | Bodentrockner (Radialgebläse) | 300–800 € | schneller trocken nach der Phase | bei Bedarf |
 | 1 | Vorhandene Drainage spülen, ggf. Kamera und Rückstauklappe | 300–1.500 € | nur bei Feuchte von unten | nach Folientest |
 | 2 | Offenen Streifen zwischen Wand und Dach abdecken (Netz/Platten) | 2.000–6.000 € | gering bis mittel, unsicher | nach dem Windschutz |
-| 2 | Windschutz an der Waldseite: Winterplane bis Querträger mit Polycarbonat und 6 Vorhängen | 1.500–56.000 € | mittel, größter Hebel ohne Heizung | Provisorium diesen Winter |
+| 2 | Windschutz an der Waldseite: Winterplane bis Querträger mit Polycarbonat und 6 Vorhängen | 1.500–59.000 € | mittel, größter Hebel ohne Heizung | Provisorium diesen Winter |
 | 2 | Hydrophobierung des Betons | 4.000–12.000 € | unsicher | nur mit Probefläche |
 | 2 | Drainage an der Hangseite | 5.000–25.000 € | bei Feuchte von unten | nach Folientest |
 | 3 | Infrarot-Dunkelstrahler über der Bahn | 25.000–60.000 € + Betrieb | hoch | wenn viele nasse Tage |
@@ -168,12 +168,55 @@ Daraus folgt:
   Pfosten oder Hänger weniger, 1,48 / 2,96 / 2,96 / 1,48 m); dann liegt der First mitten im Feld.
 - **Gegenüber der ersten Annahme** (2 m Dreieck, ca. 30 m²) ist das Dreieck mehr als 1,5-mal so
   groß. Platten, Unterkonstruktion und der Wind, den das Dreieck in Querträger und Giebelrahmen
-  leitet, wachsen entsprechend. Die Vorhänge sind mit 102 m² am unteren Ende der Schätzung. Die
-  Kosten unten sind neu gerechnet.
+  leitet, wachsen entsprechend. Die Vorhänge sind mit 102 m² am unteren Ende der Schätzung.
+
+**Kostenaufstellung (Stand 12.12.2026, mit den gemessenen Maßen).** Richtwerte ohne Angebot,
+brutto. Gerechnet mit Einheitspreisen: Stahl 5–8 €/kg (gefertigt, verzinkt, montiert),
+Polycarbonat 100–190 €/m² (montiert, mit Unterkonstruktion), Vorhänge 130–180 €/m² (Vergleichswert
+des kleinen Vorhangs, siehe unten, plus 10–15 % für 6 Bahnen).
+
+*Variante B: oben aufgehängt, nichts in der Öffnung (empfohlen)*
+
+| Pos. | Teil | Maße / Menge | Kosten |
+|---|---|---|---|
+| 1 | Statik, ggf. Bauantrag und Brandschutz | – | 2.000–4.000 € |
+| 2 | **Stahlbau:** Querträger auf 4,00 m, 5 Hänger, Windverband zum 1. Binder; Anschlüsse, Verzinkung, Montage mit Hubbühne | Träger 25,6 m (leichtes Profil, etwa HEA 160–200), Hänger 1,23 / 2,47 / 3,70 / 2,47 / 1,23 m = 11,1 m, Verband 25,6 × 5 m; zusammen ca. 1,5–2,1 t | 9.000–19.000 € |
+| 3 | **Kunststoffplatten im Giebeldreieck:** Polycarbonat-Stegplatten 16 mm, opal oder wärmereflektierend, Alu-Sprossen etwa alle 1 m, Riegel auf halber Höhe, Anschluss an Giebelrahmen und Ortgang | 47,3 m² (25,58 m breit, 3,70 m hoch); Ränder 2 × 13,3 m schräg und 25,6 m unten | 5.500–10.500 € |
+| 4 | **Vorhänge:** 6 Bahnen PVC-Plane mit Lichtstreifen, Überlappungen mit Klett, Schürze unten, Laufschiene | 6 × 4,26 × 4,00 m = 102,3 m², Schiene 25,6 m | 13.000–18.500 € |
+| 5 | Reißverschlusstüren in den Vorhängen | 4 Stück, je 1,1 × 2,2 m | 1.000–2.500 € |
+| 6 | Aufmaß, Anfahrt, Montage der Vorhänge | mit Hubbühne | 1.500–2.500 € |
+| 7 | Bodenanker mit Spannseil (Eigenleistung möglich) | 7 Anker alle 4,26 m, Seil 25,6 m | 1.000–1.800 € |
+| | **Zusammen** | | **33.000–59.000 €** |
+| | **mit 10 % Reserve für Unvorhergesehenes** | | **ca. 36.000–65.000 €** |
+| opt. | 2 Lüftungsklappen oben im Dreieck, mit Motor und Shelly-Steuerung | je ca. 1–2 m², bei 6,5–7,5 m Höhe | 4.000–9.000 € |
+
+Nach Gewerken: Stahlbau 9.000–19.000 €, Kunststoffplatten 5.500–10.500 €, Vorhänge mit Türen und
+Montage 15.500–23.500 €, Statik und Anker 3.000–5.800 €.
+
+*Variante A: Steckpfosten, im Sommer ausgebaut*
+
+Der Unterschied liegt nur im Stahlbau (Pos. 2). Sind die Pfosten im Sommer draußen, muss der
+Querträger die ganzen 25,58 m **frei** überspannen und dabei sein Eigengewicht, die Platten und den
+Wind auf das Dreieck allein tragen. Er wird dann ein schwerer Träger (etwa HEB 300) oder ein
+Fachwerkträger, ca. 2,5–3,5 t. Dazu kommen 5 Steckpfosten à 4,00 m und 5 Bodenhülsen mit
+Fundament.
+
+| Pos. | Teil | Kosten |
+|---|---|---|
+| 2 | Stahlbau: frei gespannter Querträger, Hubbühne, 5 Steckpfosten, 5 Bodenhülsen | 15.000–33.000 € |
+| | **Zusammen** (Pos. 1, 3–7 wie Variante B) | **39.000–73.000 €** |
+| | **mit 10 % Reserve** | **ca. 43.000–80.000 €** |
+
+- **Ergebnis:** Variante B ist günstiger (Stahlbau 9.000–19.000 € statt 15.000–33.000 €), und es
+  gibt nichts ein- und auszubauen. Die Pfosten entlasten den Träger nur, solange sie stehen.
+  Steckpfosten lohnen sich nur, wenn sie das ganze Jahr bleiben dürfen; dann reicht ein leichter
+  Träger, aber in der Öffnung stehen 5 Pfosten. Die Profile und Gewichte sind Überschläge, die
+  Statik entscheidet.
+- **Vorher** (vor dem Aufmaß, mit 2 m Dreieck und ohne Türen): 28.000–50.000 €.
 
 - **Vorteile:** Das Dreieck bleibt hell und ist dauerhaft dicht. Der Träger ist eine gerade,
   tragfähige Kante für die Laufschiene; die Vorhänge müssen nur das Rechteck darunter schließen.
-  Zwei Bahnen sind schnell auf- und zugezogen.
+  Sechs Bahnen à 17 m² sind leicht zu handhaben.
 - **Arbeiten für die Bodenanker** (Linie unter dem Querträger, 7 Punkte alle 4,26 m einschließlich
   der beiden Enden):
   1. **Planen:** Linie genau unter der Laufschiene einmessen (Lot vom Träger). Last je Anker vom
@@ -200,28 +243,14 @@ Daraus folgt:
   - **Eigenleistung:** gut möglich, z. B. als Arbeitseinsatz: 3–4 Personen schaffen 7 Punkte an
     1–2 Tagen. Material je Punkt etwa 80–150 € (Beton, Schalrohr, Anker), zusammen mit Seil und
     Spannschlössern grob **1.000–1.800 €** plus Gerätemiete.
-- **Schätzung ohne Vorhänge** (Querträger, Polycarbonat im Giebeldreieck, Steckpfosten),
-  Richtwerte ohne Angebot:
-
-  | Teil | grobe Kosten |
-  |---|---|
-  | Statik, ggf. Bauantrag | 2.000–4.000 € |
-  | Querträger aus Stahl, 25,6 m, verzinkt, mit Anschlüssen an die Stützen, Montage mit Hubbühne | 7.000–14.000 € |
-  | Polycarbonat-Stegplatten (47 m²) mit Alu-Unterkonstruktion, montiert | 5.000–9.500 € |
-  | 5 Steckpfosten, verzinkt, mit Anschluss oben | 1.000–2.000 € |
-  | 5 Bodenhülsen mit frostfreien Einzelfundamenten | 1.000–2.000 € |
-  | **Zusammen** | **ca. 16.000–32.000 €** |
-
-  - Das Polycarbonat bleibt das ganze Jahr. Im Sommer, ohne Pfosten, muss der Träger den Wind
-    auf das Giebeldreieck also allein über die volle Breite tragen. Die Pfosten entlasten ihn nur
-    im Winter von den Vorhängen. Deshalb fällt der Träger kleiner aus als ganz ohne Pfosten,
-    aber nicht so klein wie bei 4,26 m Spannweite.
+- **Steckpfosten (Variante A, Skizze mit Pfosten):** Kosten siehe Kostenaufstellung oben.
+  - Das Polycarbonat bleibt das ganze Jahr. Im Sommer, ohne Pfosten, trägt der Querträger sein
+    Eigengewicht, die Platten und den Wind auf das Giebeldreieck allein über die volle Breite.
+    Die Pfosten entlasten ihn nur im Winter. Er muss deshalb so groß sein wie ganz ohne Pfosten.
   - Das Dreieck ist 3,70 m hoch (Träger auf 4,00 m, First 7,70 m). Die Platten brauchen senkrechte
     Alu-Sprossen etwa alle 1 m (Plattenbreite). Die Sprossen in der Mitte sind bis 3,70 m lang und
     brauchen einen waagerechten Riegel auf halber Höhe oder ein kräftigeres Profil.
   - Einsparen lässt sich mit Eigenleistung, z. B. bei den Fundamenten der Bodenhülsen.
-  - Mit den 6 Vorhängen (15.000–22.000 €) und den Abspannpunkten käme alles auf etwa
-    **32.000–56.000 €** (vor der Messung: 28.000–50.000 €).
 - **Oben aufgehängt statt Pfosten (damit es nicht wie ein Gitter wirkt):** Skizze:
   [Hallenbilder/skizze-quertraeger-aufgehaengt.jpg](Hallenbilder/skizze-quertraeger-aufgehaengt.jpg).
   - **Hänger** alle 4,26 m vom schrägen Giebelrahmen senkrecht hinunter zum Querträger. Sie tragen
@@ -237,27 +266,27 @@ Daraus folgt:
   - In der Öffnung steht **nichts**: unten nur Bodenanker alle 4,26 m mit Spannseil, an dem der Saum
     etwa alle 1 m eingehakt wird.
   - Der Statiker muss prüfen, ob Giebelrahmen und erster Binder die zusätzlichen Lasten aufnehmen.
-  - **Kosten:** Hänger und Windverband grob 4.000–7.500 € statt 2.000–4.000 € für Steckpfosten mit
-    Hülsen; der Träger selbst kann leicht bleiben. Insgesamt etwa gleich teuer wie die Variante
-    mit Pfosten, ohne jährliches Ein- und Ausbauen.
+  - **Kosten:** Stahlbau mit Träger, Hängern und Windverband 9.000–19.000 €, alles zusammen
+    33.000–59.000 € (siehe Kostenaufstellung). Der Träger muss nie frei über 25,58 m spannen und
+    kann leicht bleiben. Damit ist diese Variante günstiger als die mit Steckpfosten, und es gibt
+    nichts ein- und auszubauen.
 - **Ohne Pfosten, nur Bodenanker alle 4,26 m:** Je ein Anker an jedem Stoß der Bahnen (7 Stück).
   - Der Winddruck auf die Vorhänge geht dann je etwa zur Hälfte in den Querträger und in die
     Anker. Bei Sturm sind das auf 102 m² grob 30–60 kN, also einige Tonnen; jeder Anker muss
     einige Hundert Kilogramm halten (Schwerlastanker oder kleines Fundament).
   - **Der Träger muss die ganzen 25,58 m frei überspannen**, weil keine Pfosten mittragen. Er wird
-    damit groß und teuer (eher oberes Ende von 9.000–22.000 €).
+    damit groß und teuer (Stahlbau etwa 13.000–30.000 €, wie Variante A ohne Pfosten).
   - Zwischen den Ankern ist die Unterkante 4,26 m lang frei: Der Vorhang flattert und hebt sich,
     unten zieht Luft durch. Abhilfe: ein **Spannseil** am Boden zwischen den Ankern, an dem der
     Saum etwa alle 1 m eingehakt wird, oder ein Beschwerungsrohr bzw. eine Kette im Saum.
   - An den Stößen kann je ein senkrechter Spanngurt vom Träger zum Anker die Überlappung dicht
     halten. Tragen kann er den Wind aber nicht wie ein Pfosten.
   - **Kosten:** Anker 100–250 € je Stück, Spannseil mit Spannern 300–600 €; zusammen grob
-    1.000–2.500 € statt 4.000–8.000 € für Pfosten mit Hülsen und Betonstreifen. Weil der Träger
-    dafür größer wird, ist die Variante **insgesamt nicht unbedingt günstiger**.
+    1.000–2.500 €. Der frei gespannte Träger macht die Variante aber **teurer als Variante B**.
   - **Bedienung:** einfacher, es gibt nichts ein- und auszubauen; die Anker bleiben bündig im
     Boden.
-  - Der Statiker sollte beide Varianten vergleichen (Träger frei gespannt gegen Träger mit
-    Pfosten).
+  - Der Statiker sollte die Varianten vergleichen (aufgehängt mit Windverband, frei gespannt,
+    mit Pfosten).
 - **Anzahl der Vorhänge:** Bei 2 großen Bahnen (je 12,8 m) ist das Öffnen und Schließen am
   schnellsten. Mit Steckpfosten bietet sich eher **eine Bahn je Feld** an, also **6 Bahnen à
   4,26 m** bei 25,58 m Breite (oder 5 à 5,12 m). Vorteile: je 4,26 × 4,00 m = 17 m²,
@@ -295,7 +324,7 @@ Daraus folgt:
   - Ob die Bäume die Südseite im Sommer beschatten, ist noch zu klären.
 - **Lüftungsklappen im Giebeldreieck:** ein bis zwei Klappen links und rechts vom First, wo es am
   wärmsten ist, zusammen einige Quadratmeter. Sie sitzen zwischen den Hängern bzw. in den
-  5-m-Feldern. Für Polycarbonat-Stegplatten mit Alu-Rahmen gibt es fertige Klappen zum Einsetzen.
+  4,26-m-Feldern. Für Polycarbonat-Stegplatten mit Alu-Rahmen gibt es fertige Klappen zum Einsetzen.
   - **Bauart:** oben angeschlagen, nach außen öffnend. Der Flügel wirkt wie ein Vordach, Regen
     kommt kaum herein. **Umlaufende Dichtung**, damit sie im Winter dicht schließen.
   - **Keine festen Lüftungsgitter:** Sie wären billiger (200–400 €/m²), lassen aber auch im
@@ -324,20 +353,21 @@ Daraus folgt:
     nur langsam.
 - **Türen:** vier Reißverschlusstüren von je etwa 1,1 × 2,2 m in den Vorhängen: in der Mitte,
   links und rechts davon und ganz rechts außen. Zugang zum Kiesplatz und Rettungswege.
-- **Träger:** Er überspannt 25,58 m ohne Zwischenstütze und muss den Winddruck auf Platten und
-  Vorhänge aufnehmen, vor allem waagerecht. Das braucht einen kräftigen Träger oder einen
-  Fachwerkträger und einen Statiker. Er greift in das vorhandene Tragwerk ein (Anschluss an die
+- **Träger:** Ohne Hänger überspannt er 25,58 m ohne Zwischenstütze und muss den Winddruck auf
+  Platten und Vorhänge aufnehmen, vor allem waagerecht. Das braucht einen kräftigen Träger oder
+  einen Fachwerkträger und einen Statiker. Mit Hängern und Windverband (Variante B) ist er nur
+  4,26 m frei gespannt und bleibt leicht. Er greift in das vorhandene Tragwerk ein (Anschluss an die
   Stützen bzw. den Giebelrahmen), auch das muss die Statik prüfen. Montage und Wartung bis unter
   den First brauchen eine Hubbühne mit ca. 9–10 m Arbeitshöhe.
 - **Platten:** Besser **Polycarbonat** (z. B. Stegplatten) als Plexiglas (Acryl): Polycarbonat
   ist fast bruchfest (Bälle, Hagel, Äste), leichter und schwer entflammbar erhältlich. Fläche
   bei 3,70 m vom Träger bis zum First 47,3 m².
-- **Vorhänge:** je etwa 12,8 m × 4 m. Sie brauchen unten Haken oder Ösen zum Abspannen, an den
-  Seiten und in der Mitte eine Überlappung (Klett oder Reißverschluss), damit der Wind sie nicht
-  aufbläht. Geöffnet liegen sie gebündelt an den Seiten der Öffnung.
-- **Grobe Kosten:** Träger mit Statik und Montage 9.000–22.000 €, Polycarbonat mit
-  Unterkonstruktion 5.000–9.500 €, zwei Vorhänge mit Laufschiene 14.000–19.000 € (siehe unten);
-  zusammen etwa 28.000–51.000 €. Richtwerte ohne Angebot.
+- **Vorhänge:** 6 Bahnen je 4,26 × 4,00 m (bei 2 großen Bahnen je 12,8 × 4,00 m). Sie brauchen
+  unten Haken oder Ösen zum Abspannen, an den Stößen eine Überlappung (Klett oder
+  Reißverschluss), damit der Wind sie nicht aufbläht. Geöffnet liegen sie gebündelt an den
+  Seiten der Öffnung; dafür an jeder Seite gut 1 m Platz einplanen oder die Schiene um die Ecke
+  führen.
+- **Kosten:** siehe Kostenaufstellung oben.
 - **Verankerung im Boden:** sinnvoll, und zwar auf zwei Arten:
   - **Bodenhülsen alle 4,26 m für Steckpfosten** (6 Felder, also 5 Stück). Im Winter
     stecken verzinkte Pfosten darin und werden oben mit dem Querträger verbunden. Das verkürzt die
@@ -352,16 +382,19 @@ Daraus folgt:
     schleift.
   - **Fundament:** Unter der Vorhanglinie liegt Kies. Hülsen und Ösen brauchen Beton, am besten
     einen schmalen Streifen oder Einzelfundamente frostfrei (ca. 80 cm tief).
-  - **Grobe Kosten:** Bodenhülsen mit Fundament 150–300 € je Stück, Steckpfosten 150–300 € je
-    Stück, Betonstreifen mit Ösen 2.000–4.000 €; zusammen etwa 4.000–8.000 €. Dafür wird der
-    Querträger günstiger (eher am unteren Ende der Spanne oben).
+  - **Grobe Kosten:** Bodenhülsen mit Fundament 150–300 € je Stück, Steckpfosten (4,00 m,
+    verzinkt) 200–400 € je Stück; für 5 Stück zusammen 2.000–3.500 €, mit durchgehendem
+    Betonstreifen und Ösen 4.000–7.500 €. Den Querträger machen sie nur leichter, wenn sie das
+    ganze Jahr stehen bleiben.
 - **Vergleichswert:** Der kleine, um 90 Grad gedrehte Vorhang an der Hangseite hat **ca. 2.400 €**
   gekostet. Bei geschätzt 2–3 m × 4 m (8–12 m², Maße noch zu bestätigen) sind das 200–300 €/m²,
   davon ein fester Anteil für Aufmaß, Anfahrt und Montage (grob 800–1.200 €) und 120–160 €/m² für
   Plane, Fenster und Schiene. Hochgerechnet auf die Südseite (25,58 m × 4 m = 102 m²): fester
   Anteil 1.500–2.500 € (mehr Montage, Hubbühne) plus 102 m² × 120–160 €/m², also etwa
   **14.000–19.000 € für zwei große Vorhänge** mit Laufschiene, ohne Träger und Platten. Mit 6 Bahnen
-  (10–15 % mehr für Säume und Überlappungen) etwa **15.000–22.000 €**.
+  (10–15 % mehr für Säume und Überlappungen, also 130–180 €/m²) kostet die Plane mit Schiene
+  13.000–18.500 €; mit 4 Türen und der Montage zusammen **15.500–23.500 €** (siehe
+  Kostenaufstellung).
 
 Mögliche Systeme (aus Stallbau und Reithallen bekannt):
 
@@ -405,7 +438,7 @@ Richtwerte ohne Angebot):
 
 | | Querträger + Polycarbonat oben + 6 Vorhänge | Ganz Polycarbonat (feste Fassade) | Ganz Glas (feste Fassade) | Glas-Schiebewand (zu öffnen) |
 |---|---|---|---|---|
-| Kosten | **32.000–56.000 €** | 45.000–75.000 € | 80.000–150.000 € | 100.000–190.000 € |
+| Kosten | **33.000–59.000 €** | 45.000–75.000 € | 80.000–150.000 € | 100.000–190.000 € |
 | davon | Träger, Platten, Pfosten oder Windverband, Vorhänge | Pfosten-Riegel-Fassade 150–300 €/m², 4 Türen, Fundamentstreifen, Statik | Pfosten-Riegel mit Sicherheitsglas 400–800 €/m², Türen, Fundament, Statik | bewegliche Elemente 600–1.200 €/m² |
 | Im Sommer offen? | ja, Vorhänge zur Seite | nein | nein | ja |
 | Dicht gegen Wind | gut (Stöße, Unterkante) | sehr gut | sehr gut | sehr gut |
