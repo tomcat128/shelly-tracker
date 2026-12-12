@@ -40,8 +40,9 @@ WIDTH_PARTS = (0.66, 0.15, 20.00, 0.15, 4.62)
 EAVE, RIDGE = 4.00, 7.70            # Unterkante Binder: Seite (Querträger) und Mitte
 FIELDS = 6
 BINDER_DEPTH = 5.0                  # Abstand Giebelrahmen bis 1. Binder
-DOORS = (6.5, 10.7, 15.0, 22.1)     # Türmitten in m von links (Vorschlag, wie Skizze)
+DOORS = (10.7, 22.1)                # Türmitten in m von links (Vorschlag, wie Skizze)
 DOOR_W, DOOR_H = 1.1, 2.2
+VIEW_LOW, VIEW_HIGH, VIEW_MARGIN = 2.5, 3.5, 0.5   # Sichtstreifen: Höhe über Boden, Abstand zum Rand
 
 FIELD = WIDTH / FIELDS
 TRI_H = RIDGE - EAVE
@@ -82,13 +83,19 @@ def drawing_elevation(path: Path) -> None:
     # Vorhänge mit Feldern
     for i in range(FIELDS):
         ax.add_patch(Rectangle((i * FIELD, 0.06), FIELD, EAVE - 0.06, fc=CURTAIN, ec="#c9b78f", lw=0.6))
-    ax.add_patch(Rectangle((0, 2.9), WIDTH, 0.35, fc="white", ec="none", alpha=0.55))
-    ax.text(WIDTH * 0.81, 3.07, "Lichtstreifen", fontsize=6.5, color=TEXT2, ha="center", va="center")
+    for i in range(FIELDS):
+        ax.add_patch(Rectangle((i * FIELD + VIEW_MARGIN, VIEW_LOW), FIELD - 2 * VIEW_MARGIN, VIEW_HIGH - VIEW_LOW,
+                               fc="#eef5fc", ec="#8a8a8a", lw=0.6))
+    ax.text(FIELD * 1.5, (VIEW_LOW + VIEW_HIGH) / 2, "Sichtstreifen", fontsize=6.5, color=TEXT2, ha="center",
+            va="center")
+    ax.text(FIELD * 0.5, (VIEW_LOW + VIEW_HIGH) / 2, f"{num(FIELD - 2 * VIEW_MARGIN)} × 1,00 m", fontsize=6,
+            color=TEXT2, ha="center", va="center")
     for x in DOORS:
         ax.add_patch(Rectangle((x - DOOR_W / 2, 0.06), DOOR_W, DOOR_H, fc="none", ec=DOOR, lw=1.1))
         ax.plot([x, x], [0.06, DOOR_H + 0.06], color=DOOR, lw=0.6)
-    ax.text(2.6, 1.2, f"Tür\n{num(DOOR_W, 1)} × {num(DOOR_H, 1)} m", fontsize=6.8, color=DOOR, ha="center",
-            va="center")
+    ax.annotate(f"Tür\n{num(DOOR_W, 1)} × {num(DOOR_H, 1)} m", xy=(DOORS[0] - DOOR_W / 2, 1.2),
+                xytext=(FIELD * 1.5, 1.2), fontsize=6.8, color=DOOR, ha="center", va="center",
+                arrowprops=dict(arrowstyle="->", color=DOOR, lw=0.7))
     ax.text(FIELD * 4.5, 1.6, f"Vorhang\n{num(FIELD)} × {num(EAVE)} m", fontsize=7, color=TEXT, ha="center",
             va="center")
     # Giebeldreieck mit Sprossen und Riegel
@@ -254,7 +261,8 @@ def build_pdf() -> None:
         "hinein. Ein Windschutz dort ist der größte Hebel ohne Heizung.",
         f"<b>Vorschlag:</b> In {num(EAVE)} m Höhe ein neuer Querträger aus Stahl über die ganze Öffnung "
         f"({num(WIDTH)} m). Darüber das Giebeldreieck fest mit Polycarbonat ({num(TRI_AREA, 1)} m²), darunter "
-        f"{FIELDS} Vorhänge ({num(CURTAIN_AREA, 1)} m²) mit 4 Türen. <b>Im Winter zu, im Sommer offen.</b>",
+        f"{FIELDS} Vorhänge ({num(CURTAIN_AREA, 1)} m²) mit Sichtstreifen und 2 Türen. <b>Im Winter zu, im "
+        "Sommer offen.</b>",
         "<b>Tragwerk:</b> Der Träger wird von oben gehalten (Hänger zum Giebelrahmen, Streben zum ersten "
         "Binder). In der Öffnung steht nichts, und es ist günstiger als Pfosten.",
         "<b>Kosten:</b> grob <b>33.000–59.000 €</b>, mit 10 % Reserve ca. 36.000–65.000 €. Richtwerte ohne "
@@ -310,12 +318,15 @@ def build_pdf() -> None:
         ["Giebeldreieck über dem Querträger", f"{num(TRI_H)} m hoch, <b>{num(TRI_AREA, 1)} m²</b>"],
         ["Rechteck darunter (Vorhänge)", f"{FIELDS} × {num(FIELD)} × {num(EAVE)} m = <b>{num(CURTAIN_AREA, 1)} m²</b>"],
         ["Öffnung zusammen", f"<b>{num(TRI_AREA + CURTAIN_AREA, 1)} m²</b>"],
+        ["Sichtstreifen (je Vorhang 1 m hoch, 0,5 m vom Rand)",
+         f"{FIELDS} × {num(FIELD - 2 * VIEW_MARGIN)} × 1,00 m = {num(FIELDS * (FIELD - 2 * VIEW_MARGIN), 1)} m², "
+         f"{num(VIEW_LOW, 1)}–{num(VIEW_HIGH, 1)} m über Boden"],
         ["Dachneigung", f"ca. {PITCH:.0f}°"],
         ["Hänger (alle 4,26 m)", f"{hangers} m"],
         ["Abstand Giebelrahmen bis 1. Binder", f"{num(BINDER_DEPTH, 1)} m"],
     ], [100, 70]))
     s += [Spacer(1, 6), img(IMG / "10-ansicht-suedseite.png"), Paragraph(
-        "Ansicht von Süden, maßstäblich. Lage von Türen und Lüftungsklappen als Vorschlag. 6 Felder zu je "
+        "Ansicht von Süden, maßstäblich. Lage der 2 Türen und der Lüftungsklappen als Vorschlag. 6 Felder zu je "
         f"{num(FIELD)} m, damit der mittlere Hänger genau unter dem First sitzt; möglich wären auch 5 Felder "
         "zu 5,12 m.", cap), PageBreak()]
 
@@ -332,11 +343,17 @@ def build_pdf() -> None:
         f"<b>Giebeldreieck:</b> Polycarbonat-Stegplatten, 16 mm, opal oder wärmereflektierend (gegen "
         f"Sommerhitze), schwer entflammbar, {num(TRI_AREA, 1)} m². Alu-Sprossen etwa alle 1 m, ein Riegel auf "
         "halber Höhe. Fast bruchfest gegen Bälle, Pucks, Hagel und Äste, und leicht: zusammen etwa 0,15 t.",
-        f"<b>Vorhänge:</b> {FIELDS} Bahnen à {num(FIELD)} × {num(EAVE)} m aus PVC-Plane mit Lichtstreifen, "
-        "wie die vorhandenen Vorhänge. Durchgehende Laufschiene am Querträger, Stöße mit Klett überlappt, unten "
+        f"<b>Vorhänge:</b> {FIELDS} Bahnen à {num(FIELD)} × {num(EAVE)} m aus PVC-Plane, wie die vorhandenen "
+        "Vorhänge. Durchgehende Laufschiene am Querträger, Stöße mit Klett überlappt, unten "
         "eine Schürze. Geöffnet liegen sie gebündelt an den Seiten; dafür je Seite gut 1 m Platz einplanen oder "
         "die Schiene um die Ecke führen.",
-        "<b>Türen:</b> 4 Reißverschlusstüren, je 1,1 × 2,2 m: Zugang zum Kiesplatz und Rettungswege.",
+        f"<b>Sichtstreifen:</b> in jeder Bahn ein Streifen aus glasklarer PVC-Folie (0,5–0,8 mm, "
+        f"eingeschweißt), {num(FIELD - 2 * VIEW_MARGIN)} × 1,00 m, {num(VIEW_MARGIN, 1)} m vom Rand, "
+        f"{num(VIEW_LOW, 1)}–{num(VIEW_HIGH, 1)} m über Boden; zusammen "
+        f"{num(FIELDS * (FIELD - 2 * VIEW_MARGIN), 1)} m². Durch sie sieht man hinaus, und vor allem scheint "
+        "die Sonne hinein (siehe unten). Der Rand bleibt Plane, damit Klett, Stöße und Schiene halten.",
+        "<b>Türen:</b> 2 Reißverschlusstüren, je 1,1 × 2,2 m, in der 3. und der 6. Bahn: Zugang zum "
+        "Kiesplatz und Rettungsweg. Weitere Durchgänge: die Vorhänge lassen sich an den Stößen öffnen.",
         f"<b>Abspannung unten:</b> {FIELDS + 1} Bodenanker alle {num(FIELD)} m, frostfrei ca. 80 cm tief, "
         "dazwischen ein Spannseil; der Saum wird etwa alle 1 m eingehakt. Gut in Eigenleistung möglich; vorher "
         "Drainage und Leitungen orten.",
@@ -350,6 +367,13 @@ def build_pdf() -> None:
         "<b>Winter: zu und möglichst dicht.</b> Zwei Ausnahmen: Der offene Streifen unter dem Dach an der "
         "Längsseite bleibt, er lüftet das Dach. Und an trockenen, kalten Tagen öffnen, damit eine feuchte Bahn "
         "abtrocknet.",
+        "<b>Sonne im Winter:</b> Die Südseite bekommt die tiefe Wintersonne. Mittags steht sie im Dezember "
+        "nur etwa 19° hoch, im Februar etwa 28°. Durch die Sichtstreifen fällt sie dann rund 5–10 m weit auf "
+        "die Bahn und wärmt den Beton dort. Warmer Beton beschlägt nicht. Das hilft vor allem an klaren Tagen "
+        "und nach einer nassen Phase beim Abtrocknen; an den typischen nassen Tagen (mild, bedeckt) scheint "
+        "kaum Sonne. Wie viel davon die Bäume vor der Südseite abhalten, sollte man an einem sonnigen "
+        "Wintermittag einmal ansehen. Wer mehr Sonne will, nimmt im Dreieck klare statt opale Platten; die "
+        "werden im Sommer aber wärmer.",
         "<b>Sommer: offen.</b> Die Vorhänge liegen an der Seite, die Halle ist so offen wie heute. Das Dreieck "
         "bleibt zu; gegen Wärmestau helfen opale Platten und die Lüftungsklappen. Unten offen und oben Klappen: "
         "Die warme Luft zieht über gut 5 m Höhe nach oben ab.",
@@ -401,9 +425,10 @@ def build_pdf() -> None:
          "ca. 1,5–2,1 t", "9.000–19.000 €"],
         ["3", "<b>Polycarbonat</b> im Giebeldreieck mit Sprossen, Riegel und Randanschluss",
          f"{num(TRI_AREA, 1)} m²", "5.500–10.500 €"],
-        ["4", "<b>Vorhänge:</b> 6 Bahnen mit Lichtstreifen, Klett, Schürze, Laufschiene",
+        ["4", "<b>Vorhänge:</b> 6 Bahnen mit Klett, Schürze, Laufschiene",
          f"{FIELDS} × {num(FIELD)} × {num(EAVE)} m = {num(CURTAIN_AREA, 1)} m²", "13.000–18.500 €"],
-        ["5", "Reißverschlusstüren in den Vorhängen", "4 Stück, je 1,1 × 2,2 m", "1.000–2.500 €"],
+        ["5", "Sichtstreifen (glasklare Folie) und Reißverschlusstüren",
+         f"{num(FIELDS * (FIELD - 2 * VIEW_MARGIN), 1)} m² Folie; 2 Türen, je 1,1 × 2,2 m", "1.000–2.500 €"],
         ["6", "Aufmaß, Anfahrt, Montage der Vorhänge", "mit Hubbühne", "1.500–2.500 €"],
         ["7", "Bodenanker mit Spannseil (Eigenleistung möglich)", f"{FIELDS + 1} Anker, Seil {num(WIDTH, 1)} m",
          "1.000–1.800 €"],
@@ -413,7 +438,8 @@ def build_pdf() -> None:
          "4.000–9.000 €"],
     ], [11, 73, 50, 36], right=(3,), bold_rows=(8, 9)))
     s += [Spacer(1, 4), Paragraph(
-        "Nach Gewerken: Stahlbau 9.000–19.000 €, Polycarbonat 5.500–10.500 €, Vorhänge mit Türen und Montage "
+        "Nach Gewerken: Stahlbau 9.000–19.000 €, Polycarbonat 5.500–10.500 €, Vorhänge mit Sichtstreifen, Türen "
+        "und Montage "
         "15.500–23.500 €, Statik und Anker 3.000–5.800 €. Sparen lässt sich mit Eigenleistung (Anker, "
         "Aufmaß) und mit Zuschüssen der Sportförderung. Zum Vergleich: vor dem Aufmaß (kleineres Dreieck, "
         "ohne Türen) lag die Schätzung bei 28.000–50.000 €.", small)]
@@ -429,7 +455,7 @@ def build_pdf() -> None:
         ["Kosten", "<b>33.000–59.000 €</b>", "80.000–150.000 €", "100.000–205.000 €", "50.000–95.000 €"],
         ["Im Sommer offen", "ja, Vorhänge zur Seite", "nein", "ja", "nein"],
         ["Gegen Wind und Nässe", "gut (Stöße, Unterkante)", "sehr gut", "sehr gut", "sehr gut"],
-        ["Licht", "gut (Dreieck klar, Lichtstreifen)", "sehr gut", "sehr gut", "unten dunkel"],
+        ["Licht und Sonne", "gut (Dreieck, Sichtstreifen)", "sehr gut", "sehr gut", "unten dunkel"],
         ["Gewicht und Gründung", "leicht, nur Anker", "schwer, Fundamentstreifen", "schwer, Fundament mit Bodenschiene",
          "sehr schwer (ca. 40 t), Fundament im früheren Sumpfboden"],
         ["Bälle und Pucks", "unempfindlich", "ballwurfsicheres Glas oder Netz nötig", "wie Glas, fest",

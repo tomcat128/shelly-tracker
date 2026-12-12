@@ -182,16 +182,16 @@ des kleinen Vorhangs, siehe unten, plus 10–15 % für 6 Bahnen).
 | 1 | Statik, ggf. Bauantrag und Brandschutz | – | 2.000–4.000 € |
 | 2 | **Stahlbau:** Querträger auf 4,00 m, 5 Hänger, Windverband zum 1. Binder; Anschlüsse, Verzinkung, Montage mit Hubbühne | Träger 25,6 m (leichtes Profil, etwa HEA 160–200), Hänger 1,23 / 2,47 / 3,70 / 2,47 / 1,23 m = 11,1 m, Verband 25,6 × 5 m; zusammen ca. 1,5–2,1 t | 9.000–19.000 € |
 | 3 | **Kunststoffplatten im Giebeldreieck:** Polycarbonat-Stegplatten 16 mm, opal oder wärmereflektierend, Alu-Sprossen etwa alle 1 m, Riegel auf halber Höhe, Anschluss an Giebelrahmen und Ortgang | 47,3 m² (25,58 m breit, 3,70 m hoch); Ränder 2 × 13,3 m schräg und 25,6 m unten | 5.500–10.500 € |
-| 4 | **Vorhänge:** 6 Bahnen PVC-Plane mit Lichtstreifen, Überlappungen mit Klett, Schürze unten, Laufschiene | 6 × 4,26 × 4,00 m = 102,3 m², Schiene 25,6 m | 13.000–18.500 € |
-| 5 | Reißverschlusstüren in den Vorhängen | 4 Stück, je 1,1 × 2,2 m | 1.000–2.500 € |
+| 4 | **Vorhänge:** 6 Bahnen PVC-Plane, Überlappungen mit Klett, Schürze unten, Laufschiene | 6 × 4,26 × 4,00 m = 102,3 m², Schiene 25,6 m | 13.000–18.500 € |
+| 5 | **Sichtstreifen** aus glasklarer PVC-Folie und **Reißverschlusstüren** | Streifen 6 × 3,26 × 1,00 m = 19,6 m², 2,5–3,5 m über Boden, 0,5 m vom Rand; 2 Türen, je 1,1 × 2,2 m | 1.000–2.500 € |
 | 6 | Aufmaß, Anfahrt, Montage der Vorhänge | mit Hubbühne | 1.500–2.500 € |
 | 7 | Bodenanker mit Spannseil (Eigenleistung möglich) | 7 Anker alle 4,26 m, Seil 25,6 m | 1.000–1.800 € |
 | | **Zusammen** | | **33.000–59.000 €** |
 | | **mit 10 % Reserve für Unvorhergesehenes** | | **ca. 36.000–65.000 €** |
 | opt. | 2 Lüftungsklappen oben im Dreieck, mit Motor und Shelly-Steuerung | je ca. 1–2 m², bei 6,5–7,5 m Höhe | 4.000–9.000 € |
 
-Nach Gewerken: Stahlbau 9.000–19.000 €, Kunststoffplatten 5.500–10.500 €, Vorhänge mit Türen und
-Montage 15.500–23.500 €, Statik und Anker 3.000–5.800 €.
+Nach Gewerken: Stahlbau 9.000–19.000 €, Kunststoffplatten 5.500–10.500 €, Vorhänge mit Sichtstreifen,
+Türen und Montage 15.500–23.500 €, Statik und Anker 3.000–5.800 €.
 
 *Variante A: Steckpfosten, im Sommer ausgebaut*
 
@@ -373,8 +373,14 @@ Fundament.
   - **Abtrocknen:** Ist die Bahn nach einer nassen Phase noch feucht, an trockenen, kalten Tagen
     (Taupunkt außen deutlich unter dem Boden) öffnen und lüften. Eine dichte Halle trocknet sonst
     nur langsam.
-- **Türen:** vier Reißverschlusstüren von je etwa 1,1 × 2,2 m in den Vorhängen: in der Mitte,
-  links und rechts davon und ganz rechts außen. Zugang zum Kiesplatz und Rettungswege.
+- **Türen:** zwei Reißverschlusstüren von je etwa 1,1 × 2,2 m in den Vorhängen (3. und 6. Bahn,
+  Stand 12.12.2026; vorher vier). Zugang zum Kiesplatz und Rettungsweg; weitere Durchgänge über die
+  Stöße der Vorhänge.
+- **Sichtstreifen:** in jeder Bahn ein Streifen aus glasklarer PVC-Folie, 1 m hoch, 2,5–3,5 m über
+  Boden, 0,5 m vom Rand (6 × 3,26 m = 19,6 m²). Zum Hinaussehen und damit die tiefe Wintersonne
+  (Dezember mittags ca. 19°, Februar ca. 28°) 5–10 m weit auf die Bahn scheint und den Beton wärmt.
+  Wirkt vor allem an klaren Tagen und beim Abtrocknen; an nassen Tagen (mild, bedeckt) kaum Sonne.
+  Schatten der Bäume an der Südseite an einem sonnigen Wintermittag prüfen.
 - **Träger:** Ohne Hänger überspannt er 25,58 m ohne Zwischenstütze und muss den Winddruck auf
   Platten und Vorhänge aufnehmen, vor allem waagerecht. Das braucht einen kräftigen Träger oder
   einen Fachwerkträger und einen Statiker. Mit Hängern und Windverband (Variante B) ist er nur
@@ -415,7 +421,7 @@ Fundament.
   Anteil 1.500–2.500 € (mehr Montage, Hubbühne) plus 102 m² × 120–160 €/m², also etwa
   **14.000–19.000 € für zwei große Vorhänge** mit Laufschiene, ohne Träger und Platten. Mit 6 Bahnen
   (10–15 % mehr für Säume und Überlappungen, also 130–180 €/m²) kostet die Plane mit Schiene
-  13.000–18.500 €; mit 4 Türen und der Montage zusammen **15.500–23.500 €** (siehe
+  13.000–18.500 €; mit Sichtstreifen, 2 Türen und der Montage zusammen **15.500–23.500 €** (siehe
   Kostenaufstellung).
 
 Mögliche Systeme (aus Stallbau und Reithallen bekannt):
@@ -464,7 +470,7 @@ Richtwerte ohne Angebot):
 | davon | Träger, Platten, Pfosten oder Windverband, Vorhänge | Pfosten-Riegel-Fassade 150–300 €/m², 4 Türen, Fundamentstreifen, Statik | Pfosten-Riegel mit Sicherheitsglas 400–800 €/m², Türen, Fundament, Statik | bewegliche Elemente 600–1.200 €/m² |
 | Im Sommer offen? | ja, Vorhänge zur Seite | nein | nein | ja |
 | Dicht gegen Wind | gut (Stöße, Unterkante) | sehr gut | sehr gut | sehr gut |
-| Licht | gut (Dreieck klar, Vorhänge mit Lichtstreifen) | sehr gut | sehr gut | sehr gut |
+| Licht | gut (Dreieck klar, Vorhänge mit Sichtstreifen) | sehr gut | sehr gut | sehr gut |
 | Haltbarkeit | Vorhänge 10–15 Jahre | Platten 10–20 Jahre (vergilben) | Jahrzehnte | Jahrzehnte, Mechanik pflegen |
 | Genehmigung | eher einfach (bewegliche Abtrennung) | wahrscheinlich Bauantrag | Bauantrag | Bauantrag |
 
@@ -565,7 +571,7 @@ Angebote auf Grundlage der Statik einholen (je 2–3 Firmen).
 | 4 | **Architekt oder Bauingenieur** (bauvorlageberechtigt) | Bauantrag und Brandschutznachweis | nur wenn das Amt einen Antrag verlangt; oft macht das der Statiker mit |
 | 5 | **Stahlbau / Metallbau (Schlosserei)** | Querträger, Hänger, Windverband, Anschlüsse, Verzinkung, Montage | kann oft auch die Platten übernehmen |
 | 6 | **Metallbau oder Dachdecker mit Lichtplatten** | Polycarbonat-Platten im Giebeldreieck mit Unterkonstruktion | als Los mit 5 anfragen |
-| 7 | **Planenhersteller / Sattlerei / Windschutz für Stall und Reithalle** | 6 Vorhänge mit Lichtstreifen, 4 Reißverschlusstüren, Laufschiene, Abspannung | zuerst die Firma des kleinen Vorhangs fragen |
+| 7 | **Planenhersteller / Sattlerei / Windschutz für Stall und Reithalle** | 6 Vorhänge mit Sichtstreifen (glasklare Folie), 2 Reißverschlusstüren, Laufschiene, Abspannung | zuerst die Firma des kleinen Vorhangs fragen |
 | 8 | **Tiefbau oder Garten- und Landschaftsbau** | Leitungen orten, Fundamente für die Bodenanker | auch in Eigenleistung möglich |
 | 9 | **Elektriker** | nur bei Motorantrieb oder wenn Leuchten am neuen Träger versetzt werden müssen | optional |
 | – | **Gebäudeversicherung** | Sturm- und Schneelast der neuen Teile, Deckung | Info vor Auftrag |
@@ -581,7 +587,7 @@ Für die anderen Maßnahmen im Katalog:
 | Infrarot-Dunkelstrahler | Heizungsbau (SHK, Gas) und Gasversorger, Schornsteinfeger für die Abgase |
 
 Mit in jede Anfrage: Fotos und Panorama, Aufmaß (Breite, Höhen, Profile), die Skizze der
-gewählten Variante, Lasten aus der Statik, gewünschte Ausführung (Lichtstreifen, Türen, im Sommer
+gewählten Variante, Lasten aus der Statik, gewünschte Ausführung (Sichtstreifen, 2 Türen, im Sommer
 zur Seite schiebbar) und der Hinweis auf die Windrichtung (Süd bis Südwest). Dazu der Hinweis
 zum Dach: Faserzement-Wellplatten von 1996, **asbestfrei** laut Prüfbericht CRB 26-17097 vom
 18.11.2026 (siehe [README.md](README.md)); Anschlüsse am Ortgang sind also ohne Asbest-Auflagen
