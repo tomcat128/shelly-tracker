@@ -5,6 +5,12 @@
 matplotlib und reportlab. Die Grafiken liegen auch einzeln in `bilder/`. Die Regenwerte
 stammen vom DWD, Station Konstanz (`daten/`, Quelle: Deutscher Wetterdienst).
 
+**Bericht Windschutz Südseite:** [`Bericht-Windschutz-Suedseite.pdf`](Bericht-Windschutz-Suedseite.pdf)
+(8 Seiten): Querträger, Polycarbonat im Giebeldreieck und Vorhänge mit Maßen, Tragwerk, Kosten,
+Nutzen und Vergleich mit Glas und Mauer. Neu erzeugen mit `python3 Analyse/bericht_windschutz.py`;
+Maße und Kosten stehen dort als Konstanten bzw. Text und folgen
+[massnahmenkatalog.md](massnahmenkatalog.md).
+
 ## Standort
 
 Rollsportanlage, Salesianerweg 12, Konstanz.

@@ -32,6 +32,7 @@ python3 -m venv .venv && .venv/bin/pip install -r requirements.txt pytest   # ei
 .venv/bin/python -m pytest                                                  # Tests
 .venv/bin/python Analyse/kalibrierung.py                                    # Warnsystem prüfen
 .venv/bin/pip install -r Analyse/requirements.txt && .venv/bin/python Analyse/bericht_vorstand.py  # PDF
+.venv/bin/python Analyse/bericht_windschutz.py                               # PDF Windschutz Südseite
 docker build -t fehrenbacher/shelly-tracker:latest . && docker push fehrenbacher/shelly-tracker:latest
 ```
 

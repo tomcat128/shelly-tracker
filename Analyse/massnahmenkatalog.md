@@ -243,6 +243,25 @@ Fundament.
   - **Eigenleistung:** gut möglich, z. B. als Arbeitseinsatz: 3–4 Personen schaffen 7 Punkte an
     1–2 Tagen. Material je Punkt etwa 80–150 € (Beton, Schalrohr, Anker), zusammen mit Seil und
     Spannschlössern grob **1.000–1.800 €** plus Gerätemiete.
+- **Von oben oder von unten halten?** Drei Möglichkeiten, nur der Stahlbau verglichen:
+
+  | | von oben: Hänger und Streben (B) | von unten: Pfosten fest | von unten: Steckpfosten (A) |
+  |---|---|---|---|
+  | Was trägt | Giebelrahmen und 1. Binder (vorhanden) | 5 Pfosten mit eingespanntem Fundament | im Winter die Pfosten, im Sommer der Träger allein |
+  | Querträger | leicht, 4,26 m Felder | leicht | schwer, 25,58 m frei gespannt |
+  | Öffnung | frei | 5 Pfosten stehen immer | im Sommer frei |
+  | Erdarbeiten | nur Anker für die Vorhänge | 5 Fundamente ca. 1 × 1 × 1 m | 5 Hülsen |
+  | Risiko | Reserven von Giebelrahmen und 1. Binder | weicher Untergrund, Drainage | jedes Jahr ein- und ausbauen |
+  | Stahlbau | **9.000–19.000 €** | 13.000–22.000 € | 15.000–33.000 € |
+
+  - **Empfehlung: von oben.** Am günstigsten, nichts in der Öffnung, keine Fundamente im früheren
+    Sumpfboden. Der Giebelrahmen trägt als Endrahmen nur das halbe Dachfeld (2,5 m statt 5 m);
+    ist er gleich gebaut wie die anderen Binder, hat er wahrscheinlich Reserven. Das muss der
+    Statiker bestätigen.
+  - **Ersatz: Pfosten fest.** Falls Giebelrahmen oder Binder die Lasten nicht aufnehmen: Dann
+    tragen 5 eingespannte Pfosten (etwa HEB 160, 4 m) alles direkt in den Boden, unabhängig vom
+    vorhandenen Tragwerk. Fundamente in Eigenleistung sparen etwa 3.000–6.000 €.
+  - **Steckpfosten** lohnen sich nicht: Im Sommer muss der Träger trotzdem frei spannen.
 - **Steckpfosten (Variante A, Skizze mit Pfosten):** Kosten siehe Kostenaufstellung oben.
   - Das Polycarbonat bleibt das ganze Jahr. Im Sommer, ohne Pfosten, trägt der Querträger sein
     Eigengewicht, die Platten und den Wind auf das Giebeldreieck allein über die volle Breite.
@@ -259,10 +278,13 @@ Fundament.
     mittlere sitzt genau unter dem First. Er nimmt auf 3,70 m Länge auch den Wind von 4,26 m Breite
     Platten auf, er braucht
     also ein echtes Profil (z. B. Stahlrohr um 100 mm, Maß vom Statiker).
-  - **Windverband** auf 4 m Höhe: Diagonalen vom Querträger waagerecht nach innen zum ersten
-    vorhandenen Binder (5 m weiter). Er nimmt den Winddruck auf und leitet ihn in die Halle; für
-    den Wind ist der Träger damit nur noch 4,26 m frei gespannt. Von unten sieht man ihn kaum, er
-    liegt über Kopfhöhe im Dach.
+  - **Windverband:** Streben und Diagonalen vom Querträger nach innen zum ersten vorhandenen Binder
+    (5 m weiter). Er nimmt den Winddruck auf und leitet ihn in die Halle; für den Wind ist der
+    Träger damit nur noch 4,26 m frei gespannt. Der Binder liegt nur an den Seiten auf 4 m, zur
+    Mitte steigt er bis 7,70 m an. Die Streben laufen dort also schräg nach oben (in der Mitte
+    ca. 6,2 m lang); in der Draufsicht der Skizze sieht das aus wie gezeichnet. Wie sie genau
+    geführt werden (schräg zum Binder oder in einen Verband in der Dachebene), legt der Statiker
+    fest. Von unten sieht man sie kaum, sie liegen über Kopfhöhe.
   - In der Öffnung steht **nichts**: unten nur Bodenanker alle 4,26 m mit Spannseil, an dem der Saum
     etwa alle 1 m eingehakt wird.
   - Der Statiker muss prüfen, ob Giebelrahmen und erster Binder die zusätzlichen Lasten aufnehmen.
@@ -438,7 +460,7 @@ Richtwerte ohne Angebot):
 
 | | Querträger + Polycarbonat oben + 6 Vorhänge | Ganz Polycarbonat (feste Fassade) | Ganz Glas (feste Fassade) | Glas-Schiebewand (zu öffnen) |
 |---|---|---|---|---|
-| Kosten | **33.000–59.000 €** | 45.000–75.000 € | 80.000–150.000 € | 100.000–190.000 € |
+| Kosten | **33.000–59.000 €** | 45.000–75.000 € | 80.000–150.000 € | 100.000–205.000 € |
 | davon | Träger, Platten, Pfosten oder Windverband, Vorhänge | Pfosten-Riegel-Fassade 150–300 €/m², 4 Türen, Fundamentstreifen, Statik | Pfosten-Riegel mit Sicherheitsglas 400–800 €/m², Türen, Fundament, Statik | bewegliche Elemente 600–1.200 €/m² |
 | Im Sommer offen? | ja, Vorhänge zur Seite | nein | nein | ja |
 | Dicht gegen Wind | gut (Stöße, Unterkante) | sehr gut | sehr gut | sehr gut |
@@ -446,6 +468,18 @@ Richtwerte ohne Angebot):
 | Haltbarkeit | Vorhänge 10–15 Jahre | Platten 10–20 Jahre (vergilben) | Jahrzehnte | Jahrzehnte, Mechanik pflegen |
 | Genehmigung | eher einfach (bewegliche Abtrennung) | wahrscheinlich Bauantrag | Bauantrag | Bauantrag |
 
+- **Mauer unten, Polycarbonat oben:** Mauerwerk 24 cm auf 102 m² mit frostfreiem
+  Fundamentstreifen, 4 Stahltüren, Statik und Bauantrag, oben das Polycarbonat wie im Vorschlag:
+  grob **50.000–95.000 €**. Sehr schwer (ca. 40 t) auf dem weichen Boden am Bach, unten dunkel, im
+  Sommer zu und bei Pachtende kaum rückbaubar.
+- **Glas nur im Giebeldreieck** (darunter Vorhänge): Verbundsicherheitsglas 400–800 €/m² auf
+  47,3 m², also 20.000–40.000 € statt 5.500–10.500 €, dazu schwererer Stahlbau; zusammen ca.
+  50.000–92.000 €. Glas muss bei Roll- und Inlinehockey ballwurfsicher sein oder hinter einem Netz
+  sitzen. Wer den Glas-Eindruck möchte: massive Polycarbonat-Platten (6–8 mm) sehen fast so aus,
+  bleiben leicht und schlagfest, ca. 7.000–12.000 €.
+- **Bericht:** Die Vorhanglösung mit Maßen, Aufbau, Tragwerk, Kosten und dem Vergleich mit Glas und
+  Mauer steht in [Bericht-Windschutz-Suedseite.pdf](Bericht-Windschutz-Suedseite.pdf)
+  (erzeugt mit `bericht_windschutz.py`).
 - **Eine feste Verglasung macht aus der offenen Halle eine geschlossene.** Im Sommer staut sich
   hinter der Südfassade die Wärme, ohne Lüftungsklappen wird es heiß. Brandschutz,
   Rettungswege und eine Lüftung werden dann wahrscheinlich zur Auflage.
