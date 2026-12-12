@@ -20,10 +20,12 @@ keine GPS- oder Richtungsdaten, die Himmelsrichtung ist also weiter offen.
 - **Lauffläche:** Betonfläche, 20 × 40 m.
 - **Dach:** Satteldach aus Wellplatten, innen Stahlbinder (leicht gebogen) im Abstand von 5 m.
   Die Halle ist überdacht und damit von oben vor Nässe geschützt.
-- **Höhe:** außen 4 m, zur Mitte des Dachs ansteigend auf 6 m.
+- **Höhe** (gemessen 12.12.2026): Die Binder gehen an den Seiten senkrecht bis 4,00 m und steigen
+  dann zur Mitte an; dort, wo sie sich treffen, sind es 7,70 m (Dachneigung ca. 16°).
 - **Länge:** nach dem Panorama etwa 10 Felder, also rund 50 m (geschätzt). Die Bahn liegt darin.
-- **Waldseite:** die Stirnseite gegenüber dem Vereinsgebäude. Sie ist auf ca. 25–30 m Breite und
-  bis unter den First offen, nur die Bande steht davor; zusammen etwa 130–160 m². Davor liegen ein
+- **Waldseite:** die Stirnseite gegenüber dem Vereinsgebäude. Sie ist 25,58 m breit (von Stütze zu
+  Stütze: 0,66 + 0,15 + 20,00 + 0,15 + 4,62 m, gemessen 12.12.2026) und bis unter den First offen,
+  nur die Bande steht davor; zusammen etwa 150 m² (Rechteck bis 4 m: 102 m², Giebeldreieck: 47 m²). Davor liegen ein
   überdachter Kiesplatz mit Biertischen und einer Hütte, dann eine Wiese.
 - **Längsseite mit Anzeigetafel = Hangseite:**
   - Im Bereich neben der Waldseite ist sie offen, auf etwa 1/6 der Länge. Die Öffnung lässt sich

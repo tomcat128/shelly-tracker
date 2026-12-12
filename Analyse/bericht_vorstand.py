@@ -240,7 +240,7 @@ def chart_schema(path: Path) -> None:
     """Schnitt durch die Halle: was beim Schwitzen passiert."""
     fig, ax = plt.subplots(figsize=(7.2, 3.4))
     ax.set_xlim(0, 100)
-    ax.set_ylim(-14, 46)
+    ax.set_ylim(-14, 54)
     ax.axis("off")
     # Untergrund und Bach
     ax.add_patch(Rectangle((0, -14), 100, 12, color="#e9e0d2", lw=0))
@@ -250,13 +250,13 @@ def chart_schema(path: Path) -> None:
     ax.add_patch(Rectangle((18, -2), 70, 4, color="#b9bcc0", lw=0))
     ax.text(53, -0.9, "Betonplatte 20 × 40 m – schwer, kühlt langsam ab und erwärmt sich langsam",
             ha="center", fontsize=7.5, color=TEXT)
-    # Halle: Dach 4 m außen, 6 m Mitte
-    ax.add_patch(Polygon([(18, 2), (18, 26), (53, 38), (88, 26), (88, 2)], closed=False, fill=False,
+    # Halle: Dach 4 m außen, 7,70 m Mitte (gemessen 12.12.2026)
+    ax.add_patch(Polygon([(18, 2), (18, 26), (53, 48), (88, 26), (88, 2)], closed=False, fill=False,
                          edgecolor=TEXT2, lw=1.6))
     ax.plot([18, 18], [2, 26], color="white", lw=2.4)  # offene Waldseite
     ax.plot([18, 18], [2, 26], color=TEXT2, lw=1, ls=(0, (2, 3)))
-    ax.plot([18, 53, 88], [26, 38, 26], color=TEXT2, lw=2.2)
-    ax.text(53, 40, "Dach (außen 4 m, Mitte 6 m)", ha="center", fontsize=7.5, color=TEXT2)
+    ax.plot([18, 53, 88], [26, 48, 26], color=TEXT2, lw=2.2)
+    ax.text(53, 50, "Dach (außen 4 m, Mitte 7,70 m)", ha="center", fontsize=7.5, color=TEXT2)
     # Wald
     for x0 in (2, 8.5, 13):
         ax.add_patch(Polygon([(x0, 2), (x0 + 3.2, 16), (x0 + 6.4, 2)], color="#7fae8a", lw=0))

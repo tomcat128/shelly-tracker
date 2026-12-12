@@ -1,6 +1,6 @@
 # Maßnahmenkatalog: Was hilft gegen die „schwitzende“ Bahn?
 
-Stand 11.12.2026. Grundlage sind die Auswertungen in [README.md](README.md) und das Frühwarnsystem.
+Stand 12.12.2026 (Südseite vermessen). Grundlage sind die Auswertungen in [README.md](README.md) und das Frühwarnsystem.
 
 ## Ausgangslage in Kürze
 
@@ -12,7 +12,7 @@ Stand 11.12.2026. Grundlage sind die Auswertungen in [README.md](README.md) und 
   dann durchnässt, die Platte wird womöglich zusätzlich von unten feucht und kalt. Das ist noch
   nicht sicher belegt.
 - **Eintrittswege:** Die feuchte Luft kommt vor allem durch die offene Waldseite (Stirnseite,
-  25–30 m breit, 4–6 m hoch). Dort wird die Bahn meist zuerst nass. Dazu kommen an der Längsseite
+  25,58 m breit, 4,00 m hoch an den Seiten, 7,70 m unter dem First). Dort wird die Bahn meist zuerst nass. Dazu kommen an der Längsseite
   mit der Anzeigetafel die Öffnung neben der Waldseite (etwa 1/6 der Länge, mit Vorhängen ganz
   zu schließen) und ein offener Streifen zwischen Wand und Dach über die ganze Länge.
 - **Vorhänge wirken:** Vor dem kleinen Vorhang an der Westseite wurde die Bahn im Vorjahr auch
@@ -39,7 +39,8 @@ Außenluft nachströmt.
 ## Übersicht
 
 Kosten sind **grobe Richtwerte ohne Angebot** (Stand 2026, brutto). Die Fläche ist 20 × 40 m =
-800 m², die offene Waldseite etwa 130–160 m² (25–30 m breit, 4–6 m hoch).
+800 m², die offene Waldseite etwa 150 m² (25,58 m breit, 4,00 m an den Seiten, 7,70 m unter dem
+First; gemessen am 12.12.2026).
 
 | Stufe | Maßnahme | Kosten | Wirkung | Empfehlung |
 |---|---|---|---|---|
@@ -53,7 +54,7 @@ Kosten sind **grobe Richtwerte ohne Angebot** (Stand 2026, brutto). Die Fläche 
 | 1 | Bodentrockner (Radialgebläse) | 300–800 € | schneller trocken nach der Phase | bei Bedarf |
 | 1 | Vorhandene Drainage spülen, ggf. Kamera und Rückstauklappe | 300–1.500 € | nur bei Feuchte von unten | nach Folientest |
 | 2 | Offenen Streifen zwischen Wand und Dach abdecken (Netz/Platten) | 2.000–6.000 € | gering bis mittel, unsicher | nach dem Windschutz |
-| 2 | Windschutz an der Waldseite: Winterplane bis Querträger mit Polycarbonat und 2 Vorhängen | 1.500–46.000 € | mittel, größter Hebel ohne Heizung | Provisorium diesen Winter |
+| 2 | Windschutz an der Waldseite: Winterplane bis Querträger mit Polycarbonat und 6 Vorhängen | 1.500–56.000 € | mittel, größter Hebel ohne Heizung | Provisorium diesen Winter |
 | 2 | Hydrophobierung des Betons | 4.000–12.000 € | unsicher | nur mit Probefläche |
 | 2 | Drainage an der Hangseite | 5.000–25.000 € | bei Feuchte von unten | nach Folientest |
 | 3 | Infrarot-Dunkelstrahler über der Bahn | 25.000–60.000 € + Betrieb | hoch | wenn viele nasse Tage |
@@ -75,7 +76,7 @@ die Bahn an der Waldseite) bleibt Pflicht.
   dem Boden). Dann trocknet die Fläche ab.
 
 Im Winter sind ohnehin alle Vorhänge zu (Stand 10.12.), und die Bahn wurde trotzdem nass. Die
-Vorhänge machen nur etwa 1/6 der Länge ihrer Seite aus, die Waldseite mit 25–30 m bleibt ganz
+Vorhänge machen nur etwa 1/6 der Länge ihrer Seite aus, die Waldseite mit 25,58 m bleibt ganz
 offen; der weitaus größte Teil der feuchten Luft kommt dort herein. Mehr als zu lassen bringt hier
 also wenig. Allenfalls an **trockenen, kalten Tagen öffnen**, damit die Fläche nach einer nassen
 Phase schneller abtrocknet.
@@ -132,21 +133,48 @@ Not auch, ist aber laut.
 
 **Windschutz an der Waldseite.** Das ist der größte Hebel ohne Heizung, denn fast die ganze
 Öffnung der Halle liegt hier, und sie zeigt nach Süden, genau in den Wind, mit dem die milde,
-feuchte Luft kommt. Die Stirnseite ist etwa 25–30 m breit, 4 m hoch an den Seiten und unter dem
-First höher, zusammen etwa 130–160 m². Weniger Außenluft heißt weniger Wasser, das am Boden
+feuchte Luft kommt. Die Stirnseite ist 25,58 m breit, 4,00 m hoch an den Seiten und 7,70 m unter
+dem First, zusammen etwa 150 m² (gemessen am 12.12.2026). Weniger Außenluft heißt weniger Wasser, das am Boden
 ankommen kann; die Luft in der Halle gleicht sich dann eher an den Boden an.
 
 **Bevorzugte Variante (Vorschlag aus dem Verein, 11.12.2026):** Quer zur Halle einen neuen
 Stahlträger auf der Höhe einziehen, an der die Dachträger zur Mitte hin ansteigen (Traufhöhe,
-ca. 4 m). Darüber das Giebeldreieck fest mit transparenten Platten schließen, darunter Vorhänge
+4,00 m). Darüber das Giebeldreieck fest mit transparenten Platten schließen, darunter Vorhänge
 (zuerst zwei große, inzwischen eher sechs, siehe unten). Skizzen:
 [mit Steckpfosten](Hallenbilder/skizze-quertraeger-6-vorhaenge-pfosten.jpg) und
-[oben aufgehängt, ohne Pfosten](Hallenbilder/skizze-quertraeger-aufgehaengt.jpg).
+[oben aufgehängt, ohne Pfosten](Hallenbilder/skizze-quertraeger-aufgehaengt.jpg); beide mit den
+gemessenen Maßen beschriftet.
+
+**Maße (gemessen am 12.12.2026):**
+- **Breite** von Stütze zu Stütze: 0,66 + 0,15 + 20,00 + 0,15 + 4,62 m = **25,58 m**.
+- **Höhe:** Die Binder gehen an den Seiten senkrecht bis **4,00 m** hoch und steigen dann zur
+  Mitte an; dort, wo sie sich treffen, sind es **7,70 m**.
+
+Daraus folgt:
+
+| | Wert |
+|---|---|
+| Giebeldreieck (3,70 m hoch, fest mit Polycarbonat) | 47,3 m² |
+| Rechteck darunter (4,00 m hoch, Vorhänge) | 102,3 m² |
+| Öffnung zusammen | 149,6 m² |
+| Dachneigung | ca. 16° |
+| Vorschlag: 6 Felder | je 4,26 m, Vorhang je 4,26 × 4,00 m = 17,1 m² |
+| Hänger (Variante ohne Pfosten), Länge | 1,23 / 2,47 / 3,70 / 2,47 / 1,23 m, zusammen 11,1 m |
+| Wind bei Sturm (grob 0,3–0,6 kN/m²) | Dreieck 14–28 kN, Vorhänge 31–61 kN, zusammen 45–90 kN |
+
+- **Warum 6 Felder à 4,26 m:** Bei einer geraden Zahl von Feldern liegt ein Hänger bzw. Pfosten
+  genau unter dem First, wo das Dreieck am höchsten ist. Die Bahnen sind mit 17 m² gut zu
+  handhaben, und die Skizzen zeigen schon 6 Felder. Möglich wären auch 5 Felder à 5,12 m (ein
+  Pfosten oder Hänger weniger, 1,48 / 2,96 / 2,96 / 1,48 m); dann liegt der First mitten im Feld.
+- **Gegenüber der ersten Annahme** (2 m Dreieck, ca. 30 m²) ist das Dreieck mehr als 1,5-mal so
+  groß. Platten, Unterkonstruktion und der Wind, den das Dreieck in Querträger und Giebelrahmen
+  leitet, wachsen entsprechend. Die Vorhänge sind mit 102 m² am unteren Ende der Schätzung. Die
+  Kosten unten sind neu gerechnet.
 
 - **Vorteile:** Das Dreieck bleibt hell und ist dauerhaft dicht. Der Träger ist eine gerade,
   tragfähige Kante für die Laufschiene; die Vorhänge müssen nur das Rechteck darunter schließen.
   Zwei Bahnen sind schnell auf- und zugezogen.
-- **Arbeiten für die Bodenanker** (Linie unter dem Querträger, 7 Punkte alle 5 m einschließlich
+- **Arbeiten für die Bodenanker** (Linie unter dem Querträger, 7 Punkte alle 4,26 m einschließlich
   der beiden Enden):
   1. **Planen:** Linie genau unter der Laufschiene einmessen (Lot vom Träger). Last je Anker vom
      Statiker oder Vorhanglieferanten angeben lassen (einige Hundert Kilogramm, nach oben und
@@ -178,43 +206,47 @@ ca. 4 m). Darüber das Giebeldreieck fest mit transparenten Platten schließen, 
   | Teil | grobe Kosten |
   |---|---|
   | Statik, ggf. Bauantrag | 2.000–4.000 € |
-  | Querträger aus Stahl, ca. 30 m, verzinkt, mit Anschlüssen an die Stützen, Montage mit Hubbühne | 7.000–14.000 € |
-  | Polycarbonat-Stegplatten (ca. 30 m²) mit Alu-Unterkonstruktion, montiert | 3.000–6.000 € |
+  | Querträger aus Stahl, 25,6 m, verzinkt, mit Anschlüssen an die Stützen, Montage mit Hubbühne | 7.000–14.000 € |
+  | Polycarbonat-Stegplatten (47 m²) mit Alu-Unterkonstruktion, montiert | 5.000–9.500 € |
   | 5 Steckpfosten, verzinkt, mit Anschluss oben | 1.000–2.000 € |
   | 5 Bodenhülsen mit frostfreien Einzelfundamenten | 1.000–2.000 € |
-  | **Zusammen** | **ca. 14.000–28.000 €** |
+  | **Zusammen** | **ca. 16.000–32.000 €** |
 
   - Das Polycarbonat bleibt das ganze Jahr. Im Sommer, ohne Pfosten, muss der Träger den Wind
     auf das Giebeldreieck also allein über die volle Breite tragen. Die Pfosten entlasten ihn nur
     im Winter von den Vorhängen. Deshalb fällt der Träger kleiner aus als ganz ohne Pfosten,
-    aber nicht so klein wie bei 5 m Spannweite.
-  - Die Fläche des Dreiecks gilt bei 2 m Höhe vom Träger bis zum First (4 m → 6 m). Ist der First
-    höher, wächst sie entsprechend.
+    aber nicht so klein wie bei 4,26 m Spannweite.
+  - Das Dreieck ist 3,70 m hoch (Träger auf 4,00 m, First 7,70 m). Die Platten brauchen senkrechte
+    Alu-Sprossen etwa alle 1 m (Plattenbreite). Die Sprossen in der Mitte sind bis 3,70 m lang und
+    brauchen einen waagerechten Riegel auf halber Höhe oder ein kräftigeres Profil.
   - Einsparen lässt sich mit Eigenleistung, z. B. bei den Fundamenten der Bodenhülsen.
-  - Mit den 6 Vorhängen (13.000–20.000 €) und den Abspannpunkten käme alles auf etwa
-    **28.000–50.000 €**.
+  - Mit den 6 Vorhängen (15.000–22.000 €) und den Abspannpunkten käme alles auf etwa
+    **32.000–56.000 €** (vor der Messung: 28.000–50.000 €).
 - **Oben aufgehängt statt Pfosten (damit es nicht wie ein Gitter wirkt):** Skizze:
   [Hallenbilder/skizze-quertraeger-aufgehaengt.jpg](Hallenbilder/skizze-quertraeger-aufgehaengt.jpg).
-  - **Hänger** alle 5 m vom schrägen Giebelrahmen senkrecht hinunter zum Querträger. Sie tragen
+  - **Hänger** alle 4,26 m vom schrägen Giebelrahmen senkrecht hinunter zum Querträger. Sie tragen
     sein Gewicht und das der Vorhänge und sitzen in den Fugen der Polycarbonat-Platten, wirken
-    also wie Sprossen.
+    also wie Sprossen. Sie sind 1,23 / 2,47 / 3,70 / 2,47 / 1,23 m lang (zusammen 11,1 m), der
+    mittlere sitzt genau unter dem First. Er nimmt auf 3,70 m Länge auch den Wind von 4,26 m Breite
+    Platten auf, er braucht
+    also ein echtes Profil (z. B. Stahlrohr um 100 mm, Maß vom Statiker).
   - **Windverband** auf 4 m Höhe: Diagonalen vom Querträger waagerecht nach innen zum ersten
     vorhandenen Binder (5 m weiter). Er nimmt den Winddruck auf und leitet ihn in die Halle; für
-    den Wind ist der Träger damit nur noch 5 m frei gespannt. Von unten sieht man ihn kaum, er
+    den Wind ist der Träger damit nur noch 4,26 m frei gespannt. Von unten sieht man ihn kaum, er
     liegt über Kopfhöhe im Dach.
-  - In der Öffnung steht **nichts**: unten nur Bodenanker alle 5 m mit Spannseil, an dem der Saum
+  - In der Öffnung steht **nichts**: unten nur Bodenanker alle 4,26 m mit Spannseil, an dem der Saum
     etwa alle 1 m eingehakt wird.
   - Der Statiker muss prüfen, ob Giebelrahmen und erster Binder die zusätzlichen Lasten aufnehmen.
-  - **Kosten:** Hänger und Windverband grob 3.000–6.000 € statt 2.000–4.000 € für Steckpfosten mit
+  - **Kosten:** Hänger und Windverband grob 4.000–7.500 € statt 2.000–4.000 € für Steckpfosten mit
     Hülsen; der Träger selbst kann leicht bleiben. Insgesamt etwa gleich teuer wie die Variante
     mit Pfosten, ohne jährliches Ein- und Ausbauen.
-- **Ohne Pfosten, nur Bodenanker alle 5 m:** Je ein Anker an jedem Stoß der Bahnen (5–7 Stück).
+- **Ohne Pfosten, nur Bodenanker alle 4,26 m:** Je ein Anker an jedem Stoß der Bahnen (7 Stück).
   - Der Winddruck auf die Vorhänge geht dann je etwa zur Hälfte in den Querträger und in die
-    Anker. Bei Sturm sind das auf 100–120 m² grob 30–70 kN, also einige Tonnen; jeder Anker muss
+    Anker. Bei Sturm sind das auf 102 m² grob 30–60 kN, also einige Tonnen; jeder Anker muss
     einige Hundert Kilogramm halten (Schwerlastanker oder kleines Fundament).
-  - **Der Träger muss die ganzen 25–30 m frei überspannen**, weil keine Pfosten mittragen. Er wird
-    damit groß und teuer (eher oberes Ende von 8.000–20.000 €).
-  - Zwischen den Ankern ist die Unterkante 5 m lang frei: Der Vorhang flattert und hebt sich,
+  - **Der Träger muss die ganzen 25,58 m frei überspannen**, weil keine Pfosten mittragen. Er wird
+    damit groß und teuer (eher oberes Ende von 9.000–22.000 €).
+  - Zwischen den Ankern ist die Unterkante 4,26 m lang frei: Der Vorhang flattert und hebt sich,
     unten zieht Luft durch. Abhilfe: ein **Spannseil** am Boden zwischen den Ankern, an dem der
     Saum etwa alle 1 m eingehakt wird, oder ein Beschwerungsrohr bzw. eine Kette im Saum.
   - An den Stößen kann je ein senkrechter Spanngurt vom Träger zum Anker die Überlappung dicht
@@ -226,9 +258,9 @@ ca. 4 m). Darüber das Giebeldreieck fest mit transparenten Platten schließen, 
     Boden.
   - Der Statiker sollte beide Varianten vergleichen (Träger frei gespannt gegen Träger mit
     Pfosten).
-- **Anzahl der Vorhänge:** Bei 2 großen Bahnen (je 13–15 m) ist das Öffnen und Schließen am
-  schnellsten. Mit Steckpfosten alle 5 m bietet sich eher **eine Bahn je Feld** an, also **5 Bahnen
-  bei 25 m oder 6 bei 30 m** Breite (genaues Maß noch nehmen). Vorteile: je etwa 5 × 4 m = 20 m²,
+- **Anzahl der Vorhänge:** Bei 2 großen Bahnen (je 12,8 m) ist das Öffnen und Schließen am
+  schnellsten. Mit Steckpfosten bietet sich eher **eine Bahn je Feld** an, also **6 Bahnen à
+  4,26 m** bei 25,58 m Breite (oder 5 à 5,12 m). Vorteile: je 4,26 × 4,00 m = 17 m²,
   leicht zu handhaben und einzeln zu ersetzen, jede Bahn liegt seitlich an einem Pfosten an. Auf
   einer durchgehenden Schiene außen vor den Pfosten lassen sie sich trotzdem alle zur Seite
   schieben. Nachteil: mehr Stöße, an denen Luft durchkommt (mit Überlappung oder Klett lösbar),
@@ -241,7 +273,7 @@ ca. 4 m). Darüber das Giebeldreieck fest mit transparenten Platten schließen, 
   Erdreich, das im Winter wärmer ist als die Luft; in einer geschlossenen Halle bleibt er näher an
   dieser Temperatur, Frost auf der Bahn wird seltener. Richtig warm wird es ohne Heizung nicht,
   zu erwarten sind an kalten, windigen Tagen eher 1–3 Grad mehr als draußen (Schätzung, mit dem
-  Provisorium und dem HT1 messbar). Das Polycarbonat im Südgiebel lässt zusätzlich etwas
+  Provisorium und dem HT1 messbar). Das Polycarbonat im Südgiebel (47 m²) lässt zusätzlich
   Wintersonne herein, soweit die Bäume sie nicht abschatten.
   Gefühlt (Windchill): Bei 2 °C und 5 m/s Wind fühlt es sich wie etwa −2 °C an, bei 3 m/s wie
   etwa −1 °C; ohne Wind wie 2 °C. Am meisten merken es Wartende, Trainer und Zuschauer und die
@@ -254,8 +286,9 @@ ca. 4 m). Darüber das Giebeldreieck fest mit transparenten Platten schließen, 
 - **Vorgabe (12.12.2026): im Winter zu und möglichst dicht, im Sommer offen.** Die Vorhänge
   sind dafür gedacht: Im Sommer liegen sie an der Seite, die Halle ist so offen wie heute.
 - **Sommerhitze im Giebeldreieck:** Das Polycarbonat oben bleibt das ganze Jahr und zeigt nach
-  Süden (ca. 30 m²). Glasklare Platten lassen die Sonne fast ganz durch, unter dem First sammelt
-  sich warme Luft, und die kann an der Giebelseite nicht mehr abziehen. Dagegen hilft:
+  Süden (47 m², gut 1,5-mal so viel wie zuerst angenommen). Glasklare Platten lassen die
+  Sonne fast ganz durch, unter dem First (7,70 m) sammelt sich warme Luft, und die kann an der
+  Giebelseite nicht mehr abziehen. Dagegen hilft:
   - **opales oder wärmereflektierendes Polycarbonat:** Es lässt Licht durch, aber deutlich weniger
     Wärme.
   - **Lüftungsklappen** ganz oben im Dreieck (siehe unten).
@@ -268,9 +301,11 @@ ca. 4 m). Darüber das Giebeldreieck fest mit transparenten Platten schließen, 
   - **Keine festen Lüftungsgitter:** Sie wären billiger (200–400 €/m²), lassen aber auch im
     Winter Luft herein. Das widerspricht der Vorgabe.
   - **Sommer:** Die Vorhänge sind unten offen, die Klappen oben auch. Die Luft strömt unten
-    herein, und die warme Luft zieht oben ab (Kamineffekt).
-  - **Bedienung** (5–6 m hoch): Kurbelgestänge vom Boden aus, ca. 500–1.500 € je Klappe, oder
+    herein, und die warme Luft zieht oben ab (Kamineffekt). Zwischen der Öffnung unten und den
+    Klappen bei 6,5–7,5 m liegen gut 5 m Höhe; das zieht spürbar.
+  - **Bedienung** (6,5–7,5 m hoch): Kurbelgestänge vom Boden aus, ca. 500–1.500 € je Klappe, oder
     elektrischer Kettenantrieb, ca. 1.000–2.500 € je Klappe, dazu Kabel. Richtwerte ohne Angebot.
+    Bei dieser Höhe ist ein Gestänge lang und unhandlich, ein Motor ist die bessere Wahl.
   - **Automatik mit Shelly:** Ein Shelly Plus 2PM im Rollladen-Modus kann 230-V-Antriebe mit zwei
     Laufrichtungen steuern. **Öffnen**, wenn es unter dem Dach warm ist; dafür einen zweiten
     Sensor oben am First, denn der HT1 misst weiter unten. **Schließen** bei Regen und Sturm
@@ -289,23 +324,24 @@ ca. 4 m). Darüber das Giebeldreieck fest mit transparenten Platten schließen, 
     nur langsam.
 - **Türen:** vier Reißverschlusstüren von je etwa 1,1 × 2,2 m in den Vorhängen: in der Mitte,
   links und rechts davon und ganz rechts außen. Zugang zum Kiesplatz und Rettungswege.
-- **Träger:** Er überspannt 25–30 m ohne Zwischenstütze und muss den Winddruck auf Platten und
+- **Träger:** Er überspannt 25,58 m ohne Zwischenstütze und muss den Winddruck auf Platten und
   Vorhänge aufnehmen, vor allem waagerecht. Das braucht einen kräftigen Träger oder einen
   Fachwerkträger und einen Statiker. Er greift in das vorhandene Tragwerk ein (Anschluss an die
-  Stützen bzw. den Giebelrahmen), auch das muss die Statik prüfen.
+  Stützen bzw. den Giebelrahmen), auch das muss die Statik prüfen. Montage und Wartung bis unter
+  den First brauchen eine Hubbühne mit ca. 9–10 m Arbeitshöhe.
 - **Platten:** Besser **Polycarbonat** (z. B. Stegplatten) als Plexiglas (Acryl): Polycarbonat
   ist fast bruchfest (Bälle, Hagel, Äste), leichter und schwer entflammbar erhältlich. Fläche
-  bei 2 m Firsthöhe über der Traufe etwa 30 m².
-- **Vorhänge:** je etwa 13–15 m × 4 m. Sie brauchen unten Haken oder Ösen zum Abspannen, an den
+  bei 3,70 m vom Träger bis zum First 47,3 m².
+- **Vorhänge:** je etwa 12,8 m × 4 m. Sie brauchen unten Haken oder Ösen zum Abspannen, an den
   Seiten und in der Mitte eine Überlappung (Klett oder Reißverschluss), damit der Wind sie nicht
   aufbläht. Geöffnet liegen sie gebündelt an den Seiten der Öffnung.
-- **Grobe Kosten:** Träger mit Statik und Montage 8.000–20.000 €, Polycarbonat mit
-  Unterkonstruktion 3.000–6.000 €, zwei Vorhänge mit Laufschiene 13.000–20.000 € (siehe unten);
-  zusammen etwa 24.000–46.000 €. Richtwerte ohne Angebot.
+- **Grobe Kosten:** Träger mit Statik und Montage 9.000–22.000 €, Polycarbonat mit
+  Unterkonstruktion 5.000–9.500 €, zwei Vorhänge mit Laufschiene 14.000–19.000 € (siehe unten);
+  zusammen etwa 28.000–51.000 €. Richtwerte ohne Angebot.
 - **Verankerung im Boden:** sinnvoll, und zwar auf zwei Arten:
-  - **Bodenhülsen alle 5 m für Steckpfosten** (im Raster der Binder, also 5–7 Stück). Im Winter
+  - **Bodenhülsen alle 4,26 m für Steckpfosten** (6 Felder, also 5 Stück). Im Winter
     stecken verzinkte Pfosten darin und werden oben mit dem Querträger verbunden. Das verkürzt die
-    Spannweite des Trägers von 25–30 m auf 5 m, der Träger kann deutlich leichter und günstiger
+    Spannweite des Trägers von 25,58 m auf 4,26 m, der Träger kann deutlich leichter und günstiger
     werden. Die Pfosten stehen **innen**, der Vorhang läuft außen davor auf der Schiene: Bei
     Südwind drückt er sich gegen die Pfosten statt sich aufzublähen. Im Sommer kommen die Pfosten
     heraus, die Hülsen werden bündig mit Deckeln verschlossen (keine Stolperkante). Die Vorhänge
@@ -322,9 +358,10 @@ ca. 4 m). Darüber das Giebeldreieck fest mit transparenten Platten schließen, 
 - **Vergleichswert:** Der kleine, um 90 Grad gedrehte Vorhang an der Hangseite hat **ca. 2.400 €**
   gekostet. Bei geschätzt 2–3 m × 4 m (8–12 m², Maße noch zu bestätigen) sind das 200–300 €/m²,
   davon ein fester Anteil für Aufmaß, Anfahrt und Montage (grob 800–1.200 €) und 120–160 €/m² für
-  Plane, Fenster und Schiene. Hochgerechnet auf die Südseite (25–30 m × 4 m = 100–120 m²): fester
-  Anteil 1.500–2.500 € (mehr Montage, Hubbühne) plus 100–120 m² × 120–160 €/m², also etwa
-  **13.000–20.000 € für die beiden großen Vorhänge** mit Laufschiene, ohne Träger und Platten.
+  Plane, Fenster und Schiene. Hochgerechnet auf die Südseite (25,58 m × 4 m = 102 m²): fester
+  Anteil 1.500–2.500 € (mehr Montage, Hubbühne) plus 102 m² × 120–160 €/m², also etwa
+  **14.000–19.000 € für zwei große Vorhänge** mit Laufschiene, ohne Träger und Platten. Mit 6 Bahnen
+  (10–15 % mehr für Säume und Überlappungen) etwa **15.000–22.000 €**.
 
 Mögliche Systeme (aus Stallbau und Reithallen bekannt):
 
@@ -335,15 +372,16 @@ Mögliche Systeme (aus Stallbau und Reithallen bekannt):
 | **C: Rollvorhang** | Plane wickelt sich auf eine Welle, mit Seil- oder Schienenführung an den Stützen | Kurbel oder Motor | 10.000–25.000 € |
 | **D: Windschutznetz** | luftdurchlässiges Netz statt dichter Plane, als A, B oder C | wie oben | etwas günstiger als Plane |
 
-- **Giebeldreieck fest, unten beweglich:** Das Dreieck über 4 m (unter dem First) kann man das
+- **Giebeldreieck fest, unten beweglich:** Das Dreieck über 4 m (bis 7,70 m unter dem First) kann man das
   ganze Jahr fest mit Netz oder Plane schließen. Beweglich muss nur der rechteckige Teil darunter
-  sein (25–30 m × 4 m). Das vereinfacht Schiene oder Rollo deutlich.
+  sein (25,58 m × 4 m). Das vereinfacht Schiene oder Rollo deutlich.
 - **Befestigung:** Die Stirnseite hat keine Zwischenstützen. Eine Laufschiene braucht Halt am
   Giebelträger oder am letzten Binder; ein Rollvorhang braucht seitliche Führungen, also
-  Zwischenpfosten etwa alle 5 m (das passt zum Binderabstand). Alternativ den Vorhang am ersten
+  Zwischenpfosten etwa alle 4–5 m (bei 25,58 m z. B. 6 Felder à 4,26 m). Alternativ den Vorhang am ersten
   Binder **innen** vor der Bande aufhängen: Der Stahlträger ist ein fertiger, tragfähiger Rahmen
   über die ganze Breite.
-- **Windlast:** Eine dichte Plane von 100–150 m² fängt bei Sturm viel Kraft ein. Ein Statiker muss
+- **Windlast:** Eine dichte Plane von 102 m² (Rechteck) oder 150 m² (ganze Öffnung) fängt bei
+  Sturm viel Kraft ein, grob 30–60 bzw. 45–90 kN. Ein Statiker muss
   prüfen, was Träger und Fundament aushalten. **Windschutznetze** (z. B. 70–80 % Windbremsung)
   verringern die Last deutlich und lassen etwas Luft durch. Für das Problem reicht das
   wahrscheinlich: Es geht darum, den Wind abzubremsen, der die feuchte Luft hineindrückt, nicht
@@ -362,12 +400,12 @@ Mögliche Systeme (aus Stallbau und Reithallen bekannt):
   Breite) und mit dem Bodenfühler dahinter messen. Wirkt es,
   dann Angebote für B oder C mit festem Giebeldreieck einholen.
 
-**Vergleich: Vorhänge oder komplett verglaste Südseite** (ganze Öffnung, etwa 130–160 m²,
+**Vergleich: Vorhänge oder komplett verglaste Südseite** (ganze Öffnung, etwa 150 m²,
 Richtwerte ohne Angebot):
 
 | | Querträger + Polycarbonat oben + 6 Vorhänge | Ganz Polycarbonat (feste Fassade) | Ganz Glas (feste Fassade) | Glas-Schiebewand (zu öffnen) |
 |---|---|---|---|---|
-| Kosten | **28.000–50.000 €** | 40.000–75.000 € | 80.000–150.000 € | 120.000–200.000 € |
+| Kosten | **32.000–56.000 €** | 45.000–75.000 € | 80.000–150.000 € | 100.000–190.000 € |
 | davon | Träger, Platten, Pfosten oder Windverband, Vorhänge | Pfosten-Riegel-Fassade 150–300 €/m², 4 Türen, Fundamentstreifen, Statik | Pfosten-Riegel mit Sicherheitsglas 400–800 €/m², Türen, Fundament, Statik | bewegliche Elemente 600–1.200 €/m² |
 | Im Sommer offen? | ja, Vorhänge zur Seite | nein | nein | ja |
 | Dicht gegen Wind | gut (Stöße, Unterkante) | sehr gut | sehr gut | sehr gut |
@@ -414,8 +452,8 @@ ohne Heizung, und nur an wenigen Tagen. Das Frühwarnsystem kann vorgeben, wann 
 - Leistung grob 30–60 kW für 800 m², Betrieb 12–24 Stunden je Ereignis.
 - Betriebskosten je Ereignis etwa 100–300 € (Gas), bei 10 Ereignissen im Jahr also
   1.000–3.000 €.
-- Voraussetzung: Gasanschluss oder Flüssiggastank, ausreichende Dachhöhe (4–6 m ist knapp, aber
-  üblich), Abgasführung. Elektrische Infrarotstrahler sind günstiger in der Anschaffung, aber
+- Voraussetzung: Gasanschluss oder Flüssiggastank, ausreichende Höhe (4 m an den Seiten ist
+  knapp, zur Mitte bis 7,70 m reicht es), Abgasführung. Elektrische Infrarotstrahler sind günstiger in der Anschaffung, aber
   teurer im Betrieb.
 - Vorteil: auch an kalten Trainingstagen angenehm.
 
@@ -481,11 +519,11 @@ zur Seite schiebbar) und der Hinweis auf die Windrichtung (Süd bis Südwest).
 
 ## Offene Fragen für Angebote
 
-**Aufmaß an der Südseite (geplant für den 12.12.2026):**
-- lichte Breite der Öffnung (Innenkante Stütze bis Innenkante Stütze)
-- Höhe an den Seiten bis zur Unterkante des Giebelrahmens, dort wo die Dachträger zur Mitte
-  ansteigen (Höhe des neuen Querträgers)
-- Höhe in der Mitte bis zur Unterkante am First (Höhe des Giebeldreiecks)
+**Aufmaß an der Südseite (12.12.2026):**
+- lichte Breite der Öffnung von Stütze zu Stütze: **25,58 m** (0,66 + 0,15 + 20,00 + 0,15 + 4,62 m)
+- Höhe an den Seiten bis dort, wo die Dachträger zur Mitte ansteigen: **4,00 m** (Höhe des neuen
+  Querträgers)
+- Höhe in der Mitte, wo die Träger zusammentreffen: **7,70 m** (Giebeldreieck 3,70 m)
 - Profil und Maße der Eckstützen und des Giebelrahmens (für die Statik, Foto mit Zollstock)
 - Abstand der Bande zur Außenkante und Untergrund auf der Vorhanglinie (Kies wie tief, darunter?)
 - Maße des kleinen Vorhangs an der Hangseite (für den Preis je m²)
