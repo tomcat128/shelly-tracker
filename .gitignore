@@ -8,3 +8,7 @@ __pycache__/
 
 # Cache der Homepage-Schnipsel (lokaler Test)
 krec-homepage/shelly-api/shelly-cache.*
+
+# Lab reports with personal data (e.g. Analyse/26-17097, REM-…_de.pdf) stay local
+Analyse/*Prüfbericht*
+Analyse/*REM*Asb*.pdf
