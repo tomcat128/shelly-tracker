@@ -71,7 +71,7 @@ def load_labels() -> dict[str, str]:
 
 
 def day_features(hours: dict[datetime, tuple[float, float]]) -> dict[date, list[tuple[float, float]]]:
-    """{local date: [(excess, humidity) for each hour 8-20 Uhr]}."""
+    """{local date: [(excess, humidity) for each hour 6-22 Uhr (warn.DAY_HOURS)]}."""
     out: dict[date, list] = {}
     for ts, (t, rh) in sorted(hours.items()):
         window = [hours[ts - timedelta(hours=k)][0] for k in range(1, warn.FLOOR_HOURS + 1)
@@ -79,7 +79,7 @@ def day_features(hours: dict[datetime, tuple[float, float]]) -> dict[date, list[
         if len(window) < warn.MIN_FLOOR_HOURS:
             continue
         local = ts.replace(tzinfo=timezone.utc).astimezone(TZ)
-        if 8 <= local.hour <= 20:
+        if local.hour in warn.DAY_HOURS:
             excess = warn.dewpoint(t, rh) - sum(window) / len(window)
             out.setdefault(local.date(), []).append((excess, rh))
     return {d: v for d, v in out.items() if len(v) >= 8}

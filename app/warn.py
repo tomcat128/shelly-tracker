@@ -42,12 +42,12 @@ EXCESS_MID, EXCESS_SLOPE = 1.5, 4.0  # K
 RH_MID, RH_SLOPE = 91.0, 0.8  # %
 P_MAX = 0.9
 WATER_STAYS = (1.0, 0.85, 0.7)  # condensed water does not vanish at once: weights for t, t-1h, t-2h
-# "Today" and "tomorrow" cover the whole local day (00:00-23:59).
+DAY_HOURS = range(6, 22)  # a day is judged on 06:00-21:59 local time, when the track is used
 # Day after tomorrow: probability per part of the day, rounded to 10 % because two days ahead
 # the forecast error of temperature and dew point (~2 K) is about the margin that decides wet or
 # dry. Later days are not assessed at all.
-DAY_PARTS = (("night", "Nacht", range(0, 6)), ("morning", "Vormittag", range(6, 12)),
-             ("afternoon", "Nachmittag", range(12, 18)), ("evening", "Abend", range(18, 24)))
+DAY_PARTS = (("morning", "Morgen", range(6, 10)), ("midday", "Mittag", range(10, 14)),
+             ("afternoon", "Nachmittag", range(14, 18)), ("evening", "Abend", range(18, 22)))
 ROUGH_STEP = 0.1
 
 LEVELS = [  # (from probability, key, label)
@@ -264,14 +264,15 @@ def _midnight_utc(ts: datetime, tz: ZoneInfo) -> datetime:
 
 
 def day_max(hours: list[Hour], day, tz: ZoneInfo) -> Hour | None:
-    """Hour with the highest probability on a local date (whole day)."""
+    """Hour with the highest probability on a local date, only DAY_HOURS (6-22 Uhr) count."""
     cands = [h for h in hours if h.p is not None
-             and h.ts.replace(tzinfo=timezone.utc).astimezone(tz).date() == day]
+             and (local := h.ts.replace(tzinfo=timezone.utc).astimezone(tz)).date() == day
+             and local.hour in DAY_HOURS]
     return max(cands, key=lambda h: h.p, default=None)
 
 
 def day_parts(hours: list[Hour], day, tz: ZoneInfo) -> dict | None:
-    """Day after tomorrow: highest probability per part of the day (night to evening, rounded)."""
+    """Day after tomorrow: highest probability per part of the day (6-22 Uhr, rounded)."""
     by_hour = {local.hour: h for h in hours if h.p is not None
                and (local := h.ts.replace(tzinfo=timezone.utc).astimezone(tz)).date() == day}
     parts = []
@@ -314,7 +315,7 @@ def summary(a: Assessment, tz: ZoneInfo) -> dict:
         "forest_side_probability": round(a.edge_p, 3) if a.edge_p is not None else None,
     }
     future = [h for h in a.hours if h.ts > a.measured_at]
-    # today: the whole day, measured until now and forecast for the rest (only measured without forecast)
+    # today: 6-22 Uhr, measured until now and forecast for the rest (only measured without forecast)
     out["today"] = block(day_max(a.hours, today, tz), today.isoformat())
     if out["today"]:
         out["today"]["complete"] = a.forecast_ok

@@ -152,9 +152,9 @@ def _round(x: float | None, digits: int = 1) -> float | None:
 
 
 def day_summary(rows: list[dict]) -> dict:
-    """Highest probability 08-22 Uhr (hall model and forest side) and rain of the day."""
+    """Highest probability 6-22 Uhr (hall model and forest side) and rain of the day."""
     def peak(get):
-        cands = [(get(r), r["hour"]) for r in rows if 8 <= int(r["hour"][11:13]) <= 22 and get(r) is not None]
+        cands = [(get(r), r["hour"]) for r in rows if int(r["hour"][11:13]) in warn.DAY_HOURS and get(r) is not None]
         return max(cands, default=None)
     hall = peak(lambda r: r["hall"] and r["hall"]["probability"])
     edge = peak(lambda r: r["outdoor"] and r["outdoor"]["forest_side_probability"])
@@ -407,7 +407,7 @@ def _summary_cards(ctx: dict) -> str:
         p, at = s["hall"]
         key, label = warn.level(p)
         model = (f'<div class="pct">{_pct(p)}</div><span class="badge">{escape(label)}</span>'
-                 f'<p class="small">höchster Wert 8–22 Uhr, gegen {at[11:16]} Uhr</p>')
+                 f'<p class="small">höchster Wert 6–22 Uhr, gegen {at[11:16]} Uhr</p>')
     else:
         key = ""
         model = '<p class="muted">Keine Hallenwerte für diesen Tag.</p>'
@@ -466,7 +466,7 @@ def _rows_card(ctx: dict) -> str:
         wind = (f"{_num(o['wind'])} ({_num(o['gust'])})" if o.get("wind") is not None and o.get("gust") is not None
                 else _num(o["wind"]) if o.get("wind") is not None else None)
         body.append(
-            f'<tr class="{"" if 8 <= hour <= 22 else "night"}"><td>{label}</td>'
+            f'<tr class="{"" if hour in warn.DAY_HOURS else "night"}"><td>{label}</td>'
             + _cell(h.get("temperature"), lambda x: f"{_num(x)} °C") + _cell(h.get("humidity"), lambda x: f"{_num(x, 0)} %")
             + dew_in + _cell(h.get("floor_estimate"), lambda x: f"{_num(x)} °C")
             + excell + pcell
@@ -491,7 +491,7 @@ def _rows_card(ctx: dict) -> str:
       ** Waldseite: dasselbe Modell mit dem Taupunkt und der Luftfeuchte der Außenluft. An
       der offenen Waldseite kommt die Außenluft zuerst an, dort wird die Bahn meist zuerst nass. Dieser Wert
       ist nur ein Hinweis und nicht an beobachteten Tagen geprüft. Regen in mm je Stunde, Wind in m/s (stärkste
-      Böe). Grau: Stunden außerhalb von 8–22 Uhr. Kursiv: Regen der DWD-Station Konstanz, für Tage vor der
+      Böe). Kursiv: Regen der DWD-Station Konstanz, für Tage vor der
       Wetterstation ({OUTDOOR_FROM:%d.%m.%Y}). Vor dem {OUTDOOR_FROM:%d.%m.} stammen die Hallenwerte aus der Shelly
       Cloud; dort ist die Temperatur je Stunde die Mitte aus Minimum und Maximum.</p>
   </section>"""

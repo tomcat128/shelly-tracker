@@ -311,7 +311,9 @@ in der Regel trocken. Damit sind alle 95 Tage vom 05.09. bis 10.12.2026 beschrif
 **Kalibrierung** mit [`kalibrierung.py`](kalibrierung.py) an allen Tagen:
 - Wahrscheinlichkeit je Stunde = `0,9 · s(4 · (Überschuss − 1,5 K)) · s(0,8 · (Luftfeuchte − 91 %))`
   mit der logistischen Kurve `s`.
-- Wahrscheinlichkeit eines Tages = höchster Stundenwert zwischen 8 und 20 Uhr.
+- Wahrscheinlichkeit eines Tages = höchster Stundenwert zwischen 6 und 22 Uhr (`warn.DAY_HOURS`, die
+  Zeit, in der die Bahn genutzt wird; bis 13.12. 8–20 Uhr, mit gleichem Ergebnis: dieselben Tage über und
+  unter 50 %, 14.10. 53 %).
 
 | | nasse Tage | auffällige trockene Tage | übrige trockene Tage |
 |---|---|---|---|

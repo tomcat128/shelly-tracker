@@ -377,7 +377,7 @@ def _today_card(s: dict, day: dict) -> str:
     note = ("bis jetzt gemessen, danach Vorhersage" if top.get("complete")
             else "ohne Vorhersage: nur die bisherigen Messwerte")
     return f"""<section class="card day lvl-{top['level']}" {_open_attrs('dlg-today', 'Heute')}>
-    <h2>Heute <span class="muted">{day['label']}</span></h2>
+    <h2>Heute <span class="muted">{day['label']} · {DAY_SPAN}</span></h2>
     <div class="pct">{_pct(top['probability'])}</div>
     <span class="badge">{escape(top['label'])}</span>
     <p class="small">höchster Wert gegen {_clock(top['peak'])} ({source})</p>
@@ -392,7 +392,7 @@ def _tomorrow_card(s: dict, day: dict) -> str:
         return (f'<section class="card day"><h2>Morgen <span class="muted">{day["label"]}</span></h2>'
                 f'<p class="muted">{escape(_tomorrow_missing(s))}</p></section>')
     return f"""<section class="card day lvl-{d['level']}" {_open_attrs('dlg-tomorrow', 'Morgen')}>
-    <h2>Morgen <span class="muted">{day['label']}</span></h2>
+    <h2>Morgen <span class="muted">{day['label']} · {DAY_SPAN}</span></h2>
     <div class="pct">{_pct(d['probability'])}</div>
     <span class="badge">{escape(d['label'])}</span>
     <p class="small">höchster Wert gegen {_clock(d['peak'])} (Vorhersage)</p>
@@ -411,7 +411,7 @@ def _day_after_card(s: dict, day: dict) -> str:
         <span class="muted">{SHORT_LABELS[x['level']]}</span></li>"""
         for x in t["parts"])
     return f"""<section class="card day lvl-{t['level']}" {_open_attrs('dlg-dayafter', 'Übermorgen')}>
-    <h2>Übermorgen <span class="muted">{day['label']}</span></h2>
+    <h2>Übermorgen <span class="muted">{day['label']} · {DAY_SPAN}</span></h2>
     <ul class="parts">{parts}</ul>
     <p class="small muted">unsicherer, auf 10 % gerundet</p>
     <span class="more">Datenbasis ›</span>
@@ -434,9 +434,11 @@ def _table(hours: list[dict], source: bool = False, groups=None, current: str | 
         key = warn.level(h["probability"])[0]
         excess = h["dewpoint_above_floor"]
         dew = dew_class(excess)
+        is_now = bool(current) and h["hour"][:13] == current
+        cls = " ".join(c for c, on in (("now", is_now), ("night", hour not in warn.DAY_HOURS)) if on)
         rows.append(
-            (f'<tr class="now" aria-current="time"><td>{h["hour"][11:16]} <span class="now-tag">jetzt</span></td>'
-             if current and h["hour"][:13] == current else f"<tr><td>{h['hour'][11:16]}</td>")
+            (f'<tr class="{cls}"' if cls else "<tr") + (' aria-current="time"' if is_now else "")
+            + f'><td>{h["hour"][11:16]}' + (' <span class="now-tag">jetzt</span>' if is_now else "") + "</td>"
             + f"<td class=num>{_num(h['temperature'])} °C</td>"
             f"<td class=num>{_num(h['humidity'], 0)} %</td><td class=\"num{dew}\">{_num(h['dewpoint'])} °C</td>"
             f"<td class=num>{_num(h['floor_estimate'])} °C</td>"
@@ -446,6 +448,7 @@ def _table(hours: list[dict], source: bool = False, groups=None, current: str | 
     return f'<div class="table-wrap"><table>{head}{"".join(rows)}</table></div>'
 
 
+DAY_SPAN = f"{warn.DAY_HOURS[0]}–{warn.DAY_HOURS[-1] + 1} Uhr"
 CRITICAL_EXCESS = warn.EXCESS_MID  # K: from here on condensation is likely (with high humidity)
 
 
@@ -464,7 +467,8 @@ DEW_LEGEND = ('<p class="small dew-legend"><span class="dew-crit">rot</span> Tau
 
 FOOTNOTE = (DEW_LEGEND + '<p class="muted small">* Boden = Mittel der Hallenluft der 48 Stunden davor (geschätzt, '
             'nicht gemessen). Kondenswasser bildet sich, wenn der Taupunkt über dem Boden liegt; bei hoher '
-            'Luftfeuchte (ab etwa 90 %) bleibt es liegen.</p>')
+            'Luftfeuchte (ab etwa 90 %) bleibt es liegen.</p>'
+            f'<p class="muted small">Grau: Stunden außerhalb von {DAY_SPAN}, sie zählen nicht für den Tag.</p>')
 
 
 def _dialog(dialog_id: str, title: str, content: str) -> str:
@@ -568,8 +572,9 @@ def _explain(s: dict) -> str:
     wird aus der Lufttemperatur der letzten 48 Stunden geschätzt. Bei hoher Luftfeuchte (ab etwa 90 %)
     bleibt das Wasser liegen.</p>
     <p>Grundlage sind der Sensor in der Halle, die Wetterstation am Clubheim und für morgen eine
-    Wettervorhersage für Konstanz.{fc} Heute, morgen und übermorgen zählt jeweils der ganze Tag
-    (0–24 Uhr); für heute sind die Stunden bis jetzt gemessen, die übrigen vorhergesagt.</p>
+    Wettervorhersage für Konstanz.{fc} Für heute, morgen und übermorgen zählen nur die
+    Stunden von {DAY_SPAN}, wenn die Bahn genutzt wird; die Nacht zählt nicht. Für heute sind die Stunden
+    bis jetzt gemessen, die übrigen vorhergesagt.</p>
     <p class="muted small">Modellstand {escape(s['model'])}. Die Einschätzung ist eine Schätzung und
     kann danebenliegen – nasse Tage bitte melden, damit sie besser wird.</p>
   </section>"""
@@ -728,7 +733,7 @@ PAGE = """<!doctype html>
   .chip:hover {{ text-decoration: none; border-color: var(--lvl); }}
   table.archive tr.groups th {{ font-size: 12px; text-transform: uppercase; letter-spacing: .04em;
            border-bottom: 0; padding-top: 0; }}
-  table.archive tr.night td {{ color: var(--muted); }}
+  table.archive tr.night td, .dlg-body tr.night td {{ color: var(--muted); }}
   table.archive {{ font-size: 13px; }}
   table.archive td.dwd {{ font-style: italic; color: var(--muted); }}
   table.archive th, table.archive td {{ padding-right: 8px; }}

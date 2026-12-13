@@ -99,8 +99,9 @@ def test_warnsystem_cold_then_humid(tmp_path, fake):
         assert data["tomorrow"]["probability"] > 0.5  # forecast: mild and humid after cold days
         assert data["tomorrow"]["measured"] is False
         after = data["day_after"]
-        assert [x["part"] for x in after["parts"]] == ["night", "morning", "afternoon", "evening"]
-        assert [(x["from"], x["to"]) for x in after["parts"]] == [(0, 6), (6, 12), (12, 18), (18, 24)]
+        assert [x["part"] for x in after["parts"]] == ["morning", "midday", "afternoon", "evening"]
+        assert [(x["from"], x["to"]) for x in after["parts"]] == [(6, 10), (10, 14), (14, 18), (18, 22)]
+        assert 6 <= int(data["tomorrow"]["peak"][11:13]) < 22  # only 6-22 Uhr counts
         today = data["today"]
         assert today["probability"] >= now["probability"] and today["complete"] is True
         assert data["rest_of_today"]["probability"] >= now["probability"]
@@ -113,7 +114,8 @@ def test_warnsystem_cold_then_humid(tmp_path, fake):
         assert "Übermorgen" in page.text and "Nachmittag" in page.text and "ca. " in page.text
         assert 'class="card now-strip' in page.text and "Boden geschätzt" in page.text
         assert 'data-dialog="dlg-now"' not in page.text  # the current state is not clickable
-        assert page.text.count('<tr class="now" aria-current="time">') == 1  # current hour in today's table
+        assert page.text.count('aria-current="time"') == 1  # current hour in today's table
+        assert '<tr class="night">' in page.text and "6–22 Uhr" in page.text
         for dialog in ("dlg-today", "dlg-tomorrow", "dlg-dayafter"):
             assert f'<dialog id="{dialog}"' in page.text and f'data-dialog="{dialog}"' in page.text
         assert "Taupunkt − Boden" in page.text

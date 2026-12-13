@@ -4,7 +4,7 @@ Visitors of /warnsystem can subscribe in the browser. A background job checks th
 assessment every few minutes and notifies a subscriber when the status of the track
 gets worse and reaches the level the subscriber chose ("möglicherweise nass" or higher):
 
-- status = the higher of "now" and the rest of today (until midnight, measured + forecast);
+- status = the higher of "now" and the rest of today (until 22 Uhr, warn.DAY_HOURS, measured + forecast);
 - each level is announced at most once per day and subscriber; a higher level later that
   day is announced again, a lower one is not (no flapping around a threshold);
 - no notifications at night (QUIET_START-QUIET_END); a raised level is sent in the morning.

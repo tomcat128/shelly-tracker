@@ -197,9 +197,10 @@ Die Seite `/warnsystem` zeigt, wie wahrscheinlich die Rollsportbahn gerade nass 
 Kondenswasser auf dem Beton bildet („die Bahn schwitzt“). Oben steht der aktuelle Stand als
 schmaler Streifen: Wahrscheinlichkeit jetzt und die Messwerte, auf denen sie beruht (Luft, Feuchte,
 Taupunkt, geschätzter Boden, Waldseite). Darunter stehen heute, morgen und übermorgen als drei Karten
-nebeneinander, jeweils für den ganzen Tag (0–24 Uhr). Für heute zählen die Stunden bis jetzt
-gemessen und die übrigen aus der Vorhersage. Für übermorgen zeigt die Seite die Wahrscheinlichkeit
-getrennt für 0–6, 6–12, 12–18 und 18–24 Uhr, gerundet auf 10 %. Zwei Tage im Voraus liegt die
+nebeneinander. Für einen Tag zählen nur die Stunden von 6 bis 22 Uhr, in denen die Bahn genutzt wird
+(`DAY_HOURS` in `app/warn.py`); die Tabellen zeigen die übrigen Stunden grau. Für heute zählen die
+Stunden bis jetzt gemessen und die übrigen aus der Vorhersage. Für übermorgen zeigt die Seite die
+Wahrscheinlichkeit getrennt für 6–10, 10–14, 14–18 und 18–22 Uhr, gerundet auf 10 %. Zwei Tage im Voraus liegt die
 Vorhersage von Temperatur und Taupunkt oft um 2 K daneben, und das ist etwa der Abstand, der über
 nass oder trocken entscheidet. Weiter voraus gibt es keine Einschätzung. Ein Klick auf eine Karte
 öffnet die Datenbasis in einem Dialog: Stundenwerte von Luft, Feuchte, Taupunkt, geschätztem Boden
@@ -265,7 +266,7 @@ ohne Anmeldung). Man wählt die Stufe: ab „möglicherweise nass“ (20 %), „
 oder „sehr wahrscheinlich nass“ (80 %).
 
 - **Wann gemeldet wird:** Alle 10 Minuten prüft der Server den Status der Bahn. Das ist der höhere
-  Wert von „jetzt“ und „heute bis Mitternacht“ (Messung und Vorhersage). Erreicht der Status die gewählte
+  Wert von „jetzt“ und „heute bis 22 Uhr“ (Messung und Vorhersage). Erreicht der Status die gewählte
   Stufe, kommt eine Meldung. Steigt er am selben Tag weiter, kommt eine weitere. Jede Stufe wird
   höchstens einmal am Tag gemeldet, so gibt es kein Hin und Her an einer Schwelle. Zwischen 22 und
   7 Uhr wird nichts gesendet; eine Meldung aus der Nacht kommt um 7 Uhr.
