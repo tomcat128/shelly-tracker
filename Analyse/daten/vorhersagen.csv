@@ -3,3 +3,5 @@ erstellt_am,erstellt_tag,ziel_tag,vorlauf,wahrscheinlichkeit,stufe,details,model
 2026-12-11T23:59+01:00,2026-12-11,2026-12-13,2,0.900,high,Vm 0 % · Mi 0 % · Nm 80 % · Ab 90 %,"11.12.2026, an 94 Tagen geprüft (5 nass, übrige trocken; 30.11. unklar)",manuell
 2026-12-12T18:05+01:00,2026-12-12,2026-12-13,1,0.884,high,Spitze 22:00 Uhr,"11.12.2026, an 94 Tagen geprüft (5 nass, übrige trocken; 30.11. unklar)",server
 2026-12-12T18:05+01:00,2026-12-12,2026-12-14,2,0.400,possible,Vm 40 % · Mi 20 % · Nm 10 % · Ab 20 %,"11.12.2026, an 94 Tagen geprüft (5 nass, übrige trocken; 30.11. unklar)",server
+2026-12-13T18:07+01:00,2026-12-13,2026-12-14,1,0.184,low,Spitze 06:00 Uhr,"11.12.2026, an 94 Tagen geprüft (5 nass, übrige trocken; 30.11. unklar)",server
+2026-12-13T18:07+01:00,2026-12-13,2026-12-15,2,0.000,low,Vm 0 % · Mi 0 % · Nm 0 % · Ab 0 %,"11.12.2026, an 94 Tagen geprüft (5 nass, übrige trocken; 30.11. unklar)",server

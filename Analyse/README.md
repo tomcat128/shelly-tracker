@@ -379,14 +379,20 @@ Seite zum Zeitpunkt der Meldung angezeigt hat.
 | Tag | Meldung | Warnsystem | Hallenwerte zur Meldung | passt? |
 |---|---|---|---|---|
 | Fr, 11.12. | 12 Uhr trocken, befahrbar | 10 %, „voraussichtlich trocken“ | 5,5 °C, 89 %, Taupunkt 1,2 K unter Boden (geschätzt) | ja |
-| So, 13.12. | gegen 15:30 trocken | 15 Uhr 3 %; für den Tag 52 %, nass erst ab etwa 18 Uhr vorhergesagt | 4,4 °C, 91 %, Taupunkt 0,8 K über Boden | ja für 15:30; Abend nicht beobachtet |
+| So, 13.12. | 15:30 und 18 Uhr trocken, ohne Einschränkung gefahren | 15 Uhr 3 %; aus Messwerten 17 Uhr 51 %, 18 Uhr 66 %, 19 Uhr 72 % | 18 Uhr: 5,3 °C, 93 %, Taupunkt 2,0 K über Boden | 15:30 ja, **18 Uhr nein (Fehlalarm)** |
 
 - **11.12.:** Taupunkt unter der geschätzten Bodentemperatur, also kein Kondenswasser. Die
   Luftfeuchte von 89 % allein reicht nicht. Der Tag nach dem nassen 10.12. war damit trocken.
-- **13.12.:** Am Nachmittag trocken, wie vorhergesagt. Die gespeicherten Vorhersagen (Vorabend 88 %
-  mit Spitze 22 Uhr, zwei Tage vorher 90 % mit „Nachmittag 80 %, Abend 90 %“) betreffen den Abend.
-  Den hat niemand gesehen, der Tag steht deshalb als „unbekannt“ in `beobachtungen.csv`.
-  Auffällig: Die Vorhersage für heute fiel im Laufe des Tages von 88 % auf 52 %.
+- **13.12.: Fehlalarm aus Messwerten.** Um 18 Uhr war die Bahn trocken, obwohl der Taupunkt in der
+  Halle (4,3 °C) seit 17 Uhr rund 2 K über dem geschätzten Boden (2,3 °C) lag, bei 93 % Luftfeuchte.
+  Außen (WS90) lag der Taupunkt mit 4,8 °C sogar noch höher. Nach der Physik hätte sich auf einem
+  2,3 °C kalten Boden Wasser bilden müssen. Wahrscheinlich war der Beton wärmer als geschätzt:
+  Das Mittel der Hallenluft über 48 Stunden berücksichtigt nicht die Wärme aus dem Erdreich unter
+  der Platte, die nach nur kurzer Kälte noch nachwirkt. Oder das Wasser braucht nach dem Anstieg ein
+  paar Stunden, bis es sichtbar wird (Anstieg hier erst ab 16 Uhr). Prüfen, sobald der Tag in
+  `kalibrierung.py` eingeht: längeres Fenster für die Bodenschätzung, Mindestdauer über dem
+  Taupunkt. Ein Bodenfühler würde die Frage direkt beantworten.
+  Die gespeicherten Vorhersagen (Vorabend 88 %, zwei Tage vorher 90 %) waren damit auch falsch.
 - `kalibrierung.py` wertet nur abgeschlossene Tage aus. Der 11.12. geht also ab dem 12.12. in die
   Prüfung ein. Die Meldung gilt für den Vormittag. Wird die Bahn später doch nass, den Eintrag in
   `beobachtungen.csv` ändern.
