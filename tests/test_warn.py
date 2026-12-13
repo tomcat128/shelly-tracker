@@ -99,15 +99,21 @@ def test_warnsystem_cold_then_humid(tmp_path, fake):
         assert data["tomorrow"]["probability"] > 0.5  # forecast: mild and humid after cold days
         assert data["tomorrow"]["measured"] is False
         after = data["day_after"]
-        assert [x["part"] for x in after["parts"]] == ["morning", "midday", "afternoon", "evening"]
-        assert [(x["from"], x["to"]) for x in after["parts"]] == [(8, 11), (11, 14), (14, 17), (17, 20)]
+        assert [x["part"] for x in after["parts"]] == ["night", "morning", "afternoon", "evening"]
+        assert [(x["from"], x["to"]) for x in after["parts"]] == [(0, 6), (6, 12), (12, 18), (18, 24)]
+        today = data["today"]
+        assert today["probability"] >= now["probability"] and today["complete"] is True
+        assert data["rest_of_today"]["probability"] >= now["probability"]
+        assert data["hours"][0]["hour"][11:16] == "00:00"  # today from midnight on
         assert after["probability"] > 0.5 and after["rough"]
         assert all(abs(x["probability"] * 10 - round(x["probability"] * 10)) < 1e-9 for x in after["parts"])
         assert data["hours"][0]["measured"] is True and data["hours"][-1]["measured"] is False
         page = client.get("/warnsystem")
         assert page.status_code == 200 and "sehr wahrscheinlich nass" in page.text
         assert "Übermorgen" in page.text and "Nachmittag" in page.text and "ca. " in page.text
-        for dialog in ("dlg-now", "dlg-tomorrow", "dlg-dayafter"):
+        assert 'class="card now-strip' in page.text and "Boden geschätzt" in page.text
+        assert 'data-dialog="dlg-now"' not in page.text  # the current state is not clickable
+        for dialog in ("dlg-today", "dlg-tomorrow", "dlg-dayafter"):
             assert f'<dialog id="{dialog}"' in page.text and f'data-dialog="{dialog}"' in page.text
         assert "Taupunkt − Boden" in page.text
         assert 'class="num dew-crit"' in page.text and "kritisch" in page.text
@@ -125,6 +131,7 @@ def test_warnsystem_dry_and_without_forecast(tmp_path):
         assert data["available"] and not data["forecast"]
         assert data["now"]["probability"] < 0.05 and data["now"]["level"] == "low"
         assert data["tomorrow"] is None and data["day_after"] is None and data["forecast_error"]
+        assert data["today"]["complete"] is False and data["today"]["measured"] is True
         page = client.get("/warnsystem")
         assert page.status_code == 200 and "Wettervorhersage gerade nicht erreichbar" in page.text
 

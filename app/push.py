@@ -4,7 +4,7 @@ Visitors of /warnsystem can subscribe in the browser. A background job checks th
 assessment every few minutes and notifies a subscriber when the status of the track
 gets worse and reaches the level the subscriber chose ("möglicherweise nass" or higher):
 
-- status = the higher of "now" and the rest of today (08-22 Uhr, measured + forecast);
+- status = the higher of "now" and the rest of today (until midnight, measured + forecast);
 - each level is announced at most once per day and subscriber; a higher level later that
   day is announced again, a lower one is not (no flapping around a threshold);
 - no notifications at night (QUIET_START-QUIET_END); a raised level is sent in the morning.
@@ -216,7 +216,7 @@ def track_status(s: dict) -> dict | None:
     """Status of the track for notifications: the higher of now and the rest of today."""
     if not s.get("available"):
         return None
-    now, today = s["now"], s.get("today")
+    now, today = s["now"], s.get("rest_of_today")
     if today and today["probability"] > now["probability"]:
         p, when, measured = today["probability"], today["peak"], today["measured"]
     else:

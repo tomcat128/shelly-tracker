@@ -34,7 +34,7 @@ SERVER = "https://shelly.konstanzer-rec.de"
 FILE = ROOT / "Analyse" / "daten" / "vorhersagen.csv"
 FIELDS = ["erstellt_am", "erstellt_tag", "ziel_tag", "vorlauf", "wahrscheinlichkeit", "stufe", "details",
           "modell", "quelle"]
-PART_SHORT = {"morning": "Vm", "midday": "Mi", "afternoon": "Nm", "evening": "Ab"}
+PART_SHORT = {"night": "Na", "morning": "Vm", "midday": "Mi", "afternoon": "Nm", "evening": "Ab"}
 
 
 def load() -> dict[tuple[str, str], dict]:

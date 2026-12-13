@@ -47,10 +47,10 @@ def warnsystem_page(request: Request) -> HTMLResponse:
                 f'<p class="muted">{escape(s["reason"] or "")}</p></section>') + card
     else:
         days = _days(s, tz)
-        body = ('<div class="outlook">' + _now_card(s) + _tomorrow_card(s, days[1])
+        body = (_now_strip(s) + '<div class="outlook">' + _today_card(s, days[0]) + _tomorrow_card(s, days[1])
                 + _day_after_card(s, days[2]) + "</div>"
-                + _now_dialog(s, days[0]) + _tomorrow_dialog(s, days[1]) + _day_after_dialog(s, days[2])
-                + card + _hours_card(s["hours"][:36]))
+                + _today_dialog(s, days[0]) + _tomorrow_dialog(s, days[1]) + _day_after_dialog(s, days[2])
+                + card + _hours_card([h for h in s["hours"] if h["hour"] >= s["now"]["hour"]][:36]))
     return HTMLResponse(render_page(
         title="Frühwarnung: Bahn nass?", heading="Frühwarnung: Ist die Bahn nass?",
         sub='Rollsportanlage · Kondenswasser auf der Betonfläche · <a href="warnsystem/archiv">Archiv vergangener Tage ›</a>',
@@ -347,25 +347,41 @@ def _open_attrs(dialog: str, title: str) -> str:
             f'aria-haspopup="dialog" aria-label="{escape(title)}: Datenbasis anzeigen"')
 
 
-def _now_card(s: dict) -> str:
-    n = s["now"]
-    excess = n["hall"]["dewpoint_above_floor"]
-    reason = (f'<span class="{dew_class(excess).strip()}">Taupunkt {_num(excess)} K <b>über</b> dem Boden</span>'
-              if excess > 0 else f"Taupunkt {_num(-excess)} K unter dem Boden")
-    t = s.get("today")
-    today = (f'Heute bis 22 Uhr: höchstens <b>{_pct(t["probability"])}</b> gegen {_clock(t["peak"])}'
-             if t else "Heute: keine Werte mehr bis 22 Uhr")
-    edge = ""
-    fp = n.get("forest_side_probability")
-    if fp is not None and fp >= max(0.2, n["probability"] + 0.15):
-        edge = f'<p class="note">Waldseite (Außenluft): <b>{_pct(fp)}</b> – dort wird es meist zuerst nass.</p>'
-    return f"""<section class="card day lvl-{n['level']}" {_open_attrs('dlg-now', 'Jetzt')}>
-    <h2>Jetzt <span class="muted">{_clock(n['hour'])}</span></h2>
-    <div class="pct">{_pct(n['probability'])}</div>
-    <span class="badge">{escape(n['label'])}</span>
-    <p class="small">{reason}</p>
-    <p class="small">{today}</p>
-    {edge}
+def _now_strip(s: dict) -> str:
+    """Current state as a flat strip above the outlook: the value and the measurements behind it."""
+    n, hall = s["now"], s["now"]["hall"]
+    excess = hall["dewpoint_above_floor"]
+    dew = dew_class(excess).strip()
+    facts = [("Halle", f"{_num(hall['temperature'])} °C · {_num(hall['humidity'], 0)} %"),
+             ("Taupunkt", f'<span class="{dew}">{_num(hall["dewpoint"])} °C</span>'),
+             ("Boden geschätzt*", f"{_num(hall['floor_estimate'])} °C"),
+             ("Taupunkt − Boden", f'<span class="{dew}">{_num(excess, sign=True)} K</span>')]
+    if n.get("forest_side_probability") is not None:
+        facts.append(("Waldseite (Außenluft)", _pct(n["forest_side_probability"])))
+    items = "".join(f"<div><dt>{k}</dt><dd>{v}</dd></div>" for k, v in facts)
+    return f"""<section class="card now-strip lvl-{n['level']}" aria-label="Jetzt">
+    <div class="now-head"><h2>Jetzt <span class="muted">{_clock(n['hour'])}</span></h2>
+      <span class="now-pct">{_pct(n['probability'])}</span><span class="badge">{escape(n['label'])}</span></div>
+    <dl class="now-facts">{items}</dl>
+    <p class="now-src">Messwerte des Hallensensors (Stundenmittel ab {_clock(n['hour'])}){
+      ", Waldseite von der Wetterstation" if n.get("forest_side_probability") is not None else ""}.
+      * Boden = Mittel der Hallenluft der letzten 48 Stunden.</p>
+  </section>"""
+
+
+def _today_card(s: dict, day: dict) -> str:
+    n, t = s["now"], s.get("today") or {}
+    top = t or {"probability": n["probability"], "level": n["level"], "label": n["label"],
+                "peak": n["hour"], "measured": True, "complete": False}
+    source = "gemessen" if top["measured"] else "Vorhersage"
+    note = ("bis jetzt gemessen, danach Vorhersage" if top.get("complete")
+            else "ohne Vorhersage: nur die bisherigen Messwerte")
+    return f"""<section class="card day lvl-{top['level']}" {_open_attrs('dlg-today', 'Heute')}>
+    <h2>Heute <span class="muted">{day['label']}</span></h2>
+    <div class="pct">{_pct(top['probability'])}</div>
+    <span class="badge">{escape(top['label'])}</span>
+    <p class="small">höchster Wert gegen {_clock(top['peak'])} ({source})</p>
+    <p class="small muted">{note}</p>
     <span class="more">Datenbasis ›</span>
   </section>"""
 
@@ -376,7 +392,7 @@ def _tomorrow_card(s: dict, day: dict) -> str:
         return (f'<section class="card day"><h2>Morgen <span class="muted">{day["label"]}</span></h2>'
                 f'<p class="muted">{escape(_tomorrow_missing(s))}</p></section>')
     return f"""<section class="card day lvl-{d['level']}" {_open_attrs('dlg-tomorrow', 'Morgen')}>
-    <h2>Morgen <span class="muted">{day['label']} · 8–22 Uhr</span></h2>
+    <h2>Morgen <span class="muted">{day['label']}</span></h2>
     <div class="pct">{_pct(d['probability'])}</div>
     <span class="badge">{escape(d['label'])}</span>
     <p class="small">höchster Wert gegen {_clock(d['peak'])} (Vorhersage)</p>
@@ -467,32 +483,17 @@ def _forecast_note(s: dict) -> str:
             f'Für die Bodenschätzung werden gemessene und vorhergesagte Hallenwerte verbunden.</p>')
 
 
-def _now_dialog(s: dict, day: dict) -> str:
-    n, hall = s["now"], s["now"]["hall"]
-    excess = hall["dewpoint_above_floor"]
-    edge = ""
-    if n.get("forest_side_probability") is not None:
-        edge = (f"<div><dt>Waldseite (Außenluft, Wetterstation)</dt>"
-                f"<dd>{_pct(n['forest_side_probability'])}</dd></div>")
-    facts = f"""<dl class="facts">
-      <div><dt>Luft in der Halle</dt><dd>{_num(hall['temperature'])} °C · {_num(hall['humidity'], 0)} %</dd></div>
-      <div><dt>Taupunkt</dt><dd><span class="{dew_class(excess).strip()}">{_num(hall['dewpoint'])} °C</span></dd></div>
-      <div><dt>Boden (geschätzt)*</dt><dd>{_num(hall['floor_estimate'])} °C</dd></div>
-      <div><dt>Taupunkt − Boden</dt><dd><span class="{dew_class(excess).strip()}">{_num(excess, sign=True)} K</span> –
-        {'Kondenswasser möglich' if excess > 0 else 'kein Kondenswasser'}</dd></div>
-      {edge}
-    </dl>"""
-    rest = [h for h in day["hours"] if h["hour"] >= n["hour"] and int(h["hour"][11:13]) <= 22]
-    content = (f"<p>Messwerte des Hallensensors der Stunde ab {_clock(n['hour'])}:</p>{facts}"
-               f"<h4>Heute bis 22 Uhr</h4>{_table(rest, source=True)}{FOOTNOTE}")
-    return _dialog("dlg-now", f"Datenbasis: jetzt und heute <span class=\"muted\">{day['label']}</span>", content)
+def _today_dialog(s: dict, day: dict) -> str:
+    content = ('<p>Bis zur aktuellen Stunde Messwerte des Hallensensors, danach die Vorhersage.</p>'
+               + (_forecast_note(s) if s["forecast"] else "")
+               + _table(day["hours"], source=True) + FOOTNOTE)
+    return _dialog("dlg-today", f"Datenbasis: heute <span class=\"muted\">{day['label']}</span>", content)
 
 
 def _tomorrow_dialog(s: dict, day: dict) -> str:
     if s.get("tomorrow") is None:
         return ""
-    hours = [h for h in day["hours"] if 8 <= int(h["hour"][11:13]) <= 22]
-    content = _forecast_note(s) + _table(hours) + FOOTNOTE
+    content = _forecast_note(s) + _table(day["hours"]) + FOOTNOTE
     return _dialog("dlg-tomorrow", f"Datenbasis: morgen <span class=\"muted\">{day['label']}</span>", content)
 
 
@@ -564,7 +565,8 @@ def _explain(s: dict) -> str:
     wird aus der Lufttemperatur der letzten 48 Stunden geschätzt. Bei hoher Luftfeuchte (ab etwa 90 %)
     bleibt das Wasser liegen.</p>
     <p>Grundlage sind der Sensor in der Halle, die Wetterstation am Clubheim und für morgen eine
-    Wettervorhersage für Konstanz.{fc}</p>
+    Wettervorhersage für Konstanz.{fc} Heute, morgen und übermorgen zählt jeweils der ganze Tag
+    (0–24 Uhr); für heute sind die Stunden bis jetzt gemessen, die übrigen vorhergesagt.</p>
     <p class="muted small">Modellstand {escape(s['model'])}. Die Einschätzung ist eine Schätzung und
     kann danebenliegen – nasse Tage bitte melden, damit sie besser wird.</p>
   </section>"""
@@ -656,6 +658,15 @@ PAGE = """<!doctype html>
   span.dew-warn, span.dew-crit {{ padding: 1px 6px; border-radius: 4px; }}
   .dew-legend {{ margin: 10px 0 0; color: var(--muted); }}
   tr.group td {{ background: var(--bg); font-weight: 600; font-size: 13px; padding-left: 8px; }}
+  .now-strip {{ border-left: 4px solid var(--lvl, var(--line)); padding: 10px 16px; display: flex;
+                flex-wrap: wrap; align-items: center; gap: 6px 24px; }}
+  .now-head {{ display: flex; align-items: center; gap: 10px; }}
+  .now-head h2 {{ margin: 0; }}
+  .now-pct {{ font-size: 22px; font-weight: 700; font-variant-numeric: tabular-nums; }}
+  .now-facts {{ display: flex; flex-wrap: wrap; gap: 2px 20px; margin: 0; }}
+  .now-facts dt {{ font-size: 12px; }}
+  .now-facts dd {{ font-size: 14px; }}
+  .now-src {{ flex-basis: 100%; margin: 0; font-size: 12px; color: var(--muted); }}
   @media (max-width: 760px) {{ .outlook {{ grid-template-columns: 1fr; }} }}
   .pick {{ display: flex; align-items: center; gap: 10px 14px; flex-wrap: wrap; }}
   .pick label {{ display: flex; align-items: center; gap: 8px; font-weight: 600; }}

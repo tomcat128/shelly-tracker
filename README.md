@@ -194,14 +194,16 @@ Wenn die App aus dem Internet erreichbar ist, gehört sie hinter einen Reverse-P
 ## Frühwarnsystem: Ist die Bahn nass? (`/warnsystem`)
 
 Die Seite `/warnsystem` zeigt, wie wahrscheinlich die Rollsportbahn gerade nass ist, weil sich
-Kondenswasser auf dem Beton bildet („die Bahn schwitzt“). Sie zeigt auch die Wahrscheinlichkeit
-für den Rest des Tages, für morgen (8–22 Uhr) und einen Stundenverlauf. Für übermorgen zeigt sie
-die Wahrscheinlichkeit getrennt für 8–11, 11–14, 14–17 und 17–20 Uhr, gerundet auf 10 %. Zwei Tage
-im Voraus liegt die Vorhersage von Temperatur und Taupunkt oft um 2 K daneben, und das ist etwa der
-Abstand, der über nass oder trocken entscheidet. Weiter voraus gibt es keine Einschätzung.
-Jetzt, morgen und übermorgen stehen als drei Karten nebeneinander. Ein Klick auf eine Karte öffnet
-die Datenbasis in einem Dialog: Stundenwerte von Luft, Feuchte, Taupunkt, geschätztem Boden und
-Wahrscheinlichkeit (für jetzt zusätzlich die aktuellen Messwerte, für morgen und übermorgen die
+Kondenswasser auf dem Beton bildet („die Bahn schwitzt“). Oben steht der aktuelle Stand als
+schmaler Streifen: Wahrscheinlichkeit jetzt und die Messwerte, auf denen sie beruht (Luft, Feuchte,
+Taupunkt, geschätzter Boden, Waldseite). Darunter stehen heute, morgen und übermorgen als drei Karten
+nebeneinander, jeweils für den ganzen Tag (0–24 Uhr). Für heute zählen die Stunden bis jetzt
+gemessen und die übrigen aus der Vorhersage. Für übermorgen zeigt die Seite die Wahrscheinlichkeit
+getrennt für 0–6, 6–12, 12–18 und 18–24 Uhr, gerundet auf 10 %. Zwei Tage im Voraus liegt die
+Vorhersage von Temperatur und Taupunkt oft um 2 K daneben, und das ist etwa der Abstand, der über
+nass oder trocken entscheidet. Weiter voraus gibt es keine Einschätzung. Ein Klick auf eine Karte
+öffnet die Datenbasis in einem Dialog: Stundenwerte von Luft, Feuchte, Taupunkt, geschätztem Boden
+und Wahrscheinlichkeit (für morgen und übermorgen zusätzlich die
 Anpassung der Vorhersage an die Halle). Dieselben Werte liefert
 `GET /api/warnsystem` als JSON (Stundenwerte bis übermorgen). Beides ist öffentlich, auch wenn `API_TOKEN` oder `PAGE_PIN`
 gesetzt sind.
@@ -263,7 +265,7 @@ ohne Anmeldung). Man wählt die Stufe: ab „möglicherweise nass“ (20 %), „
 oder „sehr wahrscheinlich nass“ (80 %).
 
 - **Wann gemeldet wird:** Alle 10 Minuten prüft der Server den Status der Bahn. Das ist der höhere
-  Wert von „jetzt“ und „heute bis 22 Uhr“ (Messung und Vorhersage). Erreicht der Status die gewählte
+  Wert von „jetzt“ und „heute bis Mitternacht“ (Messung und Vorhersage). Erreicht der Status die gewählte
   Stufe, kommt eine Meldung. Steigt er am selben Tag weiter, kommt eine weitere. Jede Stufe wird
   höchstens einmal am Tag gemeldet, so gibt es kein Hin und Her an einer Schwelle. Zwischen 22 und
   7 Uhr wird nichts gesendet; eine Meldung aus der Nacht kommt um 7 Uhr.
