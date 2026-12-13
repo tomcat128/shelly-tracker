@@ -426,6 +426,38 @@ Tageszeit.
 5. `.venv/bin/python Analyse/vorhersagen.py` zeigt, ob die gespeicherten Vorhersagen für die
    gemeldeten Tage gestimmt haben.
 
+## Winter 2025: Tage aus dem Vereinschat (Stand 13.12.2026)
+
+Für 2025 gibt es keinen Hallensensor. [`winter2025.py`](winter2025.py) schätzt die Hallenluft aus
+den Stundenwerten der DWD-Station Konstanz (2712) und rechnet damit das Modell (6–22 Uhr).
+
+- **Schätzung:** Die Hallenluft folgt der Außenluft mit etwa 1 Stunde Verzögerung, gut 0,5 K
+  wärmer, der Taupunkt knapp 1 K höher (gelernt an Sep–Dez 2026, Fehler je etwa 1,2 K).
+- **Prüfung an 2026:** Mit der Schätzung statt der Halle liegen alle 5 nassen Tage ab 20 %, 4 davon
+  ab 50 % (17.11. nur 41 %). Von 91 trockenen Tagen liegen 3 ab 50 % (14.10. mit 87 %, 16.11.,
+  09.12.). Die Schätzung findet nasse Tage also, ist aber unschärfer als die Halle.
+- **Nov/Dez 2025, Kandidaten:** um 90 % am 01.11., 09.11. und 24.11.; 50–70 % am 02.11., 30.11.,
+  07.12., 11.12., 17.12., 19.12. und 20.12. Übrige Tage meist unter 20 %.
+
+Aus dem Vereinschat gemeldet (in `beobachtungen.csv`; zählen nicht in der Kalibrierung, weil
+Hallenwerte fehlen):
+
+| Tag | Meldung | Schätzung aus DWD | passt? |
+|---|---|---|---|
+| So, 07.12.2025 | feucht, abends schlimmer als morgens | 68 %; nachts bis 81 %, morgens 25–34 %, mittags unter 10 %, 17–21 Uhr 60–68 % | ja, auch der Verlauf |
+| Mo, 08.12.2025 | feucht, ohne Uhrzeit | 24 % (6 Uhr), danach kaum | eher nein |
+
+- **07.12.2025:** Nach kalten Tagen kam milde, feuchte Luft (7–10 °C, 81–96 %). Der Taupunkt lag
+  von 6 bis 22 Uhr 1,2–2,0 K über dem geschätzten Boden (5–6,5 °C). Ab 16 Uhr regnete es (DWD 5,5 mm
+  bis 22 Uhr), die Luftfeuchte stieg wieder über 90 %, die Wahrscheinlichkeit auch.
+- **08.12.2025:** Es wurde noch wärmer (11–13 °C). Der Taupunkt lag morgens 1,2–2,1 K über dem
+  Boden, aber bei nur 84–88 % Luftfeuchte. Dort setzt das Modell die Wahrscheinlichkeit niedrig an,
+  so wie am trockenen 14.10.2026 (2,8 K über dem Boden, 86 %). Mögliche Gründe: Wasser vom Vorabend,
+  das über Nacht nicht abtrocknete (das Modell lässt Wasser nur 2 Stunden nachwirken), oder die Luft
+  in der Halle war feuchter als geschätzt (Fehler des Taupunkts etwa 1 K). Die Parameter bleiben,
+  ein geschätzter Tag reicht für eine Änderung nicht. Wenn sich solche Folgetage häufen, die
+  Nachwirkung (`WATER_STAYS`) verlängern.
+
 ## Nächste Schritte
 
 Gegenmaßnahmen von kostenlos bis teuer: [massnahmenkatalog.md](massnahmenkatalog.md).
