@@ -95,7 +95,7 @@ keine GPS- oder Richtungsdaten, die Himmelsrichtung ist also weiter offen.
 
 | Gerät | Ort | Daten |
 |---|---|---|
-| **HT1** (BLU H&T ZB) | in der Halle, am Musikpult | Temperatur, Luftfeuchte |
+| **HT1** (BLU H&T ZB) | in der Halle, am Musikpult (siehe unten) | Temperatur, Luftfeuchte |
 | **WS90** (Wetterstation) | am Clubheim | Temperatur, Luftfeuchte, Taupunkt, Luftdruck, Wind (Geschwindigkeit, Böen, Richtung), Niederschlag, Helligkeit, UV |
 
 - **HT1 ab 04.09.2026:** Stundenwerte aus der Shelly Cloud, siehe [`history/ht1/`](../history/ht1/).
@@ -103,6 +103,16 @@ keine GPS- oder Richtungsdaten, die Himmelsrichtung ist also weiter offen.
 - **Lücken:** Die lokale Aufzeichnung hat bisher Lücken nachts und an Wochenenden.
 - **WS90 erst später:** Zu den bisher beobachteten nassen Tagen (Oktober/November) gab es
   die WS90 noch nicht. Die Auswertung beruht deshalb nur auf dem HT1.
+- **Standort HT1:** Das Musikpult ist der Holzkasten an der geschlossenen Längsseite am Bach, etwa
+  in der Mitte der Halle, vor der unteren blauen Wandfläche, über ihm das Plakat „Schenzinger“ auf
+  der rosa Fläche ([Panorama](https://www.konstanzer-rec.de/rollsportanlage.html)). Der Sensor sitzt
+  also windgeschützt an der Wand, weit weg von der offenen Waldseite. Er misst die durchmischte
+  Hallenluft, nicht die Luft, die an der Waldseite hereinkommt.
+- **WS90 gegen HT1** (23.11.–13.12.2026, 486 Stunden): Die WS90 ist im Mittel 0,9 K kälter, die
+  Luftfeuchte nachts 3 %-Punkte höher, tagsüber gleich; der Taupunkt liegt 0,6 K tiefer.
+  Einzelne Stunden mit 2 %-Punkten weniger Feuchte an der WS90 kommen vor. Das liegt am Standort
+  (draußen gegen Halle) und an der Messtoleranz. Wie viel davon die Sensoren selbst ausmachen,
+  zeigt nur ein Vergleich nebeneinander.
 
 ## Problem: Der Boden „schwitzt“
 
@@ -369,9 +379,14 @@ Seite zum Zeitpunkt der Meldung angezeigt hat.
 | Tag | Meldung | Warnsystem | Hallenwerte zur Meldung | passt? |
 |---|---|---|---|---|
 | Fr, 11.12. | 12 Uhr trocken, befahrbar | 10 %, „voraussichtlich trocken“ | 5,5 °C, 89 %, Taupunkt 1,2 K unter Boden (geschätzt) | ja |
+| So, 13.12. | gegen 15:30 trocken | 15 Uhr 3 %; für den Tag 52 %, nass erst ab etwa 18 Uhr vorhergesagt | 4,4 °C, 91 %, Taupunkt 0,8 K über Boden | ja für 15:30; Abend nicht beobachtet |
 
 - **11.12.:** Taupunkt unter der geschätzten Bodentemperatur, also kein Kondenswasser. Die
   Luftfeuchte von 89 % allein reicht nicht. Der Tag nach dem nassen 10.12. war damit trocken.
+- **13.12.:** Am Nachmittag trocken, wie vorhergesagt. Die gespeicherten Vorhersagen (Vorabend 88 %
+  mit Spitze 22 Uhr, zwei Tage vorher 90 % mit „Nachmittag 80 %, Abend 90 %“) betreffen den Abend.
+  Den hat niemand gesehen, der Tag steht deshalb als „unbekannt“ in `beobachtungen.csv`.
+  Auffällig: Die Vorhersage für heute fiel im Laufe des Tages von 88 % auf 52 %.
 - `kalibrierung.py` wertet nur abgeschlossene Tage aus. Der 11.12. geht also ab dem 12.12. in die
   Prüfung ein. Die Meldung gilt für den Vormittag. Wird die Bahn später doch nass, den Eintrag in
   `beobachtungen.csv` ändern.
