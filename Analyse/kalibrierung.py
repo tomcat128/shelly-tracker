@@ -5,7 +5,7 @@ Nasse Tage stehen in Analyse/beobachtungen.csv. Jeder andere Tag gilt als trocke
 steht dort ausdrücklich als „unbekannt“. Hallenwerte (HT1, Stundenwerte) kommen aus
 history/ht1/*.csv und, für die Zeit danach, vom Server-Tracker.
 
-Für jeden Tag wird die höchste stündliche Wahrscheinlichkeit zwischen 8 und 20 Uhr berechnet,
+Für jeden Tag wird die höchste stündliche Wahrscheinlichkeit zwischen 6 und 22 Uhr berechnet,
 mit den aktuellen Parametern aus app/warn.py und mit den besten Parametern aus einer groben
 Rastersuche. Das Skript ändert nichts; neue Parameter trägt man von Hand in app/warn.py ein.
 
