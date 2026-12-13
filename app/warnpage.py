@@ -665,6 +665,7 @@ PAGE = """<!doctype html>
   tr.group td {{ background: var(--bg); font-weight: 600; font-size: 13px; padding-left: 8px; }}
   tr.now td:not(.dew-warn):not(.dew-crit) {{ background: var(--now-bg); }}
   tr.now td:first-child {{ box-shadow: inset 3px 0 0 var(--link); font-weight: 600; }}
+  .dlg-body th:first-child, .dlg-body td:first-child {{ padding-left: 10px; }}
   .now-tag {{ font-size: 11px; font-weight: 600; color: var(--link); text-transform: uppercase; letter-spacing: .03em; }}
   .now-strip {{ border-left: 4px solid var(--lvl, var(--line)); padding: 10px 16px; display: flex;
                 flex-wrap: wrap; align-items: center; gap: 6px 24px; }}
