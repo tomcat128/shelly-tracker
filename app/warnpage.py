@@ -49,7 +49,7 @@ def warnsystem_page(request: Request) -> HTMLResponse:
         days = _days(s, tz)
         body = (_now_strip(s) + '<div class="outlook">' + _today_card(s, days[0]) + _tomorrow_card(s, days[1])
                 + _day_after_card(s, days[2]) + "</div>"
-                + _today_dialog(s, days[0]) + _tomorrow_dialog(s, days[1]) + _day_after_dialog(s, days[2])
+                + _today_dialog(s, days[0], datetime.now(tz).strftime("%Y-%m-%dT%H")) + _tomorrow_dialog(s, days[1]) + _day_after_dialog(s, days[2])
                 + card + _hours_card([h for h in s["hours"] if h["hour"] >= s["now"]["hour"]][:36]))
     return HTMLResponse(render_page(
         title="Frühwarnung: Bahn nass?", heading="Frühwarnung: Ist die Bahn nass?",
@@ -418,8 +418,9 @@ def _day_after_card(s: dict, day: dict) -> str:
   </section>"""
 
 
-def _table(hours: list[dict], source: bool = False, groups=None) -> str:
-    """Hourly data basis. groups: [(from, to, title)] inserts a header row per block."""
+def _table(hours: list[dict], source: bool = False, groups=None, current: str | None = None) -> str:
+    """Hourly data basis. groups: [(from, to, title)] inserts a header row per block.
+    current: local hour as "YYYY-MM-DDTHH"; that row is highlighted."""
     if not hours:
         return '<p class="muted">Keine Stundenwerte.</p>'
     head = ("<tr><th>Uhr</th><th>Luft</th><th>Feuchte</th><th>Taupunkt</th><th>Boden*</th>"
@@ -434,7 +435,9 @@ def _table(hours: list[dict], source: bool = False, groups=None) -> str:
         excess = h["dewpoint_above_floor"]
         dew = dew_class(excess)
         rows.append(
-            f"<tr><td>{h['hour'][11:16]}</td><td class=num>{_num(h['temperature'])} °C</td>"
+            (f'<tr class="now" aria-current="time"><td>{h["hour"][11:16]} <span class="now-tag">jetzt</span></td>'
+             if current and h["hour"][:13] == current else f"<tr><td>{h['hour'][11:16]}</td>")
+            + f"<td class=num>{_num(h['temperature'])} °C</td>"
             f"<td class=num>{_num(h['humidity'], 0)} %</td><td class=\"num{dew}\">{_num(h['dewpoint'])} °C</td>"
             f"<td class=num>{_num(h['floor_estimate'])} °C</td>"
             f"<td class=\"num{dew}\">{_num(excess, sign=True)} K</td>"
@@ -483,10 +486,10 @@ def _forecast_note(s: dict) -> str:
             f'Für die Bodenschätzung werden gemessene und vorhergesagte Hallenwerte verbunden.</p>')
 
 
-def _today_dialog(s: dict, day: dict) -> str:
+def _today_dialog(s: dict, day: dict, current: str) -> str:
     content = ('<p>Bis zur aktuellen Stunde Messwerte des Hallensensors, danach die Vorhersage.</p>'
                + (_forecast_note(s) if s["forecast"] else "")
-               + _table(day["hours"], source=True) + FOOTNOTE)
+               + _table(day["hours"], source=True, current=current) + FOOTNOTE)
     return _dialog("dlg-today", f"Datenbasis: heute <span class=\"muted\">{day['label']}</span>", content)
 
 
@@ -606,6 +609,7 @@ PAGE = """<!doctype html>
 <style>
   :root {{
     --bg: #f6f7f9; --card: #fff; --text: #1d2330; --muted: #667085; --line: #e4e7ec; --link: #175cd3;
+    --now-bg: #eaf1fd;
     --low: #12805c; --low-bg: #e6f4ee; --possible: #9a6700; --possible-bg: #fff4d6;
     --likely: #c4320a; --likely-bg: #fff0e6; --high: #b42318; --high-bg: #fdecea;
     --bar-low: #3fb27f; --bar-possible: #f2b705; --bar-likely: #f47230; --bar-high: #d92d20;
@@ -613,6 +617,7 @@ PAGE = """<!doctype html>
   @media (prefers-color-scheme: dark) {{
     :root {{
       --bg: #12151b; --card: #1b1f27; --text: #e6e8ec; --muted: #98a2b3; --line: #2c323d; --link: #84adff;
+      --now-bg: #1c2a44;
       --low: #4ade80; --low-bg: #12301f; --possible: #fcd34d; --possible-bg: #3a2e0b;
       --likely: #fb923c; --likely-bg: #3b1d0c; --high: #f97066; --high-bg: #3a1513;
       --bar-low: #2f9e6b; --bar-possible: #d29f05; --bar-likely: #e76624; --bar-high: #e5484d;
@@ -658,6 +663,9 @@ PAGE = """<!doctype html>
   span.dew-warn, span.dew-crit {{ padding: 1px 6px; border-radius: 4px; }}
   .dew-legend {{ margin: 10px 0 0; color: var(--muted); }}
   tr.group td {{ background: var(--bg); font-weight: 600; font-size: 13px; padding-left: 8px; }}
+  tr.now td:not(.dew-warn):not(.dew-crit) {{ background: var(--now-bg); }}
+  tr.now td:first-child {{ box-shadow: inset 3px 0 0 var(--link); font-weight: 600; }}
+  .now-tag {{ font-size: 11px; font-weight: 600; color: var(--link); text-transform: uppercase; letter-spacing: .03em; }}
   .now-strip {{ border-left: 4px solid var(--lvl, var(--line)); padding: 10px 16px; display: flex;
                 flex-wrap: wrap; align-items: center; gap: 6px 24px; }}
   .now-head {{ display: flex; align-items: center; gap: 10px; }}

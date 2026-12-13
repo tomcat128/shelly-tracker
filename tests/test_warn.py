@@ -113,6 +113,7 @@ def test_warnsystem_cold_then_humid(tmp_path, fake):
         assert "Übermorgen" in page.text and "Nachmittag" in page.text and "ca. " in page.text
         assert 'class="card now-strip' in page.text and "Boden geschätzt" in page.text
         assert 'data-dialog="dlg-now"' not in page.text  # the current state is not clickable
+        assert page.text.count('<tr class="now" aria-current="time">') == 1  # current hour in today's table
         for dialog in ("dlg-today", "dlg-tomorrow", "dlg-dayafter"):
             assert f'<dialog id="{dialog}"' in page.text and f'data-dialog="{dialog}"' in page.text
         assert "Taupunkt − Boden" in page.text
