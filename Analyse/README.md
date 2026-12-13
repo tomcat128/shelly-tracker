@@ -457,6 +457,12 @@ Hallenwerte fehlen):
   in der Halle war feuchter als geschätzt (Fehler des Taupunkts etwa 1 K). Die Parameter bleiben,
   ein geschätzter Tag reicht für eine Änderung nicht. Wenn sich solche Folgetage häufen, die
   Nachwirkung (`WATER_STAYS`) verlängern.
+- **Randnotiz (Erinnerung, ohne Daten, nicht in `beobachtungen.csv`):** Im Winter 2025/26 war der
+  07.12. wohl das erste Mal, dass die Bahn nass war, danach wieder irgendwann Anfang Januar. Die
+  Schätzung zeigt im Januar 2026 Kandidaten am 08.01. (85 %), 09.01. (77 %) und 12.–15.01. (44–80 %),
+  das passt zu „Anfang Januar“. Stimmt die Erinnerung, dann waren der 01.11., 09.11. und 24.11.2025
+  (je um 90 %) trocken oder es fiel niemandem auf. Die Schätzung aus DWD-Daten läge dann an
+  solchen Tagen zu hoch, wie 2026 am 14.10. (87 % geschätzt, 53 % mit der Halle, trocken).
 
 ## Nächste Schritte
 
