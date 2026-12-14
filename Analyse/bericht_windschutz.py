@@ -32,7 +32,7 @@ HERE = Path(__file__).resolve().parent
 OUT_PDF = HERE / "Bericht-Windschutz-Suedseite.pdf"
 IMG = HERE / "bilder"
 SKETCH = HERE / "Hallenbilder" / "skizze-quertraeger-aufgehaengt.jpg"
-STAND = "12.12.2026"
+STAND = "14.12.2026"
 
 # Aufmaß vom 12.12.2026
 WIDTH = 25.58                       # Stütze bis Stütze: 0,66 + 0,15 + 20,00 + 0,15 + 4,62
@@ -191,6 +191,59 @@ def drawing_structure(path: Path) -> None:
     plt.close(fig)
 
 
+def drawing_edges(path: Path) -> None:
+    """Details der Ränder: Stoß zweier Vorhänge (Draufsicht) und Unterkante (Schnitt)."""
+    fig, (a, b) = plt.subplots(1, 2, figsize=(7.4, 2.9), gridspec_kw=dict(width_ratios=[1.25, 1]))
+    for ax in (a, b):
+        ax.set_aspect("equal")
+        ax.axis("off")
+    # Stoß, Draufsicht: außen (Süd) unten, innen oben
+    a.set_title("Stoß zweier Vorhänge, von oben gesehen", fontsize=9, color=TEXT, loc="left")
+    a.set_xlim(-1.6, 1.6)
+    a.set_ylim(-0.95, 0.55)
+    t = 0.035
+    a.add_patch(Rectangle((-1.5, 0), 1.5, t, fc=CURTAIN, ec="#a8956a", lw=0.6))           # Bahn A
+    a.add_patch(Rectangle((0.0, 0), 1.5, t, fc=CURTAIN, ec="#a8956a", lw=0.6))            # Bahn B
+    a.add_patch(Rectangle((-0.3, -t - 0.035), 0.32, t, fc=CURTAIN, ec="#a8956a", lw=0.6))  # Lasche
+    a.plot([0.0, 0.02], [0.0, -0.035], color="#a8956a", lw=0.8)
+    a.add_patch(Rectangle((-0.27, -0.035), 0.2, 0.035, fc=BLUE, ec="none", alpha=0.7))     # Klett
+    a.text(-0.75, 0.1, "Bahn A", fontsize=7, color=TEXT, ha="center")
+    a.text(0.75, 0.1, "Bahn B", fontsize=7, color=TEXT, ha="center")
+    a.annotate("Lasche 20–30 cm\n(an Bahn B, außen)", (-0.15, -0.1), (-1.5, -0.45), fontsize=6.8, color=TEXT,
+               arrowprops=dict(arrowstyle="-", lw=0.6, color=TEXT2))
+    a.annotate("Klett + 3–4 Schnallen", (-0.17, -0.02), (0.35, -0.42), fontsize=6.8, color=BLUE,
+               arrowprops=dict(arrowstyle="-", lw=0.6, color=BLUE))
+    for x in (-0.9, -0.15, 0.6):
+        a.add_patch(FancyArrowPatch((x, -0.88), (x, -0.62), arrowstyle="-|>", mutation_scale=8, lw=1.3,
+                                    color=ORANGE))
+    a.text(1.0, -0.8, "Wind aus Süd drückt\ndie Lasche an", fontsize=6.5, color=ORANGE, va="center")
+    a.text(-1.5, 0.42, "innen", fontsize=6.5, color=TEXT2)
+    a.text(-1.5, -0.85, "außen (Süd)", fontsize=6.5, color=TEXT2)
+    # Unterkante, Schnitt: außen links, innen rechts (wie Schnitt Tragwerk)
+    b.set_title("Unterkante, Schnitt", fontsize=9, color=TEXT, loc="left")
+    b.set_xlim(-1.0, 0.75)
+    b.set_ylim(-0.25, 1.05)
+    b.add_patch(Rectangle((-1.0, -0.2), 1.75, 0.2, fc="#ece4d6", ec="none"))
+    b.plot([-1.0, 0.75], [0, 0], color=TEXT2, lw=0.8)
+    b.add_patch(Rectangle((0.0, 0.03), 0.035, 0.97, fc=CURTAIN, ec="#a8956a", lw=0.6))     # Vorhang
+    b.plot([0.0, -0.05, -0.32], [0.08, 0.012, 0.012], color="#a8956a", lw=2.2, solid_capstyle="butt")
+    b.add_patch(plt.Circle((-0.34, 0.035), 0.035, fc=DARK, ec="none"))
+    b.annotate("schwere Schürze, liegt\naußen auf dem Boden", (-0.2, 0.02), (-0.98, 0.42), fontsize=6.8,
+               color=TEXT, arrowprops=dict(arrowstyle="-", lw=0.6, color=TEXT2))
+    b.annotate("Beschwerungsrohr", (-0.36, 0.06), (-0.98, 0.2), fontsize=6.8, color=TEXT,
+               arrowprops=dict(arrowstyle="-", lw=0.6, color=TEXT2))
+    b.add_patch(FancyArrowPatch((-0.75, 0.7), (-0.06, 0.7), arrowstyle="-|>", mutation_scale=8, lw=1.3,
+                                color=ORANGE))
+    b.add_patch(FancyArrowPatch((-0.2, 0.32), (-0.2, 0.06), arrowstyle="-|>", mutation_scale=8, lw=1.3,
+                                color=ORANGE))
+    b.text(-0.75, 0.78, "Wind", fontsize=6.5, color=ORANGE)
+    b.text(0.1, 0.5, "Vorhang", fontsize=6.5, color=TEXT, rotation=90, va="center")
+    b.text(0.72, -0.15, "innen →", fontsize=6.5, color=TEXT2, ha="right")
+    fig.tight_layout(pad=0.3)
+    fig.savefig(path, bbox_inches="tight", pad_inches=0.05)
+    plt.close(fig)
+
+
 # ---------------------------------------------------------------- PDF
 
 def build_pdf() -> None:
@@ -344,8 +397,8 @@ def build_pdf() -> None:
         f"Sommerhitze), schwer entflammbar, {num(TRI_AREA, 1)} m². Alu-Sprossen etwa alle 1 m, ein Riegel auf "
         "halber Höhe. Fast bruchfest gegen Bälle, Pucks, Hagel und Äste, und leicht: zusammen etwa 0,15 t.",
         f"<b>Vorhänge:</b> {FIELDS} Bahnen à {num(FIELD)} × {num(EAVE)} m aus PVC-Plane, wie die vorhandenen "
-        "Vorhänge. Durchgehende Laufschiene am Querträger, Stöße mit Klett überlappt, unten "
-        "eine Schürze. Geöffnet liegen sie gebündelt an den Seiten; dafür je Seite gut 1 m Platz einplanen oder "
+        "Vorhänge. Durchgehende Laufschiene am Querträger, an den Stößen eine Lasche außen über die "
+        "Nachbarbahn, unten eine schwere Schürze auf dem Boden (siehe „Dichte Ränder“). Geöffnet liegen sie gebündelt an den Seiten; dafür je Seite gut 1 m Platz einplanen oder "
         "die Schiene um die Ecke führen.",
         f"<b>Sichtstreifen:</b> in jeder Bahn ein Streifen aus glasklarer PVC-Folie (0,5–0,8 mm, "
         f"eingeschweißt), {num(FIELD - 2 * VIEW_MARGIN)} × 1,00 m, {num(VIEW_MARGIN, 1)} m vom Rand, "
@@ -355,7 +408,7 @@ def build_pdf() -> None:
         "<b>Türen:</b> 2 Reißverschlusstüren, je 1,1 × 2,2 m, in der 3. und der 6. Bahn: Zugang zum "
         "Kiesplatz und Rettungsweg. Weitere Durchgänge: die Vorhänge lassen sich an den Stößen öffnen.",
         f"<b>Abspannung unten:</b> {FIELDS + 1} Bodenanker alle {num(FIELD)} m, frostfrei ca. 80 cm tief, "
-        "dazwischen ein Spannseil; der Saum wird etwa alle 1 m eingehakt. Gut in Eigenleistung möglich; vorher "
+        "dazwischen ein Spannseil; der Saum wird etwa alle 1 m eingehakt, die Schürze liegt außen davor. Gut in Eigenleistung möglich; vorher "
         "Drainage und Leitungen orten.",
         "<b>Lüftungsklappen (optional):</b> 1–2 Klappen oben im Dreieck, nach außen öffnend, mit Dichtung und "
         "Motor. Steuerung mit Shelly: auf bei Wärme unter dem Dach, zu bei Regen, Sturm und Kondenswarnung.",
@@ -380,7 +433,43 @@ def build_pdf() -> None:
     ])
     s.append(PageBreak())
 
-    # ---- Seite 5: Tragwerk
+    # ---- Seite 5: Dichte Ränder
+    s += [Paragraph("Dichte Ränder", h2), Paragraph(
+        "Ganz dicht werden Vorhänge nie. Das müssen sie auch nicht: Es geht darum, den Wind zu bremsen, "
+        "nicht um eine luftdichte Halle. Undicht sind die Ränder, zusammen rund 80 m: Unterkante "
+        f"{num(WIDTH, 1)} m, {FIELDS - 1} Stöße und 2 Seiten à {num(EAVE, 0)} m, Oberkante am Träger "
+        f"{num(WIDTH, 1)} m. Mit 2 mm bis 5 cm Spalt je nach Rand bleiben etwa <b>0,5–2 m² offen statt "
+        f"{num(CURTAIN_AREA, 0)} m²</b>. Durch einen Spalt strömt zwar mehr Luft je m² als durch die offene "
+        "Wand, weil der ganze Winddruck an ihm anliegt; der Luftaustausch über die Südseite sinkt trotzdem "
+        "grob um 80–95 %. Auch der kleine Vorhang an der Westseite ist nicht dicht und hat trotzdem gewirkt. "
+        "Die Zahlen sind Überschläge ohne Messung.", base)]
+    s += [Spacer(1, 4), img(IMG / "12-raender.png"), Paragraph(
+        "Details, nicht maßstäblich. Beide Male liegt das Dichtende außen: Der Wind von Süden drückt es an, "
+        "statt es abzuheben.", cap)]
+    s += bullets([
+        "<b>Unterkante, der wichtigste Rand:</b> Luft, die unten durchkommt, streicht direkt über den Boden. "
+        f"Ein freier Spalt von 5–10 cm wäre allein {num(WIDTH * 0.05, 1)}–{num(WIDTH * 0.10, 1)} m², mehr als "
+        "alle anderen Ränder zusammen. Deshalb eine schwere Schürze von 20–30 cm, die <b>außen</b> auf dem "
+        "Boden aufliegt, mit einem Beschwerungsrohr im Saum; oder ein schmaler glatter Streifen (Beton, "
+        "Pflaster) unter der Vorhanglinie.",
+        "<b>Stöße:</b> Jede Bahn bekommt an einer Seite eine angeschweißte Lasche von 20–30 cm über die ganze "
+        "Höhe, <b>außen</b> über die Nachbarbahn. Verschluss mit durchgehendem Klett (schnell, auch mit kalten "
+        "Händen) und 3–4 Schnallen oder Spanngurten, die die Kraft bei Böen aufnehmen. Ein Reißverschluss "
+        "wäre dichter, klemmt aber bei Schmutz und Eis. Die Lasche reicht unten in die Schürze und oben bis "
+        "unter die Blende; an diesen Ecken zieht es sonst am meisten.",
+        "<b>Seiten:</b> An den Eckstützen eine Kederschiene oder Klettleiste, keine lose Kante.",
+        "<b>Oberkante:</b> Eine Blende über der Laufschiene schließt den Spalt zwischen Träger und Plane.",
+        "<b>Im Sommer</b> wird der Klett geöffnet, die Bahnen lassen sich wie geplant zur Seite schieben; die "
+        "Lasche liegt im Paket mit. Jeder Stoß lässt sich auch als Durchgang öffnen.",
+        "<b>Kosten:</b> Laschen und Schürze sind in den Vorhängen schon eingerechnet (10–15 % Aufschlag für "
+        "Säume und Überlappungen). Bei der Anfrage ausdrücklich mitbestellen.",
+        "<b>Was bleibt:</b> An schlechten Tagen kann ein Streifen nahe am Vorhang noch feucht werden, die "
+        "Fläche dahinter deutlich seltener. Prüfen lässt sich das schon mit dem Provisorium: an einem windigen "
+        "Tag mit Räucherstäbchen die Ränder abgehen; ein Bodenfühler nahe am Vorhang und einer weiter innen.",
+    ])
+    s.append(PageBreak())
+
+    # ---- Seite 6: Tragwerk
     s += [Paragraph("Tragwerk: von oben halten oder von unten stützen?", h2), Paragraph(
         "Der Querträger braucht Halt für sein Gewicht und vor allem gegen den Wind. Das geht von oben "
         "(Hänger und Streben in das vorhandene Stahltragwerk) oder von unten (Pfosten im Boden). Verglichen "
@@ -412,7 +501,7 @@ def build_pdf() -> None:
     ])
     s.append(PageBreak())
 
-    # ---- Seite 6: Kosten
+    # ---- Seite 7: Kosten
     s += [Paragraph("Kosten", h2), Paragraph(
         "Richtwerte ohne Angebot, brutto. Gerechnet mit Einheitspreisen: Stahl 5–8 €/kg (gefertigt, verzinkt, "
         "montiert), Polycarbonat 100–190 €/m² (montiert, mit Unterkonstruktion), Vorhänge 130–180 €/m² "
@@ -425,7 +514,7 @@ def build_pdf() -> None:
          "ca. 1,5–2,1 t", "9.000–19.000 €"],
         ["3", "<b>Polycarbonat</b> im Giebeldreieck mit Sprossen, Riegel und Randanschluss",
          f"{num(TRI_AREA, 1)} m²", "5.500–10.500 €"],
-        ["4", "<b>Vorhänge:</b> 6 Bahnen mit Klett, Schürze, Laufschiene",
+        ["4", "<b>Vorhänge:</b> 6 Bahnen mit Laschen an den Stößen, Bodenschürze, Laufschiene",
          f"{FIELDS} × {num(FIELD)} × {num(EAVE)} m = {num(CURTAIN_AREA, 1)} m²", "13.000–18.500 €"],
         ["5", "Sichtstreifen (glasklare Folie) und Reißverschlusstüren",
          f"{num(FIELDS * (FIELD - 2 * VIEW_MARGIN), 1)} m² Folie; 2 Türen, je 1,1 × 2,2 m", "1.000–2.500 €"],
@@ -445,7 +534,7 @@ def build_pdf() -> None:
         "ohne Türen) lag die Schätzung bei 28.000–50.000 €.", small)]
     s.append(PageBreak())
 
-    # ---- Seite 7: Warum Vorhänge statt Glas oder Mauer?
+    # ---- Seite 8: Warum Vorhänge statt Glas oder Mauer?
     s += [Paragraph("Warum Vorhänge und nicht Glas oder eine Mauer?", h2), Paragraph(
         "Verglichen ist die ganze Öffnung (rund 150 m²). Glas und Mauer sind grob gerechnet, ohne Angebot.",
         base)]
@@ -487,12 +576,12 @@ def build_pdf() -> None:
     ])
     s.append(PageBreak())
 
-    # ---- Seite 8: Ablauf
+    # ---- Seite 9: Ablauf
     s += [Paragraph("Ablauf und Zuständigkeiten", h2)]
     s.append(table([
         ["Schritt", "Wer", "Was"],
         ["0", "Verein", "Diesen Winter: Provisorium (Bauplane oder Netz auf einem Teil der Breite) und Bodenfühler; "
-         "messen, ob die Bahn dahinter seltener nass wird."],
+         "messen, ob die Bahn dahinter seltener nass wird und ob nur noch am Rand."],
         ["1", "Vorstand, ggf. Mitgliederversammlung", "Beschluss über Vorhaben und Finanzierung."],
         ["2", "Verpächter", "Zustimmung, falls der Pachtvertrag sie verlangt (Fundamente, feste Einbauten); "
          "Rückbau bei Pachtende klären."],
@@ -502,7 +591,7 @@ def build_pdf() -> None:
         ["5", "Tragwerksplaner (Statiker)", "Querträger, Hänger, Streben, Anker; Reserven von Giebelrahmen und "
          "1. Binder prüfen; Ersatzlösung mit festen Pfosten."],
         ["6", "Angebote (je 2–3)", "Stahlbau/Schlosserei; Lichtplatten (Metallbau oder Dachdecker); Planen und "
-         "Vorhänge (zuerst die Firma des kleinen Vorhangs); Tiefbau oder Eigenleistung für die Anker."],
+         "Vorhänge (zuerst die Firma des kleinen Vorhangs; Laschen außen und Bodenschürze mitbestellen); Tiefbau oder Eigenleistung für die Anker."],
         ["7", "Gebäudeversicherung", "Sturm- und Schneelast der neuen Teile, Deckung."],
     ], [16, 50, 104]))
     s += [Paragraph("Noch offen", h2)] + bullets([
@@ -535,6 +624,7 @@ def main() -> None:
     IMG.mkdir(exist_ok=True)
     drawing_elevation(IMG / "10-ansicht-suedseite.png")
     drawing_structure(IMG / "11-tragwerk.png")
+    drawing_edges(IMG / "12-raender.png")
     build_pdf()
     print(f"geschrieben: {OUT_PDF}")
 
