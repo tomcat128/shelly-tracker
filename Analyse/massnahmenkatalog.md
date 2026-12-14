@@ -1,6 +1,6 @@
 # Maßnahmenkatalog: Was hilft gegen die „schwitzende“ Bahn?
 
-Stand 12.12.2026 (Südseite vermessen). Grundlage sind die Auswertungen in [README.md](README.md) und das Frühwarnsystem.
+Stand 14.12.2026 (Südseite vermessen, 13.12. nass mit Verzögerung). Grundlage sind die Auswertungen in [README.md](README.md) und das Frühwarnsystem.
 
 ## Ausgangslage in Kürze
 
@@ -69,7 +69,11 @@ First; gemessen am 12.12.2026).
 <https://shelly.konstanzer-rec.de/warnsystem>. Bei „wahrscheinlich nass“ für morgen wird das
 Training früh abgesagt oder umgeplant (Athletik, Off-Skate, Ausweichhalle). Das verhindert keine
 Nässe, aber Leerfahrten und Stürze. Ein kurzer **Wischtest** vor dem Training (Hand oder Tuch auf
-die Bahn an der Waldseite) bleibt Pflicht.
+die Bahn an der Waldseite) bleibt Pflicht. Eine trockene Bahn zu Trainingsbeginn heißt aber nicht,
+dass sie trocken bleibt: Am 13.12. war sie um 18 Uhr trocken und um 19:15 Uhr zu 75 % feucht,
+das Training wurde abgebrochen. Das Wasser kam gut 2 Stunden, nachdem das Warnsystem die
+Bedingungen gemeldet hatte (17 Uhr 51 %, 19 Uhr 72 %). Steht das Warnsystem für den Abend auf
+„wahrscheinlich nass“, gilt das auch, wenn die Bahn bei Beginn noch trocken ist.
 
 **Vorhänge nach Taupunkt steuern.** Faustregel:
 - **Alle schließen** (die vier großen und den kleinen rechts an der Mauer), wenn draußen der Taupunkt über dem Boden liegt (Frühwarnsystem gelb oder rot,

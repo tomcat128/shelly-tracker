@@ -379,20 +379,24 @@ Seite zum Zeitpunkt der Meldung angezeigt hat.
 | Tag | Meldung | Warnsystem | Hallenwerte zur Meldung | passt? |
 |---|---|---|---|---|
 | Fr, 11.12. | 12 Uhr trocken, befahrbar | 10 %, „voraussichtlich trocken“ | 5,5 °C, 89 %, Taupunkt 1,2 K unter Boden (geschätzt) | ja |
-| So, 13.12. | 15:30 und 18 Uhr trocken, ohne Einschränkung gefahren | 15 Uhr 3 %; aus Messwerten 17 Uhr 51 %, 18 Uhr 66 %, 19 Uhr 72 % | 18 Uhr: 5,3 °C, 93 %, Taupunkt 2,0 K über Boden | 15:30 ja, **18 Uhr nein (Fehlalarm)** |
+| So, 13.12. | 15:30 und 18 Uhr trocken; **19:15 Uhr zu 75 % feucht**, nur noch Nordseite, dann Training abgebrochen | 15 Uhr 3 %; aus Messwerten 17 Uhr 51 %, 18 Uhr 66 %, 19 Uhr 72 % | 18 Uhr: 5,3 °C, 93 %, Taupunkt 2,0 K über Boden | ja, nass (Wasser erst gut 2 h nach dem Anstieg sichtbar) |
 
 - **11.12.:** Taupunkt unter der geschätzten Bodentemperatur, also kein Kondenswasser. Die
   Luftfeuchte von 89 % allein reicht nicht. Der Tag nach dem nassen 10.12. war damit trocken.
-- **13.12.: Fehlalarm aus Messwerten.** Um 18 Uhr war die Bahn trocken, obwohl der Taupunkt in der
-  Halle (4,3 °C) seit 17 Uhr rund 2 K über dem geschätzten Boden (2,3 °C) lag, bei 93 % Luftfeuchte.
-  Außen (WS90) lag der Taupunkt mit 4,8 °C sogar noch höher. Nach der Physik hätte sich auf einem
-  2,3 °C kalten Boden Wasser bilden müssen. Wahrscheinlich war der Beton wärmer als geschätzt:
-  Das Mittel der Hallenluft über 48 Stunden berücksichtigt nicht die Wärme aus dem Erdreich unter
-  der Platte, die nach nur kurzer Kälte noch nachwirkt. Oder das Wasser braucht nach dem Anstieg ein
-  paar Stunden, bis es sichtbar wird (Anstieg hier erst ab 16 Uhr). Prüfen, sobald der Tag in
-  `kalibrierung.py` eingeht: längeres Fenster für die Bodenschätzung, Mindestdauer über dem
-  Taupunkt. Ein Bodenfühler würde die Frage direkt beantworten.
-  Die gespeicherten Vorhersagen (Vorabend 88 %, zwei Tage vorher 90 %) waren damit auch falsch.
+- **13.12.: kein Fehlalarm, das Wasser kam später.** Um 18 Uhr war die Bahn noch trocken, um
+  19:15 Uhr zu etwa 75 % feucht; trainieren ging nur noch an der Nordseite, danach wurde
+  das Training abgebrochen. Der Taupunkt in der Halle
+  (4,3 °C) lag ab etwa 17 Uhr rund 2 K über dem geschätzten Boden (2,3 °C), bei 93 % Luftfeuchte,
+  der Anstieg begann gegen 16 Uhr. Das Modell lag um 17 Uhr bei 51 %, um 19 Uhr bei 72 %.
+  - **Verzögerung:** Zwischen „Taupunkt über Boden“ und sichtbar feuchter Bahn lagen hier gut
+    2 Stunden. Die Stundenwerte des Modells zeigen also, wann die Bedingungen da sind, nicht wann
+    die Bahn schon nass ist. Für die Tageswahrscheinlichkeit spielt das keine Rolle, für die Angabe
+    „jetzt“ schon: Eine hohe Zahl heißt „wird bald nass“, nicht „ist schon nass“.
+  - **Zuerst nass ist nicht die Nordseite:** Die Nordseite blieb am längsten befahrbar. Am 25.10.
+    war morgens zuerst die Waldseite nass. Das passt dazu, dass feuchte Außenluft über die offene
+    Waldseite hereinkommt und sich dort zuerst niederschlägt.
+  - Die gespeicherten Vorhersagen (Vorabend 88 %, zwei Tage vorher 90 %, abends am höchsten) haben
+    damit getroffen.
 - `kalibrierung.py` wertet nur abgeschlossene Tage aus. Der 11.12. geht also ab dem 12.12. in die
   Prüfung ein. Die Meldung gilt für den Vormittag. Wird die Bahn später doch nass, den Eintrag in
   `beobachtungen.csv` ändern.
@@ -403,6 +407,9 @@ Seite zum Zeitpunkt der Meldung angezeigt hat.
   Ohne den 30.11. wäre eine schärfere Kurve nur wenig besser (Log-Loss 2,63 statt 2,79).
 - Kalibrierung mit dem Stand vom 11.12. unverändert: alle 5 nassen Tage ≥ 50 %, einziger
   Fehlalarm ≥ 50 % bleibt der 14.10. Die Parameter in `app/warn.py` bleiben, wie sie sind.
+- **Kalibrierung Stand 14.12.** (98 Tage, 6 nass): alle 6 nassen Tage ≥ 50 % (13.12.: 72 %),
+  einziger Fehlalarm ≥ 50 % bleibt der 14.10. (53 %), 11.12. 4 %. Das beste Raster ist schärfer
+  (Log-Loss 2,88 statt 3,17), trennt aber dieselben Tage. Die Parameter bleiben.
 
 ## Vorhersagen festhalten und prüfen (ab 11.12.2026)
 
@@ -428,8 +435,9 @@ Tageszeit.
 | Sa, 12.12. | 1 Tag | 0 %, „voraussichtlich trocken“ |
 | So, 13.12. | 2 Tage | 90 %, „sehr wahrscheinlich nass“: vormittags und mittags 0 %, nachmittags 80 %, abends 90 % |
 
-- Wichtig sind deshalb auch Meldungen für den 12. und 13.12., gerade wenn die Bahn trocken war.
-  Ein trockener 13.12. wäre ein klarer Fehlalarm.
+- Ergebnis (Stand 14.12.): 12.12. trocken (keine Meldung) bei 0 % getroffen, 13.12. nass ab etwa
+  19 Uhr bei 88 % (Vorabend) und 90 % (zwei Tage vorher) getroffen. Vorabend 2 von 2, zwei Tage
+  vorher 1 von 1; das ist noch zu wenig für eine Aussage über die Treffsicherheit.
 
 ## Neue Beobachtungen melden und das Modell nachführen
 
