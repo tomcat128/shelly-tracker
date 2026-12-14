@@ -382,6 +382,28 @@ Fundament.
   - **Abtrocknen:** Ist die Bahn nach einer nassen Phase noch feucht, an trockenen, kalten Tagen
     (Taupunkt außen deutlich unter dem Boden) öffnen und lüften. Eine dichte Halle trocknet sonst
     nur langsam.
+- **Ränder bleiben undicht, wie viel macht das aus? (Frage vom 14.12.2026)** Ganz dicht werden
+  Vorhänge nie. Überschlag der Ränder: Unterkante 25,6 m, 5 Stöße à 4 m, 2 Seiten à 4 m, Oberkante
+  am Träger 25,6 m, zusammen rund 80 m. Mit 2 mm bis 5 cm Spalt je nach Rand ergibt das etwa
+  **0,5–2 m² offene Fläche statt 102 m²**, also 0,5–2 %. Durch einen Spalt strömt zwar mehr Luft
+  je m² als durch die offene Wand, weil der ganze Winddruck an ihm anliegt; der Luftaustausch über
+  die Südseite sinkt trotzdem grob um 80–95 %. Es geht ums Bremsen des Windes, nicht um eine
+  luftdichte Halle. Auch der kleine Vorhang an der Westseite ist nicht dicht und hat trotzdem
+  gewirkt (Vergleich mit dem Vorjahr).
+  - **Wo es trotzdem nass werden kann:** Luft, die unten durchströmt, streicht direkt über den
+    Boden. An schlechten Tagen kann ein Streifen der Bahn nahe am Vorhang noch feucht werden,
+    die Fläche dahinter deutlich seltener.
+  - **Darum ist die Unterkante der wichtigste Rand.** Der freie Spalt von 5–10 cm über dem Boden
+    (siehe „Verankerung“) wäre allein 1,3–2,6 m², mehr als alle anderen Ränder zusammen. Besser
+    eine **schwere Schürze (20–30 cm), die außen auf dem Boden aufliegt**: Der Winddruck von außen
+    drückt sie an, statt sie anzuheben. Auf Kies mit einem Beschwerungsrohr im Saum, oder auf
+    einem schmalen glatten Streifen (Beton, Pflaster) unter der Vorhanglinie.
+  - **Stöße:** mindestens 20–30 cm überlappen und mit Klett oder senkrechtem Spanngurt schließen.
+  - **Seiten:** an den Stützen eine Kederschiene oder Klettleiste, keine lose Kante.
+  - **Oberkante:** Eine Blende über der Laufschiene schließt den Spalt zwischen Träger und Plane.
+  - **Prüfen:** Beim Provisorium diesen Winter an einem windigen Tag mit Räucherstäbchen oder
+    Nebel die Ränder abgehen. Ein Bodenfühler nahe am Vorhang und einer weiter innen zeigen, ob
+    die Bahn nur am Rand noch nass wird.
 - **Türen:** zwei Reißverschlusstüren von je etwa 1,1 × 2,2 m in den Vorhängen (3. und 6. Bahn,
   Stand 12.12.2026; vorher vier). Zugang zum Kiesplatz und Rettungsweg; weitere Durchgänge über die
   Stöße der Vorhänge.
@@ -415,8 +437,8 @@ Fundament.
     können trotzdem durchgehend auf der Schiene laufen.
   - **Abspannpunkte etwa alle 1–1,5 m** für die Unterkante der Vorhänge: Ringösen oder Haken im
     Beton, dazu Ösen im Saum und Expander oder Spanngurte; alternativ ein Beschwerungsrohr im
-    unteren Saum. Unten 5–10 cm Abstand zum Boden mit Bürsten- oder Gummischürze, damit nichts
-    schleift.
+    unteren Saum. Unten nicht offen lassen: Eine Bürste allein lässt viel Luft durch, besser eine
+    schwere Schürze, die außen auf dem Boden aufliegt (siehe „Ränder bleiben undicht“).
   - **Fundament:** Unter der Vorhanglinie liegt Kies. Hülsen und Ösen brauchen Beton, am besten
     einen schmalen Streifen oder Einzelfundamente frostfrei (ca. 80 cm tief).
   - **Grobe Kosten:** Bodenhülsen mit Fundament 150–300 € je Stück, Steckpfosten (4,00 m,
