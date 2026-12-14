@@ -398,6 +398,21 @@ Seite zum Zeitpunkt der Meldung angezeigt hat.
     Waldseite hereinkommt und sich dort zuerst niederschlägt.
   - Die gespeicherten Vorhersagen (Vorabend 88 %, zwei Tage vorher 90 %, abends am höchsten) haben
     damit getroffen.
+  - **Zeitlicher Verlauf der Vorabend-Vorhersage** (12.12., 18:05 Uhr), nachgerechnet mit dem
+    Open-Meteo-Lauf vom Vortag und der vom Server gespeicherten Korrektur (T −0,5 K, Taupunkt +0,8 K);
+    die Spitze von 88 % um 21/22 Uhr stimmt mit dem gespeicherten Wert überein:
+
+    | Uhr | 15 | 16 | 17 | 18 | 19 | 20–22 |
+    |---|---|---|---|---|---|---|
+    | Vorhersage Vorabend | 12 % | 20 % | 35 % | 76 % | 87 % | 87–88 % |
+    | aus Messwerten | 3 % | 22 % | 51 % | 66 % | 72 % | 61–67 % |
+    | Bahn | trocken (15:30) | | | Südseite leicht feucht | 19:15 zu 75 % feucht | Abbruch |
+
+    Die Vorhersage sah die Nässe also ab etwa 18 Uhr, nicht schon ab 15 Uhr, und lag damit zeitlich
+    richtig. Nur die Höhe war zu hoch: Der vorhergesagte Taupunkt lag abends rund 1 K über dem
+    gemessenen (5,4 statt 4,4 °C). Die Angabe „nachmittags 80 %“ zwei Tage vorher ist der höchste
+    Wert zwischen 14 und 18 Uhr, gerundet, und bedeutet nicht „den ganzen Nachmittag“; welche Stunde
+    es war, ist nicht gespeichert und mit den Vorlauf-Daten von Open-Meteo nicht nachzurechnen.
 - `kalibrierung.py` wertet nur abgeschlossene Tage aus. Der 11.12. geht also ab dem 12.12. in die
   Prüfung ein. Die Meldung gilt für den Vormittag. Wird die Bahn später doch nass, den Eintrag in
   `beobachtungen.csv` ändern.
