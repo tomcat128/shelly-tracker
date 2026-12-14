@@ -244,6 +244,50 @@ def drawing_edges(path: Path) -> None:
     plt.close(fig)
 
 
+def drawing_thirds(path: Path) -> None:
+    """Variante C (Idee 14.12.2026): zwei feste Pfosten in den Dritteln, bis zum Binder verlängert."""
+    P = WIDTH / 3
+    posts = [P, 2 * P]
+    RIEGEL = 5.85
+    fig, ax = plt.subplots(figsize=(7.4, 4.1))
+    ax.set_aspect("equal"); ax.axis("off")
+    ax.set_xlim(-3.2, WIDTH + 3.4); ax.set_ylim(-2.2, RIDGE + 1.2)
+    ax.plot([-1.5, WIDTH + 1.5], [0, 0], color=TEXT2, lw=1)
+    for i in range(3):
+        ax.add_patch(Rectangle((i * P, 0.06), P, EAVE - 0.06, fc=CURTAIN, ec="#c9b78f", lw=0.6))
+        ax.text(i * P + P / 2, 1.8, f"Vorhangfeld\n{num(P)} × {num(EAVE)} m", fontsize=7, color=TEXT, ha="center", va="center")
+    ax.add_patch(Polygon([(0, EAVE), (WIDTH / 2, RIDGE), (WIDTH, EAVE)], fc=LIGHT_BLUE, ec="none"))
+    n_bars = round(WIDTH / 1.05)
+    for k in range(1, n_bars):
+        x = k * WIDTH / n_bars
+        ax.plot([x, x], [EAVE, rafter(x)], color=BLUE, lw=0.35, alpha=0.6)
+    # Riegel im Mittelfeld
+    ax.plot([P, 2 * P], [RIEGEL, RIEGEL], color=DARK, lw=1.6)
+    # Pfosten bis zum Binder
+    for x in posts:
+        ax.plot([x, x], [-0.0, rafter(x)], color=DARK, lw=3)
+        ax.add_patch(Rectangle((x - 0.6, -0.9), 1.2, 0.9, fc="#b9bcc0", ec="none"))
+    # Hänger in der Mitte
+    ax.plot([WIDTH / 2, WIDTH / 2], [EAVE, RIDGE], color=DARK, lw=1.6)
+    ax.add_patch(Rectangle((-0.35, 0), 0.35, EAVE, fc="#9a9a9a", ec="none"))
+    ax.add_patch(Rectangle((WIDTH, 0), 0.35, EAVE, fc="#9a9a9a", ec="none"))
+    ax.plot([-0.35, WIDTH / 2, WIDTH + 0.35], [EAVE, RIDGE, EAVE], color="#7a7a7a", lw=4.5, solid_capstyle="butt")
+    ax.add_patch(Rectangle((0, EAVE - 0.22), WIDTH, 0.22, fc=DARK, ec="none"))
+    for text, xy, y, col in ((f"Pfosten bis zum Binder ({num(rafter(P))} m)", (P, 5.0), 8.5, TEXT),
+                             ("Riegel auf 5,85 m (Mittelfeld)", (P + 1.0, RIEGEL), 7.6, TEXT),
+                             ("Hänger am First (3,70 m)", (WIDTH / 2, 6.9), 6.7, TEXT),
+                             ("Querträger 4,00 m", (1.5, EAVE - 0.11), 5.3, TEXT)):
+        ax.annotate(text, xy, (-3.0, y), fontsize=7, color=col, va="center", arrowprops=dict(arrowstyle="-", lw=0.6, color=TEXT2))
+    ax.text(posts[1] + 0.8, -0.5, "Fundament", fontsize=6.5, color=TEXT2, va="center")
+    for i in range(3):
+        dim(ax, i * P, -1.4, (i + 1) * P, -1.4, f"{num(P)} m")
+    dim(ax, -1.6, 0, -1.6, EAVE, f"{num(EAVE)} m", rotation=90)
+    dim(ax, WIDTH + 1.6, EAVE, WIDTH + 1.6, RIDGE, f"{num(TRI_H)} m", rotation=90)
+    fig.tight_layout(pad=0.2)
+    fig.savefig(path, bbox_inches="tight", pad_inches=0.05)
+    plt.close(fig)
+
+
 # ---------------------------------------------------------------- PDF
 
 def build_pdf() -> None:
@@ -625,6 +669,7 @@ def main() -> None:
     drawing_elevation(IMG / "10-ansicht-suedseite.png")
     drawing_structure(IMG / "11-tragwerk.png")
     drawing_edges(IMG / "12-raender.png")
+    drawing_thirds(IMG / "13-variante-drittel.png")
     build_pdf()
     print(f"geschrieben: {OUT_PDF}")
 

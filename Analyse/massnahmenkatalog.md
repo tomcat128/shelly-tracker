@@ -223,6 +223,49 @@ Fundament.
   Statik entscheidet.
 - **Vorher** (vor dem Aufmaß, mit 2 m Dreieck und ohne Türen): 28.000–50.000 €.
 
+*Variante C: zwei feste Pfosten in den Dritteln (Idee des Vorsitzenden, 14.12.2026)*
+
+Skizze: [bilder/13-variante-drittel.png](bilder/13-variante-drittel.png) (maßstäblich).
+
+- **Aufbau:** Querträger auf 4,00 m wie bisher. Darunter teilen **2 feste Pfosten** die Öffnung in
+  drei Felder zu je **8,53 m**. Die Pfosten gehen über den Querträger hinaus **bis zum Binder**
+  (dort 6,47 m hoch) und teilen auch das Giebeldreieck in drei Teile. Neue Teile oben, so wenig
+  wie möglich:
+  - die beiden verlängerten Pfosten,
+  - **ein Hänger am First** (3,70 m),
+  - **ein Riegel im Mittelfeld** auf etwa 5,85 m (8,53 m lang), weil die Sprossen dort sonst bis
+    3,70 m frei spannen müssten.
+  - Die beiden seitlichen Dreiecke sind höchstens 2,47 m hoch. Dort reichen die Alu-Sprossen des
+    Plattensystems allein (Herstellerangabe zur Spannweite prüfen, oft etwa 2–2,5 m).
+- **Tragwerk:** Der Querträger spannt 8,53 m von Pfosten zu Pfosten (statt 4,26 m zwischen
+  Hängern in Variante B). Gegen den Wind reicht grob ein mittleres Profil (etwa HEA 180–200 oder
+  Rechteckrohr 200 × 100). Die Pfosten nehmen den Wind auf; dafür gibt es zwei Wege, die der
+  Statiker abwägt:
+  - **unten eingespannt:** Alles geht in den Boden, der alte Giebelrahmen wird kaum belastet.
+    Dafür kräftige Pfosten (etwa HEB 200–240) und Fundamente von etwa 1,2–1,5 m Kantenlänge, im
+    früheren Sumpfboden eher größer.
+  - **oben am Binder gehalten** (mit je einer Strebe zum 1. Binder): Pfosten und Fundamente werden
+    deutlich kleiner, der Giebelrahmen trägt aber mit wie in Variante B.
+- **Stahlbau grob:** Träger 0,8–1,2 t, Pfosten 0,6–1,1 t, Riegel und Hänger 0,2–0,3 t, zusammen
+  ca. 1,6–2,6 t. Mit 2 Fundamenten (je 1.500–3.000 €, Eigenleistung möglich) etwa
+  **11.000–25.000 €** statt 9.000–19.000 € in Variante B. Also nicht billiger, aber robuster.
+- **Vorteile:**
+  - Hängt nicht an den unbekannten Reserven von Giebelrahmen und 1. Binder; bei eingespannten
+    Pfosten entfällt der Windverband. Das ist das größte Risiko von Variante B.
+  - Wenige, einfache Teile.
+  - **Dichter:** Jeder Vorhang schließt an einem Pfosten mit Kederschiene oder Klettleiste. Mit
+    einer Bahn je Feld (8,53 × 4,00 m = 34 m², grob 25–35 kg) gibt es **keinen freien Stoß** mehr,
+    nur feste Ränder an Pfosten und Stützen. Mit zwei Bahnen je Feld bleibt ein Stoß in der
+    Feldmitte, zusammen 3 statt 5.
+  - Die Pfosten stehen auf der Vorhanglinie hinter der Bande, also nicht auf der Bahn.
+- **Nachteile:**
+  - Zwei Pfosten stehen auch im Sommer in der Öffnung (Blick und Durchgang zum Kiesplatz).
+  - Zwei Fundamente im weichen Boden nahe der Drainage; vorher Leitungen orten.
+  - Breitere Bahnen sind schwerer zu ziehen und zu tauschen als 4,26 m breite.
+  - Kosten etwa wie Variante B, eher etwas höher.
+- **Offen:** Wo genau stehen die Bande und die Hütte zur Vorhanglinie, und stören die Pfosten bei
+  8,53 m und 17,05 m (von der linken Stütze) dort? Wo liegt die Drainage?
+
 - **Vorteile:** Das Dreieck bleibt hell und ist dauerhaft dicht. Der Träger ist eine gerade,
   tragfähige Kante für die Laufschiene; die Vorhänge müssen nur das Rechteck darunter schließen.
   Sechs Bahnen à 17 m² sind leicht zu handhaben.
