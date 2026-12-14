@@ -183,3 +183,13 @@ def test_vapid_key_is_kept(tmp_path, service):
         key1 = app.state.push_sender.vapid.public_key
     with TestClient(app):
         assert app.state.push_sender.vapid.public_key == key1
+
+
+def test_message_names_the_wet_start():
+    now = {"probability": 0.03, "hour": "2026-12-13T15:00+01:00",
+           "hall": {"temperature": 4.4, "humidity": 91.0}}
+    s = {"available": True, "now": now,
+         "rest_of_today": {"probability": 0.88, "peak": "2026-12-13T22:00+01:00", "measured": False,
+                           "wet_from": "2026-12-13T18:00+01:00"}}
+    msg = push.message_for(push.track_status(s))
+    assert msg["body"].startswith("Wahrscheinlich nass ab ca. 18 Uhr. Höchster Wert heute gegen 22:00 Uhr")

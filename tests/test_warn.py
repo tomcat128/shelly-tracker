@@ -102,6 +102,9 @@ def test_warnsystem_cold_then_humid(tmp_path, fake):
         assert [x["part"] for x in after["parts"]] == ["morning", "midday", "afternoon", "evening"]
         assert [(x["from"], x["to"]) for x in after["parts"]] == [(6, 10), (10, 14), (14, 18), (18, 22)]
         assert 6 <= int(data["tomorrow"]["peak"][11:13]) < 22  # only 6-22 Uhr counts
+        t = data["tomorrow"]  # wet span: first and last hour >= 50 % within 6-22 Uhr
+        assert 6 <= int(t["wet_from"][11:13]) <= int(t["peak"][11:13]) <= int(t["wet_until"][11:13]) < 22
+        assert data["tomorrow"]["wet_from"][:10] == data["tomorrow"]["day"]
         today = data["today"]
         assert today["probability"] >= now["probability"] and today["complete"] is True
         assert data["rest_of_today"]["probability"] >= now["probability"]
@@ -112,6 +115,7 @@ def test_warnsystem_cold_then_humid(tmp_path, fake):
         page = client.get("/warnsystem")
         assert page.status_code == 200 and "sehr wahrscheinlich nass" in page.text
         assert "Übermorgen" in page.text and "Nachmittag" in page.text and "ca. " in page.text
+        assert f"wahrscheinlich nass ab ca. {int(t['wet_from'][11:13])} Uhr" in page.text
         assert 'class="card now-strip' in page.text and "Boden geschätzt" in page.text
         assert 'data-dialog="dlg-now"' not in page.text  # the current state is not clickable
         assert page.text.count('aria-current="time"') == 1  # current hour in today's table
@@ -135,6 +139,7 @@ def test_warnsystem_dry_and_without_forecast(tmp_path):
         assert data["now"]["probability"] < 0.05 and data["now"]["level"] == "low"
         assert data["tomorrow"] is None and data["day_after"] is None and data["forecast_error"]
         assert data["today"]["complete"] is False and data["today"]["measured"] is True
+        assert data["today"]["wet_from"] is None  # dry: no wet span
         page = client.get("/warnsystem")
         assert page.status_code == 200 and "Wettervorhersage gerade nicht erreichbar" in page.text
 
@@ -145,3 +150,19 @@ def test_warnsystem_without_data(tmp_path, fake):
         data = client.get("/api/warnsystem").json()
         assert data["available"] is False and data["reason"]
         assert client.get("/warnsystem").status_code == 200
+
+
+def test_wet_span_only_day_hours_above_threshold():
+    from datetime import date, datetime
+    from zoneinfo import ZoneInfo
+    TZ = ZoneInfo("Europe/Berlin")
+    day = date(2026, 12, 13)
+    def hour(h, p):  # local hour on 13.12. (CET = UTC+1)
+        x = warn.Hour(datetime(2026, 12, 13, h - 1), 5.0, 93.0, 4.0, False)
+        x.p = p
+        return x
+    hours = [hour(5, 0.9), hour(16, 0.2), hour(17, 0.49), hour(18, 0.76), hour(19, 0.87), hour(21, 0.6),
+             hour(22, 0.9)]
+    first, last = warn.wet_span(hours, day, TZ)
+    assert (first.ts.hour + 1, last.ts.hour + 1) == (18, 21)  # 5 and 22 Uhr are outside 6-22 Uhr
+    assert warn.wet_span([hour(17, 0.49)], day, TZ) is None

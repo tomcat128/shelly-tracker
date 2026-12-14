@@ -41,6 +41,9 @@ def test_forecasts_are_recorded_once_per_evening(tmp_path):
         assert len(data["predictions"]) == 2 and data["wet_from"] == predictions.WET_FROM
         assert all(p["observed"] is None and p["correct"] is None for p in data["predictions"])
         assert "parts" in data["predictions"][0]["detail"] and "peak" in data["predictions"][1]["detail"]
+        tomorrow = data["predictions"][1]["detail"]
+        assert "wet_from" in tomorrow and set(tomorrow["hours"]) == {f"{h:02d}" for h in warn.DAY_HOURS}
+        assert max(tomorrow["hours"].values()) == round(data["predictions"][1]["probability"], 2)
 
 
 def test_record_needs_the_evening(tmp_path):

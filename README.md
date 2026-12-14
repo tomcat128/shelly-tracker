@@ -199,7 +199,10 @@ schmaler Streifen: Wahrscheinlichkeit jetzt und die Messwerte, auf denen sie ber
 Taupunkt, geschätzter Boden, Waldseite). Darunter stehen heute, morgen und übermorgen als drei Karten
 nebeneinander. Für einen Tag zählen nur die Stunden von 6 bis 22 Uhr, in denen die Bahn genutzt wird
 (`DAY_HOURS` in `app/warn.py`); die Tabellen zeigen die übrigen Stunden grau. Für heute zählen die
-Stunden bis jetzt gemessen und die übrigen aus der Vorhersage. Für übermorgen zeigt die Seite die
+Stunden bis jetzt gemessen und die übrigen aus der Vorhersage. Erreicht ein Tag 50 %, nennen die Karten
+heute und morgen den Zeitraum: „wahrscheinlich nass ab ca. 18 Uhr (bis 22 Uhr)“, erste und letzte
+Stunde ab 50 % (`wet_from`, `wet_until` in der API). Sichtbar wird das Wasser meist etwas später,
+zuerst an der Südseite (13.12.2026: etwa 1 Stunde). Für übermorgen zeigt die Seite die
 Wahrscheinlichkeit getrennt für 6–10, 10–14, 14–18 und 18–22 Uhr, gerundet auf 10 %. Zwei Tage im Voraus liegt die
 Vorhersage von Temperatur und Taupunkt oft um 2 K daneben, und das ist etwa der Abstand, der über
 nass oder trocken entscheidet. Weiter voraus gibt es keine Einschätzung. Ein Klick auf eine Karte
@@ -257,6 +260,9 @@ ob sie eingetroffen ist.
   mit „unbekannt“ werden nicht bewertet.
 - `GET /api/warnsystem/vorhersagen` liefert alle gespeicherten Vorhersagen mit Beobachtung,
   Ergebnis und Trefferquote als JSON (öffentlich).
+- Gespeichert werden Wahrscheinlichkeit, Tagesspitze bzw. Tageszeiten, ab 14.12.2026 auch der
+  Beginn ab 50 % (`wet_from`) und der Stundenverlauf 6–22 Uhr (`hours`), damit sich die Uhrzeit
+  später prüfen lässt.
 - `Analyse/vorhersagen.py` übernimmt sie nach `Analyse/daten/vorhersagen.csv` und wertet sie aus.
 
 ### Benachrichtigungen
@@ -269,7 +275,8 @@ oder „sehr wahrscheinlich nass“ (80 %).
   Wert von „jetzt“ und „heute bis 22 Uhr“ (Messung und Vorhersage). Erreicht der Status die gewählte
   Stufe, kommt eine Meldung. Steigt er am selben Tag weiter, kommt eine weitere. Jede Stufe wird
   höchstens einmal am Tag gemeldet, so gibt es kein Hin und Her an einer Schwelle. Zwischen 22 und
-  7 Uhr wird nichts gesendet; eine Meldung aus der Nacht kommt um 7 Uhr.
+  7 Uhr wird nichts gesendet; eine Meldung aus der Nacht kommt um 7 Uhr. Kommt die Nässe laut
+  Vorhersage erst später am Tag, nennt die Meldung die Uhrzeit („Wahrscheinlich nass ab ca. 18 Uhr“).
 - **Browser:**
   - Chrome, Edge, Firefox und Safari (macOS) auf dem Rechner sowie Chrome und Firefox auf Android
     funktionieren direkt.

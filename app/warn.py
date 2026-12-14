@@ -22,7 +22,7 @@ import math
 import threading
 import time
 from dataclasses import dataclass, field
-from datetime import datetime, timedelta, timezone
+from datetime import date, datetime, timedelta, timezone
 from zoneinfo import ZoneInfo
 
 import httpx
@@ -49,6 +49,8 @@ DAY_HOURS = range(6, 22)  # a day is judged on 06:00-21:59 local time, when the 
 DAY_PARTS = (("morning", "Morgen", range(6, 10)), ("midday", "Mittag", range(10, 14)),
              ("afternoon", "Nachmittag", range(14, 18)), ("evening", "Abend", range(18, 22)))
 ROUGH_STEP = 0.1
+
+WET_FROM = 0.5  # "wahrscheinlich nass" and higher: the track counts as wet (forecast log, wet span)
 
 LEVELS = [  # (from probability, key, label)
     (0.8, "high", "sehr wahrscheinlich nass"),
@@ -271,6 +273,17 @@ def day_max(hours: list[Hour], day, tz: ZoneInfo) -> Hour | None:
     return max(cands, key=lambda h: h.p, default=None)
 
 
+def wet_span(hours: list[Hour], day, tz: ZoneInfo) -> tuple[Hour, Hour] | None:
+    """First and last hour of a local date (DAY_HOURS) with p >= WET_FROM, or None.
+
+    Water becomes visible some time after the first such hour (13.12.2026: about 1 hour, first on
+    the forest side), so the first hour is "from about", not "wet already"."""
+    wet = sorted((h for h in hours if h.p is not None and h.p >= WET_FROM
+                  and (local := h.ts.replace(tzinfo=timezone.utc).astimezone(tz)).date() == day
+                  and local.hour in DAY_HOURS), key=lambda h: h.ts)
+    return (wet[0], wet[-1]) if wet else None
+
+
 def day_parts(hours: list[Hour], day, tz: ZoneInfo) -> dict | None:
     """Day after tomorrow: highest probability per part of the day (6-22 Uhr, rounded)."""
     by_hour = {local.hour: h for h in hours if h.p is not None
@@ -294,12 +307,16 @@ def summary(a: Assessment, tz: ZoneInfo) -> dict:
     def local(ts: datetime) -> str:
         return ts.replace(tzinfo=timezone.utc).astimezone(tz).isoformat(timespec="minutes")
 
-    def block(h: Hour | None, label_day: str) -> dict | None:
+    def block(h: Hour | None, label_day: str, span_hours: list[Hour] | None = None) -> dict | None:
         if h is None:
             return None
         key, label = level(h.p)
-        return {"day": label_day, "probability": round(h.p, 3), "level": key, "label": label,
-                "peak": local(h.ts), "measured": h.measured}
+        out = {"day": label_day, "probability": round(h.p, 3), "level": key, "label": label,
+               "peak": local(h.ts), "measured": h.measured}
+        span = wet_span(span_hours or [], date.fromisoformat(label_day), tz)
+        out["wet_from"] = local(span[0].ts) if span else None
+        out["wet_until"] = local(span[1].ts) if span else None  # start of the last such hour
+        return out
 
     today = a.now.replace(tzinfo=timezone.utc).astimezone(tz).date()
     out = {"available": a.available, "reason": a.reason or None, "model": MODEL_STAND,
@@ -316,13 +333,13 @@ def summary(a: Assessment, tz: ZoneInfo) -> dict:
     }
     future = [h for h in a.hours if h.ts > a.measured_at]
     # today: 6-22 Uhr, measured until now and forecast for the rest (only measured without forecast)
-    out["today"] = block(day_max(a.hours, today, tz), today.isoformat())
+    out["today"] = block(day_max(a.hours, today, tz), today.isoformat(), a.hours)
     if out["today"]:
         out["today"]["complete"] = a.forecast_ok
-    out["rest_of_today"] = block(day_max([h for h in a.hours if h.ts >= a.measured_at], today, tz),
-                                 today.isoformat())
+    rest = [h for h in a.hours if h.ts >= a.measured_at]
+    out["rest_of_today"] = block(day_max(rest, today, tz), today.isoformat(), rest)
     out["tomorrow"] = block(day_max(future, today + timedelta(days=1), tz),
-                            (today + timedelta(days=1)).isoformat()) if a.forecast_ok else None
+                            (today + timedelta(days=1)).isoformat(), future) if a.forecast_ok else None
     out["day_after"] = day_parts(future, today + timedelta(days=2), tz) if a.forecast_ok else None
     last_day = today + timedelta(days=2)  # nothing beyond the day after tomorrow
     out["hours"] = [{"hour": local(h.ts), "probability": round(h.p, 3), "measured": h.measured,

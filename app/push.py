@@ -219,11 +219,12 @@ def track_status(s: dict) -> dict | None:
     now, today = s["now"], s.get("rest_of_today")
     if today and today["probability"] > now["probability"]:
         p, when, measured = today["probability"], today["peak"], today["measured"]
+        wet_from = today.get("wet_from")
     else:
-        p, when, measured = now["probability"], now["hour"], True
+        p, when, measured, wet_from = now["probability"], now["hour"], True, None
     key, label = warn.level(p)
     return {"level": key, "label": label, "probability": p, "peak": when, "measured": measured,
-            "now": now}
+            "wet_from": wet_from, "now": now}
 
 
 def message_for(status: dict) -> dict:
@@ -234,6 +235,8 @@ def message_for(status: dict) -> dict:
         body = f"Jetzt {round(now['probability'] * 100)} %"
     else:
         body = f"Höchster Wert heute gegen {status['peak'][11:16]} Uhr (Vorhersage), jetzt {round(now['probability'] * 100)} %"
+        if status.get("wet_from") and status["wet_from"] > now["hour"]:
+            body = f"Wahrscheinlich nass ab ca. {int(status['wet_from'][11:13])} Uhr. " + body
     hall = now["hall"]
     temp = f"{hall['temperature']:.1f}".replace(".", ",").replace("-", "−")
     body += f". Halle {temp} °C, {hall['humidity']:.0f} % Luftfeuchte."

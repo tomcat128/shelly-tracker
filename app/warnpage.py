@@ -327,6 +327,15 @@ def _clock(iso: str) -> str:
     return iso[11:16] + " Uhr"
 
 
+def _wet_span(d: dict) -> str:
+    """'wahrscheinlich nass ab ca. 18 Uhr (bis 22 Uhr)' for a day block with a wet span, else ''."""
+    if not d.get("wet_from"):
+        return ""
+    start, end = int(d["wet_from"][11:13]), int(d["wet_until"][11:13]) + 1
+    return (f'<p class="small"><b>wahrscheinlich nass ab ca. {start} Uhr</b> (bis {end} Uhr)</p>'
+            '<p class="small muted">sichtbar meist etwas später, zuerst an der Südseite (Waldseite)</p>')
+
+
 WEEKDAYS = ["Mo", "Di", "Mi", "Do", "Fr", "Sa", "So"]
 SHORT_LABELS = {"low": "trocken", "possible": "möglich", "likely": "wahrscheinlich", "high": "sehr wahrscheinlich"}
 
@@ -380,7 +389,7 @@ def _today_card(s: dict, day: dict) -> str:
     <h2>Heute <span class="muted">{day['label']} · {DAY_SPAN}</span></h2>
     <div class="pct">{_pct(top['probability'])}</div>
     <span class="badge">{escape(top['label'])}</span>
-    <p class="small">höchster Wert gegen {_clock(top['peak'])} ({source})</p>
+    {_wet_span(top)}<p class="small">höchster Wert gegen {_clock(top['peak'])} ({source})</p>
     <p class="small muted">{note}</p>
     <span class="more">Datenbasis ›</span>
   </section>"""
@@ -395,7 +404,7 @@ def _tomorrow_card(s: dict, day: dict) -> str:
     <h2>Morgen <span class="muted">{day['label']} · {DAY_SPAN}</span></h2>
     <div class="pct">{_pct(d['probability'])}</div>
     <span class="badge">{escape(d['label'])}</span>
-    <p class="small">höchster Wert gegen {_clock(d['peak'])} (Vorhersage)</p>
+    {_wet_span(d)}<p class="small">höchster Wert gegen {_clock(d['peak'])} (Vorhersage)</p>
     <span class="more">Datenbasis ›</span>
   </section>"""
 

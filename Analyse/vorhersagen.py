@@ -64,8 +64,9 @@ def details(block: dict) -> str:
         if isinstance(parts, list):
             parts = {p["part"]: p["probability"] for p in parts}
         return " · ".join(f"{PART_SHORT.get(k, k)} {round(v * 100)} %" for k, v in parts.items())
-    peak = block.get("peak")
-    return f"Spitze {peak[11:16]} Uhr" if peak else ""
+    peak, wet_from = block.get("peak"), block.get("wet_from")
+    text = f"Spitze {peak[11:16]} Uhr" if peak else ""
+    return f"ab {int(wet_from[11:13])} Uhr, {text}" if wet_from and text else text
 
 
 def row(made_at: datetime, lead: int, day: str, p: float, lvl: str, detail: str, model: str, source: str) -> dict:

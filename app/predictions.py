@@ -26,7 +26,7 @@ log = logging.getLogger(__name__)
 RECORD_HOUR = 18  # local time: forecasts are stored once per day from this hour on
 CHECK_EVERY = 600  # s
 FIRST_CHECK_DELAY = 180  # s after start
-WET_FROM = 0.5
+WET_FROM = warn.WET_FROM
 LEADS = ((1, "tomorrow"), (2, "day_after"))
 
 
@@ -55,6 +55,10 @@ def record(session_factory: sessionmaker, settings, tz: ZoneInfo, forecast, now:
                 detail["parts"] = {p["part"]: p["probability"] for p in block["parts"]}
             else:
                 detail["peak"] = block["peak"]
+                detail["wet_from"] = block.get("wet_from")
+            # hourly course (local hour -> probability), so the timing can be checked later
+            detail["hours"] = {h["hour"][11:13]: round(h["probability"], 2) for h in s.get("hours", [])
+                               if h["hour"][:10] == block["day"] and int(h["hour"][11:13]) in warn.DAY_HOURS}
             session.add(Prediction(made_day=made_day, target_day=block["day"], lead=lead, made_at=now,
                                    probability=block["probability"], level=block["level"],
                                    model=warn.MODEL_STAND, detail=json.dumps(detail, separators=(",", ":"))))

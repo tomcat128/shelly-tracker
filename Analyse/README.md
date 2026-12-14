@@ -413,6 +413,10 @@ Seite zum Zeitpunkt der Meldung angezeigt hat.
     gemessenen (5,4 statt 4,4 °C). Die Angabe „nachmittags 80 %“ zwei Tage vorher ist der höchste
     Wert zwischen 14 und 18 Uhr, gerundet, und bedeutet nicht „den ganzen Nachmittag“; welche Stunde
     es war, ist nicht gespeichert und mit den Vorlauf-Daten von Open-Meteo nicht nachzurechnen.
+  - **Folge (14.12.):** Die Karten heute und morgen nennen jetzt den Zeitraum ab 50 %
+    („wahrscheinlich nass ab ca. 18 Uhr“) mit dem Hinweis, dass das Wasser meist etwas später und
+    zuerst an der Südseite sichtbar wird. Die Push-Meldung nennt die Uhrzeit ebenfalls. Der Server
+    speichert den Stundenverlauf jeder Vorhersage.
 - `kalibrierung.py` wertet nur abgeschlossene Tage aus. Der 11.12. geht also ab dem 12.12. in die
   Prüfung ein. Die Meldung gilt für den Vormittag. Wird die Bahn später doch nass, den Eintrag in
   `beobachtungen.csv` ändern.
@@ -432,7 +436,9 @@ Seite zum Zeitpunkt der Meldung angezeigt hat.
 Ob das Warnsystem taugt, zeigt sich an Vorhersagen, die vorher gemacht wurden. Die Prüfung im
 Nachhinein an Messwerten reicht dafür nicht. Der Server speichert deshalb jeden Abend ab 18 Uhr die
 Vorhersage für morgen und übermorgen. Für übermorgen ist das die Tagesspitze der groben Werte je
-Tageszeit.
+Tageszeit. Seit dem 14.12.2026 speichert der Server zusätzlich den Stundenverlauf 6–22 Uhr und die
+erste Stunde ab 50 % („ab … Uhr“ in der Spalte `details`), damit sich auch die Uhrzeit prüfen lässt
+(Anlass: 13.12., siehe oben).
 
 ```bash
 .venv/bin/python Analyse/vorhersagen.py            # vom Server übernehmen und auswerten
