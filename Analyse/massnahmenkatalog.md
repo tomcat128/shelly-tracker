@@ -398,7 +398,24 @@ Fundament.
     eine **schwere Schürze (20–30 cm), die außen auf dem Boden aufliegt**: Der Winddruck von außen
     drückt sie an, statt sie anzuheben. Auf Kies mit einem Beschwerungsrohr im Saum, oder auf
     einem schmalen glatten Streifen (Beton, Pflaster) unter der Vorhanglinie.
-  - **Stöße:** mindestens 20–30 cm überlappen und mit Klett oder senkrechtem Spanngurt schließen.
+  - **Stöße: seitliche Schürze (Überlappungslasche), Frage vom 14.12.2026.** Jede Bahn bekommt an
+    einer Seite eine angeschweißte Lasche von 20–30 cm über die ganze Höhe, die über die
+    Nachbarbahn greift. Das ist bei Hallenvorhängen üblich und kostet wenig extra (Teil der
+    10–15 % für Säume und Überlappungen). Damit sie dicht hält:
+    - **Lasche außen, auf der Windseite.** Der Winddruck von Süden presst sie dann auf die
+      Nachbarbahn, wie die Bodenschürze auf den Boden. Innen würde der Wind sie abheben.
+    - **Verschluss:** durchgehender Klettstreifen (schnell zu öffnen, auch mit kalten Händen;
+      Nachteil: verschmutzt und hält nach Jahren schlechter) oder Reißverschluss (dichter, aber
+      klemmt bei Schmutz und Eis und ist über 4 m unter Spannung schwer zu schließen). Empfehlung:
+      Klett, dazu 3–4 Schnallen oder Spanngurte, die die Kraft bei Böen aufnehmen, damit der Klett
+      nicht aufreißt. Ein senkrechter Spanngurt vom Träger zum Anker am Stoß hält die Überlappung
+      zusätzlich an.
+    - Die Lasche reicht unten in die Bodenschürze hinein, oben bis unter die Blende am Träger; an
+      diesen Ecken zieht es sonst am meisten.
+    - Die beiden äußeren Bahnen bekommen an der Stütze eine Lasche mit Klettleiste oder eine
+      Kederschiene an der Stütze.
+    - Im Sommer öffnet man den Klett, die Bahnen lassen sich wie bisher zur Seite schieben; die
+      Lasche liegt im Paket mit. Ein Stoß lässt sich auch als zusätzlicher Durchgang öffnen.
   - **Seiten:** an den Stützen eine Kederschiene oder Klettleiste, keine lose Kante.
   - **Oberkante:** Eine Blende über der Laufschiene schließt den Spalt zwischen Träger und Plane.
   - **Prüfen:** Beim Provisorium diesen Winter an einem windigen Tag mit Räucherstäbchen oder
