@@ -360,9 +360,11 @@ def build_pdf() -> None:
         f"({num(WIDTH)} m). Darüber das Giebeldreieck fest mit Polycarbonat ({num(TRI_AREA, 1)} m²), darunter "
         f"{FIELDS} Vorhänge ({num(CURTAIN_AREA, 1)} m²) mit Sichtstreifen und 2 Türen. <b>Im Winter zu, im "
         "Sommer offen.</b>",
-        "<b>Tragwerk:</b> Der Träger wird von oben gehalten (Hänger zum Giebelrahmen, Streben zum ersten "
-        "Binder). In der Öffnung steht nichts, und es ist günstiger als Pfosten.",
-        "<b>Kosten:</b> grob <b>33.000–59.000 €</b>, mit 10 % Reserve ca. 36.000–65.000 €. Richtwerte ohne "
+        "<b>Tragwerk, fünf Varianten:</b> Am günstigsten wird der Träger von oben gehalten (B: Hänger zum "
+        "Giebelrahmen, Streben zum ersten Binder), in der Öffnung steht nichts. Fast gleich teuer und robuster "
+        "sind zwei feste Pfosten, die die Öffnung dritteln (C). Zwischen B und C entscheidet der Statiker.",
+        "<b>Kosten:</b> grob <b>33.000–59.000 €</b> (B) bzw. 35.000–65.000 € (C), mit 10 % Reserve etwas "
+        "mehr. Richtwerte ohne "
         "Angebot. Eine Verglasung kostet das Zwei- bis Dreifache, eine Mauer etwa das Anderthalbfache.",
         "<b>Vor der Entscheidung:</b> Beschluss im Verein, Pachtvertrag prüfen, Förderantrag <b>vor</b> der "
         "Auftragsvergabe, Anfrage beim Baurechtsamt, Statiker. Diesen Winter mit einem Provisorium und einem "
@@ -514,39 +516,88 @@ def build_pdf() -> None:
     s.append(PageBreak())
 
     # ---- Seite 6: Tragwerk
-    s += [Paragraph("Tragwerk: von oben halten oder von unten stützen?", h2), Paragraph(
+    s += [Paragraph("Tragwerk: fünf Varianten", h2), Paragraph(
         "Der Querträger braucht Halt für sein Gewicht und vor allem gegen den Wind. Das geht von oben "
-        "(Hänger und Streben in das vorhandene Stahltragwerk) oder von unten (Pfosten im Boden). Verglichen "
-        "ist nur der Stahlbau.", base)]
+        "(Hänger und Streben in das vorhandene Stahltragwerk), von unten (Pfosten im Boden) oder mit einem "
+        "schweren Träger, der die ganze Breite frei überspannt. Verglichen ist der Stahlbau; in der letzten "
+        "Zeile alles zusammen (Statik, Platten, Vorhänge, Montage, Anker, wie auf der Kostenseite).", base)]
     s.append(table([
-        ["", "von oben: Hänger und Streben", "von unten: Pfosten fest", "von unten: Steckpfosten"],
-        ["Was trägt", "Giebelrahmen und 1. Binder (vorhanden)", "5 Pfosten mit eingespanntem Fundament",
-         "im Winter die Pfosten, im Sommer der Träger allein"],
-        ["Querträger", "leicht, 4,26 m zwischen den Hängern", "leicht", f"schwer, {num(WIDTH)} m frei gespannt"],
-        ["Öffnung", "frei", "5 Pfosten stehen immer", "im Sommer frei"],
-        ["Erdarbeiten", "nur die Anker der Vorhänge", "5 Fundamente ca. 1 × 1 × 1 m", "5 Bodenhülsen"],
+        ["", "B: von oben, Hänger und Streben", "C: 2 Pfosten fest, Drittel",
+         "D: 5 Pfosten fest", "A: 5 Steckpfosten", "E: frei gespannt, nur Anker"],
+        ["Was trägt", "Giebelrahmen und 1. Binder (vorhanden)", "2 Pfosten bis zum Binder, Fundament",
+         "5 Pfosten, eingespannt", "im Winter die Pfosten, im Sommer der Träger allein",
+         "der Träger allein, Anker unten"],
+        ["Querträger", "leicht, 4,26 m Felder", f"mittel, {num(WIDTH / 3)} m Felder", "leicht, 4,26 m Felder",
+         f"schwer, {num(WIDTH)} m frei", f"schwer, {num(WIDTH)} m frei"],
+        ["Öffnung", "frei", "2 Pfosten stehen immer", "5 Pfosten stehen immer", "im Sommer frei", "frei"],
+        ["Erdarbeiten", "nur Anker der Vorhänge", "2 Fundamente ca. 1,2–1,5 m", "5 Fundamente ca. 1 × 1 × 1 m",
+         "5 Bodenhülsen", "7 Anker"],
+        ["Dicht an den Stößen", "5 freie Stöße", "0–3 freie Stöße, Rest an Pfosten", "an Pfosten",
+         "im Winter an Pfosten", "5 freie Stöße"],
         ["Risiko", "Reserven von Giebelrahmen und 1. Binder", "weicher Untergrund, Drainage",
-         "jedes Jahr ein- und ausbauen"],
-        ["Stahlbau", "<b>9.000–19.000 €</b>", "13.000–22.000 €", "15.000–33.000 €"],
-    ], [24, 49, 49, 48]))
-    s += [Spacer(1, 6), img(IMG / "11-tragwerk.png"), Paragraph(
-        "Schnitt durch die Hallenmitte, Blick von Westen, vereinfacht. Links von oben gehalten, rechts von "
-        "unten gestützt.", cap)]
+         "weicher Untergrund, Drainage", "jedes Jahr ein- und ausbauen", "großer, teurer Träger"],
+        ["Stahlbau", "<b>9.000–19.000 €</b>", "<b>11.000–25.000 €</b>", "13.000–22.000 €", "15.000–33.000 €",
+         "13.000–30.000 €"],
+        ["Zusammen", "<b>33.000–59.000 €</b>", "<b>35.000–65.000 €</b>", "37.000–62.000 €", "39.000–73.000 €",
+         "37.000–70.000 €"],
+    ], [20, 30, 30, 30, 30, 30], bold_rows=()))
+    s += [Spacer(1, 6), img(IMG / "11-tragwerk.png", 118), Paragraph(
+        "Schnitt durch die Hallenmitte, Blick von Westen, vereinfacht. Links von oben gehalten (B), rechts von "
+        "unten gestützt (C, D).", cap)]
     s += bullets([
-        "<b>Empfehlung: von oben.</b> Am günstigsten, nichts steht in der Öffnung, und es braucht keine "
-        "Fundamente im früheren Sumpfboden. Der Giebelrahmen trägt als letzter Rahmen nur ein halbes Dachfeld "
-        "(2,5 m statt 5 m); ist er gleich gebaut wie die anderen Binder, hat er wahrscheinlich Reserven. Das "
-        "muss der Statiker bestätigen.",
-        "<b>Ersatz: Pfosten fest.</b> Falls Giebelrahmen oder Binder die Lasten nicht aufnehmen, tragen 5 "
-        "eingespannte Pfosten alles direkt in den Boden. Fundamente in Eigenleistung sparen etwa "
-        "3.000–6.000 €.",
-        "<b>Steckpfosten lohnen sich nicht:</b> Im Sommer, wenn sie draußen sind, muss der Träger trotzdem die "
-        "ganze Breite frei überspannen.",
+        "<b>B, von oben:</b> am günstigsten, nichts steht in der Öffnung, keine Fundamente. Der Giebelrahmen "
+        "trägt nur ein halbes Dachfeld und hat wahrscheinlich Reserven; das muss der Statiker bestätigen.",
+        "<b>C, zwei Pfosten in den Dritteln:</b> etwa gleich teuer, hängt aber nicht an den Reserven des alten "
+        "Tragwerks, und die Vorhänge schließen an festen Kanten. Dafür stehen 2 Pfosten in der Öffnung "
+        "(nächste Seite).",
+        "<b>D, fünf Pfosten:</b> Ersatz, falls weder B noch C geht; 5 Fundamente und 5 Pfosten in der Öffnung.",
+        "<b>A und E lohnen sich nicht:</b> Bei Steckpfosten muss der Träger im Sommer, wenn sie draußen sind, "
+        "trotzdem die ganze Breite frei überspannen, wie bei E. Beide brauchen einen schweren Träger.",
+        "<b>Empfehlung:</b> B und C vom Statiker vergleichen lassen. Hat der Giebelrahmen Reserven und sollen "
+        "keine Pfosten in der Öffnung stehen: B. Sonst C.",
     ])
     s.append(PageBreak())
 
-    # ---- Seite 7: Kosten
-    s += [Paragraph("Kosten", h2), Paragraph(
+    # ---- Seite 7: Variante C
+    s += [Paragraph("Variante C: zwei feste Pfosten in den Dritteln", h2), Paragraph(
+        f"Idee aus dem Vorstand (14.12.2026). Querträger auf {num(EAVE)} m wie in B. Darunter teilen zwei feste "
+        f"Pfosten die Öffnung in drei Felder zu je {num(WIDTH / 3)} m. Die Pfosten gehen weiter bis zum Binder "
+        f"({num(rafter(WIDTH / 3))} m hoch) und teilen auch das Giebeldreieck.", base)]
+    s += [Spacer(1, 2), img(IMG / "13-variante-drittel.png"), Paragraph(
+        "Ansicht von Süden, maßstäblich. Pfosten bei 8,53 m und 17,05 m von der linken Stütze.", cap)]
+    s += bullets([
+        "<b>Oben so wenig neue Teile wie möglich:</b> die beiden verlängerten Pfosten, ein Hänger am First "
+        "(3,70 m) und ein Riegel im Mittelfeld auf etwa 5,85 m, weil die Sprossen dort sonst bis 3,70 m frei "
+        "spannen müssten. In den seitlichen Dreiecken (höchstens 2,47 m hoch) reichen voraussichtlich die "
+        "Alu-Sprossen des Plattensystems; Herstellerangabe prüfen.",
+        f"<b>Querträger:</b> spannt {num(WIDTH / 3)} m von Pfosten zu Pfosten; grob ein mittleres Profil (etwa "
+        "HEA 180–200 oder Rechteckrohr 200 × 100).",
+        "<b>Pfosten unten eingespannt:</b> Der Wind geht ganz in den Boden, der alte Giebelrahmen wird kaum "
+        "belastet, ein Windverband entfällt. Dafür kräftige Pfosten (etwa HEB 200–240) und Fundamente von etwa "
+        "1,2–1,5 m Kantenlänge, im weichen Boden eher größer. <b>Oder oben am Binder gehalten</b> (je eine "
+        "Strebe zum 1. Binder): kleinere Pfosten und Fundamente, aber der Giebelrahmen trägt mit wie in B.",
+        "<b>Stahlbau:</b> ca. 1,6–2,6 t, mit 2 Fundamenten (je 1.500–3.000 €, Eigenleistung möglich) "
+        "11.000–25.000 €. Polycarbonat, Vorhänge und Montage wie in B.",
+        "<b>Nachteile:</b> Die Pfosten stehen auch im Sommer in der Öffnung (hinter der Bande, nicht auf der "
+        "Bahn). Vorher klären, ob sie den Durchgang zum Kiesplatz oder die Hütte stören und wo die Drainage "
+        "liegt.",
+    ])
+    s += [Paragraph("Aufteilung der Vorhänge", h3)]
+    s.append(table([
+        ["", "Bahnen", "Größe je Bahn", "freie Stöße", "Bemerkung"],
+        ["B: 6 Bahnen", "6", f"{num(WIDTH / 6)} × {num(EAVE)} m, 17 m², 15–20 kg", "5",
+         "leicht zu ziehen und einzeln zu tauschen"],
+        ["B: 2 Hälften", "6, im Winter je 3 verbunden", "wie oben", "1 (in der Mitte)",
+         "täglich nur der Mittelstoß; am Mittelstoß sitzen Hänger und Anker"],
+        ["C: 1 Bahn je Feld", "3", f"{num(WIDTH / 3)} × {num(EAVE)} m, 34 m², 25–35 kg", "0",
+         "alle Ränder an Pfosten oder Stützen, am dichtesten"],
+        ["C: 2 Bahnen je Feld", "6", f"{num(WIDTH / 6)} × {num(EAVE)} m, 17 m²", "3",
+         "leichter, ein Stoß je Feld"],
+    ], [32, 30, 42, 20, 46]))
+    s.append(PageBreak())
+
+    # ---- Seite 8: Kosten
+    s += [Paragraph("Kosten (Variante B)", h2), Paragraph(
         "Richtwerte ohne Angebot, brutto. Gerechnet mit Einheitspreisen: Stahl 5–8 €/kg (gefertigt, verzinkt, "
         "montiert), Polycarbonat 100–190 €/m² (montiert, mit Unterkonstruktion), Vorhänge 130–180 €/m² "
         "(abgeleitet vom kleinen Vorhang an der Westseite, ca. 2.400 €, plus 10–15 % für 6 Bahnen).", base)]
@@ -575,17 +626,19 @@ def build_pdf() -> None:
         "und Montage "
         "15.500–23.500 €, Statik und Anker 3.000–5.800 €. Sparen lässt sich mit Eigenleistung (Anker, "
         "Aufmaß) und mit Zuschüssen der Sportförderung. Zum Vergleich: vor dem Aufmaß (kleineres Dreieck, "
-        "ohne Türen) lag die Schätzung bei 28.000–50.000 €.", small)]
+        "ohne Türen) lag die Schätzung bei 28.000–50.000 €. Die anderen Varianten unterscheiden sich nur im "
+        "Stahlbau (Pos. 2) und bei den Ankern; Summen siehe Seite 6: C 35.000–65.000 €, D 37.000–62.000 €, "
+        "A 39.000–73.000 €, E 37.000–70.000 €.", small)]
     s.append(PageBreak())
 
-    # ---- Seite 8: Warum Vorhänge statt Glas oder Mauer?
+    # ---- Seite 9: Warum Vorhänge statt Glas oder Mauer?
     s += [Paragraph("Warum Vorhänge und nicht Glas oder eine Mauer?", h2), Paragraph(
         "Verglichen ist die ganze Öffnung (rund 150 m²). Glas und Mauer sind grob gerechnet, ohne Angebot.",
         base)]
     s.append(table([
         ["", "Polycarbonat oben, Vorhänge unten (Vorschlag)", "Glas, fest", "Glas-Faltwand (zu öffnen)",
          "Mauer unten, Polycarbonat oben"],
-        ["Kosten", "<b>33.000–59.000 €</b>", "80.000–150.000 €", "100.000–205.000 €", "50.000–95.000 €"],
+        ["Kosten", "<b>33.000–65.000 €</b> (B, C)", "80.000–150.000 €", "100.000–205.000 €", "50.000–95.000 €"],
         ["Im Sommer offen", "ja, Vorhänge zur Seite", "nein", "ja", "nein"],
         ["Gegen Wind und Nässe", "gut (Stöße, Unterkante)", "sehr gut", "sehr gut", "sehr gut"],
         ["Licht und Sonne", "gut (Dreieck, Sichtstreifen)", "sehr gut", "sehr gut", "unten dunkel"],
@@ -620,7 +673,7 @@ def build_pdf() -> None:
     ])
     s.append(PageBreak())
 
-    # ---- Seite 9: Ablauf
+    # ---- Seite 10: Ablauf
     s += [Paragraph("Ablauf und Zuständigkeiten", h2)]
     s.append(table([
         ["Schritt", "Wer", "Was"],
@@ -632,8 +685,8 @@ def build_pdf() -> None:
         ["3", "Sportförderung (Sportbund, Stadt Konstanz)", "Zuschuss beantragen, <b>vor</b> der Auftragsvergabe; "
          "sonst entfällt die Förderung meist."],
         ["4", "Baurechtsamt Konstanz", "Ist der Umbau genehmigungspflichtig? Brandschutz, Rettungswege."],
-        ["5", "Tragwerksplaner (Statiker)", "Querträger, Hänger, Streben, Anker; Reserven von Giebelrahmen und "
-         "1. Binder prüfen; Ersatzlösung mit festen Pfosten."],
+        ["5", "Tragwerksplaner (Statiker)", "Varianten B (von oben) und C (2 Pfosten in den Dritteln) "
+         "vergleichen; Reserven von Giebelrahmen und 1. Binder prüfen; Pfosten, Fundamente, Anker."],
         ["6", "Angebote (je 2–3)", "Stahlbau/Schlosserei; Lichtplatten (Metallbau oder Dachdecker); Planen und "
          "Vorhänge (zuerst die Firma des kleinen Vorhangs; Laschen außen und Bodenschürze mitbestellen); Tiefbau oder Eigenleistung für die Anker."],
         ["7", "Gebäudeversicherung", "Sturm- und Schneelast der neuen Teile, Deckung."],

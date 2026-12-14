@@ -266,6 +266,21 @@ Skizze: [bilder/13-variante-drittel.png](bilder/13-variante-drittel.png) (maßst
 - **Offen:** Wo genau stehen die Bande und die Hütte zur Vorhanglinie, und stören die Pfosten bei
   8,53 m und 17,05 m (von der linken Stütze) dort? Wo liegt die Drainage?
 
+*Alle Varianten im Überblick (Stand 14.12.2026, wie im PDF-Bericht)*
+
+| Variante | Tragwerk | In der Öffnung | Stahlbau | Zusammen |
+|---|---|---|---|---|
+| **B** | von oben: Hänger und Windverband | nichts | 9.000–19.000 € | **33.000–59.000 €** |
+| **C** | 2 feste Pfosten in den Dritteln, bis zum Binder | 2 Pfosten | 11.000–25.000 € | **35.000–65.000 €** |
+| D | 5 feste Pfosten | 5 Pfosten | 13.000–22.000 € | 37.000–62.000 € |
+| A | 5 Steckpfosten, Träger frei gespannt | im Sommer nichts | 15.000–33.000 € | 39.000–73.000 € |
+| E | Träger frei gespannt, nur Bodenanker | nichts | 13.000–30.000 € | 37.000–70.000 € |
+
+Empfehlung: B und C vom Statiker vergleichen lassen. Hat der Giebelrahmen Reserven und sollen keine
+Pfosten in der Öffnung stehen, B; sonst C. A und E brauchen einen schweren Träger und lohnen sich
+nicht. Aufteilung der Vorhänge: bei B 6 Bahnen, im Winter evtl. je 3 zu zwei Hälften verbunden
+(1 Stoß zum Öffnen); bei C 1 Bahn je Feld (kein freier Stoß) oder 2 je Feld (3 Stöße).
+
 - **Vorteile:** Das Dreieck bleibt hell und ist dauerhaft dicht. Der Träger ist eine gerade,
   tragfähige Kante für die Laufschiene; die Vorhänge müssen nur das Rechteck darunter schließen.
   Sechs Bahnen à 17 m² sind leicht zu handhaben.
@@ -297,7 +312,7 @@ Skizze: [bilder/13-variante-drittel.png](bilder/13-variante-drittel.png) (maßst
     Spannschlössern grob **1.000–1.800 €** plus Gerätemiete.
 - **Von oben oder von unten halten?** Drei Möglichkeiten, nur der Stahlbau verglichen:
 
-  | | von oben: Hänger und Streben (B) | von unten: Pfosten fest | von unten: Steckpfosten (A) |
+  | | von oben: Hänger und Streben (B) | von unten: 5 Pfosten fest (D) | von unten: Steckpfosten (A) |
   |---|---|---|---|
   | Was trägt | Giebelrahmen und 1. Binder (vorhanden) | 5 Pfosten mit eingespanntem Fundament | im Winter die Pfosten, im Sommer der Träger allein |
   | Querträger | leicht, 4,26 m Felder | leicht | schwer, 25,58 m frei gespannt |
@@ -310,7 +325,7 @@ Skizze: [bilder/13-variante-drittel.png](bilder/13-variante-drittel.png) (maßst
     Sumpfboden. Der Giebelrahmen trägt als Endrahmen nur das halbe Dachfeld (2,5 m statt 5 m);
     ist er gleich gebaut wie die anderen Binder, hat er wahrscheinlich Reserven. Das muss der
     Statiker bestätigen.
-  - **Ersatz: Pfosten fest.** Falls Giebelrahmen oder Binder die Lasten nicht aufnehmen: Dann
+  - **Ersatz: 5 Pfosten fest (Variante D).** Falls Giebelrahmen oder Binder die Lasten nicht aufnehmen: Dann
     tragen 5 eingespannte Pfosten (etwa HEB 160, 4 m) alles direkt in den Boden, unabhängig vom
     vorhandenen Tragwerk. Fundamente in Eigenleistung sparen etwa 3.000–6.000 €.
   - **Steckpfosten** lohnen sich nicht: Im Sommer muss der Träger trotzdem frei spannen.
@@ -344,7 +359,7 @@ Skizze: [bilder/13-variante-drittel.png](bilder/13-variante-drittel.png) (maßst
     33.000–59.000 € (siehe Kostenaufstellung). Der Träger muss nie frei über 25,58 m spannen und
     kann leicht bleiben. Damit ist diese Variante günstiger als die mit Steckpfosten, und es gibt
     nichts ein- und auszubauen.
-- **Ohne Pfosten, nur Bodenanker alle 4,26 m:** Je ein Anker an jedem Stoß der Bahnen (7 Stück).
+- **Ohne Pfosten, nur Bodenanker alle 4,26 m (Variante E):** Je ein Anker an jedem Stoß der Bahnen (7 Stück).
   - Der Winddruck auf die Vorhänge geht dann je etwa zur Hälfte in den Querträger und in die
     Anker. Bei Sturm sind das auf 102 m² grob 30–60 kN, also einige Tonnen; jeder Anker muss
     einige Hundert Kilogramm halten (Schwerlastanker oder kleines Fundament).
