@@ -379,21 +379,22 @@ Seite zum Zeitpunkt der Meldung angezeigt hat.
 | Tag | Meldung | Warnsystem | Hallenwerte zur Meldung | passt? |
 |---|---|---|---|---|
 | Fr, 11.12. | 12 Uhr trocken, befahrbar | 10 %, „voraussichtlich trocken“ | 5,5 °C, 89 %, Taupunkt 1,2 K unter Boden (geschätzt) | ja |
-| So, 13.12. | 15:30 und 18 Uhr trocken; **19:15 Uhr zu 75 % feucht**, nur noch Nordseite, dann Training abgebrochen | 15 Uhr 3 %; aus Messwerten 17 Uhr 51 %, 18 Uhr 66 %, 19 Uhr 72 % | 18 Uhr: 5,3 °C, 93 %, Taupunkt 2,0 K über Boden | ja, nass (Wasser erst gut 2 h nach dem Anstieg sichtbar) |
+| So, 13.12. | 15:30 trocken; 18 Uhr gefahren, an der Südseite vermutlich schon leicht feucht; **19:15 Uhr zu 75 % feucht**, nur noch Nordseite, dann Training abgebrochen | 15 Uhr 3 %; aus Messwerten 17 Uhr 51 %, 18 Uhr 66 %, 19 Uhr 72 % | 18 Uhr: 5,3 °C, 93 %, Taupunkt 2,0 K über Boden | ja, nass (Südseite etwa 1 h nach dem Anstieg feucht) |
 
 - **11.12.:** Taupunkt unter der geschätzten Bodentemperatur, also kein Kondenswasser. Die
   Luftfeuchte von 89 % allein reicht nicht. Der Tag nach dem nassen 10.12. war damit trocken.
-- **13.12.: kein Fehlalarm, das Wasser kam später.** Um 18 Uhr war die Bahn noch trocken, um
-  19:15 Uhr zu etwa 75 % feucht; trainieren ging nur noch an der Nordseite, danach wurde
+- **13.12.: kein Fehlalarm.** Um 18 Uhr ließ sich noch fahren, an der Südseite (Waldseite) war
+  die Bahn aber vermutlich schon leicht feucht. Um 19:15 Uhr war sie zu etwa 75 % feucht; trainieren ging nur noch an der Nordseite, danach wurde
   das Training abgebrochen. Der Taupunkt in der Halle
   (4,3 °C) lag ab etwa 17 Uhr rund 2 K über dem geschätzten Boden (2,3 °C), bei 93 % Luftfeuchte,
   der Anstieg begann gegen 16 Uhr. Das Modell lag um 17 Uhr bei 51 %, um 19 Uhr bei 72 %.
-  - **Verzögerung:** Zwischen „Taupunkt über Boden“ und sichtbar feuchter Bahn lagen hier gut
-    2 Stunden. Die Stundenwerte des Modells zeigen also, wann die Bedingungen da sind, nicht wann
+  - **Verzögerung:** Zwischen „Taupunkt über Boden“ (ab etwa 17 Uhr) und leicht feuchter Südseite
+    lag hier etwa 1 Stunde, bis zur großteils feuchten Bahn gut 2 Stunden. Die Stundenwerte des Modells zeigen also, wann die Bedingungen da sind, nicht wann
     die Bahn schon nass ist. Für die Tageswahrscheinlichkeit spielt das keine Rolle, für die Angabe
     „jetzt“ schon: Eine hohe Zahl heißt „wird bald nass“, nicht „ist schon nass“.
-  - **Zuerst nass ist nicht die Nordseite:** Die Nordseite blieb am längsten befahrbar. Am 25.10.
-    war morgens zuerst die Waldseite nass. Das passt dazu, dass feuchte Außenluft über die offene
+  - **Zuerst nass wird die Südseite (Waldseite), zuletzt die Nordseite:** Am 13.12. war die
+    Südseite um 18 Uhr vermutlich als Erstes feucht, die Nordseite blieb am längsten befahrbar.
+    Am 25.10. war morgens ebenfalls zuerst die Waldseite nass. Das passt dazu, dass feuchte Außenluft über die offene
     Waldseite hereinkommt und sich dort zuerst niederschlägt.
   - Die gespeicherten Vorhersagen (Vorabend 88 %, zwei Tage vorher 90 %, abends am höchsten) haben
     damit getroffen.

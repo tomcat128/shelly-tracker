@@ -70,9 +70,11 @@ First; gemessen am 12.12.2026).
 Training früh abgesagt oder umgeplant (Athletik, Off-Skate, Ausweichhalle). Das verhindert keine
 Nässe, aber Leerfahrten und Stürze. Ein kurzer **Wischtest** vor dem Training (Hand oder Tuch auf
 die Bahn an der Waldseite) bleibt Pflicht. Eine trockene Bahn zu Trainingsbeginn heißt aber nicht,
-dass sie trocken bleibt: Am 13.12. war sie um 18 Uhr trocken und um 19:15 Uhr zu 75 % feucht,
-das Training wurde abgebrochen. Das Wasser kam gut 2 Stunden, nachdem das Warnsystem die
-Bedingungen gemeldet hatte (17 Uhr 51 %, 19 Uhr 72 %). Steht das Warnsystem für den Abend auf
+dass sie trocken bleibt: Am 13.12. ließ sich um 18 Uhr noch fahren, an der Südseite (Waldseite) war
+die Bahn aber vermutlich schon leicht feucht; um 19:15 Uhr war sie zu 75 % feucht, das Training
+wurde abgebrochen. Die Südseite wurde etwa 1 Stunde, die ganze Bahn gut 2 Stunden nachdem das
+Warnsystem die Bedingungen gemeldet hatte (17 Uhr 51 %, 19 Uhr 72 %) feucht. Den Wischtest deshalb
+an der Südseite machen und im Training wiederholen. Steht das Warnsystem für den Abend auf
 „wahrscheinlich nass“, gilt das auch, wenn die Bahn bei Beginn noch trocken ist.
 
 **Vorhänge nach Taupunkt steuern.** Faustregel:
