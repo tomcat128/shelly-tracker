@@ -460,13 +460,12 @@ def _tendency_chart(hours: list[dict], items: list[dict]) -> str:
     for h in hours:
         day, clock = datetime.fromisoformat(h["hour"]).date(), int(h["hour"][11:13])
         key = warn.TENDENCY_LEVELS[0][1] if h["probability"] >= likely_from else warn.TENDENCY_LEVELS[-1][1]
-        first = day != last_day
+        new_day = last_day is not None and day != last_day  # dashed line between two days
         last_day = day
         tick = (f'<span class="tick">{WEEKDAYS[day.weekday()]} {day.day:02d}.{day.month:02d}.</span>'
                 if clock == 12 else "")
-        night = " night" if clock not in warn.DAY_HOURS else ""
         tip = f"{WEEKDAYS[day.weekday()]}, {day.day:02d}.{day.month:02d}. {clock} Uhr: {labels.get(day.isoformat(), '')}"
-        bars.append(f'<div class="bar lvl-{key} fc{night}{" midnight" if first else ""}" title="{escape(tip)}">'
+        bars.append(f'<div class="bar lvl-{key} fc{" newday" if new_day else ""}" title="{escape(tip)}">'
                     f'<span class="fill" style="height:{max(3, round(h["probability"] * 100))}%"></span>{tick}</div>')
     return f"""<section class="card tendency" aria-label="Tendenz im Verlauf">
     <h2>Tendenz im Verlauf <span class="muted">je Stunde, 0–24 Uhr</span></h2>
@@ -476,7 +475,7 @@ def _tendency_chart(hours: list[dict], items: list[dict]) -> str:
     <div class="legend"><span class="lvl-low">eher trocken möglich</span>
       <span class="lvl-likely">eher nass möglich</span>
       <span class="fc-note">dicke Linie = Grenze {round(likely_from * 100)} %</span>
-      <span class="fc-note">blass = Nacht, zählt nicht für den Tag ({DAY_SPAN})</span></div>
+      <span class="fc-note">senkrechte Linie = Tageswechsel</span></div>
     <p class="small muted">Je höher der Balken, desto knapper liegt der Taupunkt am Boden. Die Werte sind
       grob: Die Unsicherheit der Vorhersage ist eingerechnet.</p>
   </section>"""
@@ -734,7 +733,8 @@ PAGE = """<!doctype html>
   .bars.tbars {{ gap: 1px; }}
   .tbars .bar {{ min-width: 2px; }}
   .tbars .fill {{ border-radius: 2px 2px 0 0; }}
-  .tbars .bar.night .fill {{ opacity: .25; }}
+  .tbars .bar.newday::before {{ content: ""; position: absolute; left: -1px; top: 0; bottom: 0;
+           border-left: 1px dashed var(--muted); }}
   .bars.tbars {{ padding-left: 40px; }}
   .tbars .gridline {{ position: absolute; left: 40px; right: 0; border-top: 1px dashed var(--line);
            pointer-events: none; }}
