@@ -471,13 +471,14 @@ def _tendency_chart(hours: list[dict], items: list[dict]) -> str:
     return f"""<section class="card tendency" aria-label="Tendenz im Verlauf">
     <h2>Tendenz im Verlauf <span class="muted">je Stunde, 0–24 Uhr</span></h2>
     <div class="bars tbars" role="img" aria-label="Verlauf der Tendenz je Stunde für die drei Tage">{''.join(bars)}
-      <span class="threshold" aria-hidden="true"></span></div>
+      <span class="gridline g100" aria-hidden="true"><i>100 %</i></span>
+      <span class="gridline g50" aria-hidden="true"><i>{round(likely_from * 100)} %</i></span></div>
     <div class="legend"><span class="lvl-low">eher trocken möglich</span>
       <span class="lvl-likely">eher nass möglich</span>
-      <span class="fc-note">gestrichelte Linie = Grenze {round(likely_from * 100)} %</span>
+      <span class="fc-note">dicke Linie = Grenze {round(likely_from * 100)} %</span>
       <span class="fc-note">blass = Nacht, zählt nicht für den Tag ({DAY_SPAN})</span></div>
-    <p class="small muted">Je höher der Balken, desto knapper liegt der Taupunkt am Boden. Grob, nicht als
-      Prozentwert zu lesen.</p>
+    <p class="small muted">Je höher der Balken, desto knapper liegt der Taupunkt am Boden. Die Werte sind
+      grob: Die Unsicherheit der Vorhersage ist eingerechnet.</p>
   </section>"""
 
 
@@ -734,8 +735,13 @@ PAGE = """<!doctype html>
   .tbars .bar {{ min-width: 2px; }}
   .tbars .fill {{ border-radius: 2px 2px 0 0; }}
   .tbars .bar.night .fill {{ opacity: .25; }}
-  .tbars .threshold {{ position: absolute; left: 0; right: 0; bottom: calc(18px + (100% - 18px) / 2);
-           border-top: 2px dashed var(--muted); opacity: .6; pointer-events: none; }}
+  .bars.tbars {{ padding-left: 40px; }}
+  .tbars .gridline {{ position: absolute; left: 40px; right: 0; border-top: 1px dashed var(--line);
+           pointer-events: none; }}
+  .tbars .g100 {{ top: 0; }}
+  .tbars .g50 {{ bottom: calc(18px + (100% - 18px) / 2); border-top: 2px dashed var(--muted); opacity: .8; }}
+  .tbars .gridline i {{ position: absolute; right: 100%; margin-right: 6px; top: -8px; font-style: normal;
+           font-size: 11px; line-height: 14px; color: var(--muted); white-space: nowrap; }}
   .dot {{ width: 10px; height: 10px; border-radius: 50%; background: var(--bar); flex: none; display: inline-block; }}
   td .dot {{ margin-right: 6px; vertical-align: 0; }}
   .forecasts {{ list-style: none; margin: 0; padding: 0; }}
