@@ -186,6 +186,7 @@ Wenn die App aus dem Internet erreichbar ist, gehört sie hinter einen Reverse-P
 | `WARN_OUTDOOR_DEVICE` | `WS90` | Frühwarnsystem: Code der Wetterstation (leer = ohne) |
 | `WARN_LAT` / `WARN_LON` | `47.66` / `9.18` | Frühwarnsystem: Ort der Wettervorhersage (Konstanz) |
 | `WARN_FORECAST` | `true` | Frühwarnsystem: Wettervorhersage abrufen |
+| `WARN_TENDENCY` | `true` | Frühwarnsystem: grobe Tendenz für die drei Tage nach übermorgen anzeigen |
 | `WARN_PUSH` | `true` | Frühwarnsystem: Benachrichtigungen (Web-Push) anbieten |
 | `OBSERVATIONS_FILE` | `Analyse/beobachtungen.csv` | Archiv: Datei mit den gemeldeten Tagen |
 | `HALL_HISTORY_FILE` | `history/ht1/ht1-stundenwerte-…csv` | Archiv: ältere HT1-Stundenwerte, beim Start übernommen; leer = aus |
@@ -205,7 +206,12 @@ Stunde ab 50 % (`wet_from`, `wet_until` in der API). Sichtbar wird das Wasser me
 zuerst an der Südseite (13.12.2026: etwa 1 Stunde). Für übermorgen zeigt die Seite die
 Wahrscheinlichkeit getrennt für 6–10, 10–14, 14–18 und 18–22 Uhr, gerundet auf 10 %. Zwei Tage im Voraus liegt die
 Vorhersage von Temperatur und Taupunkt oft um 2 K daneben, und das ist etwa der Abstand, der über
-nass oder trocken entscheidet. Weiter voraus gibt es keine Einschätzung. Ein Klick auf eine Karte
+nass oder trocken entscheidet. Für die drei Tage danach (heute + 3 bis + 5 Tage) zeigt eine
+eigene Karte nur eine **Tendenz** ohne Prozentwert: „eher trocken“, „Nässe möglich“ oder „eher
+nass“, dazu der Tagesabschnitt mit dem höchsten Wert. Gerechnet wird mit demselben Modell, die
+Kurve für Taupunkt − Boden ist aber um einen angenommenen Vorhersagefehler von 2,5 K verbreitert
+(`TENDENCY_SIGMA` in `app/warn.py`). Grenzen der Klassen: 20 % und 50 %. In der API steht sie unter
+`tendency`. Mit `WARN_TENDENCY=false` wird sie ausgeblendet. Ein Klick auf eine Karte
 öffnet die Datenbasis in einem Dialog: Stundenwerte von Luft, Feuchte, Taupunkt, geschätztem Boden
 und Wahrscheinlichkeit (für morgen und übermorgen zusätzlich die
 Anpassung der Vorhersage an die Halle). Dieselben Werte liefert

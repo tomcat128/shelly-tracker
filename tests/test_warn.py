@@ -2,7 +2,7 @@ import os
 
 os.environ["SHELLY_TRACKER_NO_AUTOAPP"] = "1"
 
-from datetime import timedelta
+from datetime import datetime, timedelta
 
 import httpx
 import pytest
@@ -48,7 +48,7 @@ class FakeForecast:
             return httpx.Response(503, text="down")
         start = utcnow().replace(minute=0, second=0, microsecond=0) - timedelta(hours=48)
         times, t, rh, td = [], [], [], []
-        for k in range(48 + 96):
+        for k in range(48 + 24 * warn.FORECAST_DAYS):
             ts = start + timedelta(hours=k)
             times.append(ts.strftime("%Y-%m-%dT%H:%M"))
             warm = k > 48 + 20  # tomorrow: mild and humid air after the cold days
@@ -59,10 +59,10 @@ class FakeForecast:
                                                     "relative_humidity_2m": rh, "dew_point_2m": td}})
 
 
-def make_app(tmp_path, fake):
+def make_app(tmp_path, fake, **settings_kw):
     settings = Settings(shelly_host="cloud.example", shelly_auth_key="secret",
                         database_url=f"sqlite:///{tmp_path}/test.db", timezone="Europe/Berlin",
-                        devices=[DeviceConfig(id=WS, code="WS90"), DeviceConfig(id=HT, code="HT1")])
+                        devices=[DeviceConfig(id=WS, code="WS90"), DeviceConfig(id=HT, code="HT1")], **settings_kw)
     cloud = ShellyCloud(settings.base_url, "secret", transport=httpx.MockTransport(lambda r: httpx.Response(500)))
     forecast = warn.Forecast(47.66, 9.18, transport=httpx.MockTransport(fake.handler))
     return create_app(settings, cloud=cloud, start_poller=False, forecast=forecast)
@@ -124,6 +124,12 @@ def test_warnsystem_cold_then_humid(tmp_path, fake):
             assert f'<dialog id="{dialog}"' in page.text and f'data-dialog="{dialog}"' in page.text
         assert "Taupunkt − Boden" in page.text
         assert 'class="num dew-crit"' in page.text and "kritisch" in page.text
+        tendency = data["tendency"]  # days 3-5: class only, no percentage
+        first = datetime.fromisoformat(data["now"]["hour"]).date()
+        assert [t["day"] for t in tendency] == [(first + timedelta(days=k)).isoformat() for k in (3, 4, 5)]
+        assert all(t["level"] in ("low", "possible", "likely") and "probability" not in t for t in tendency)
+        assert all(h["hour"][:10] <= after["day"] for h in data["hours"])  # hourly values end with the day after
+        assert 'aria-label="Tendenz"' in page.text and "nur grobe Richtung" in page.text
         assert client.get("/warnsystem/", follow_redirects=False).status_code == 307
         client.get("/api/warnsystem")
         assert fake.calls == 1  # forecast is cached
@@ -138,6 +144,7 @@ def test_warnsystem_dry_and_without_forecast(tmp_path):
         assert data["available"] and not data["forecast"]
         assert data["now"]["probability"] < 0.05 and data["now"]["level"] == "low"
         assert data["tomorrow"] is None and data["day_after"] is None and data["forecast_error"]
+        assert data["tendency"] is None
         assert data["today"]["complete"] is False and data["today"]["measured"] is True
         assert data["today"]["wet_from"] is None  # dry: no wet span
         page = client.get("/warnsystem")
@@ -166,3 +173,14 @@ def test_wet_span_only_day_hours_above_threshold():
     first, last = warn.wet_span(hours, day, TZ)
     assert (first.ts.hour + 1, last.ts.hour + 1) == (18, 21)  # 5 and 22 Uhr are outside 6-22 Uhr
     assert warn.wet_span([hour(17, 0.49)], day, TZ) is None
+
+
+def test_tendency_classes_and_switch(tmp_path, fake):
+    # widened curve: a margin of +0.8 K (So 20.12.2026, ICON) is "possible", not 5 %
+    assert warn.wet_probability(0.8, 100) < 0.1 < 0.2 <= warn.tendency_probability(0.8, 100) < 0.5
+    assert warn.tendency_probability(-3.0, 100) < 0.2 and warn.tendency_probability(2.5, 100) >= 0.5
+    app = make_app(tmp_path, fake, warn_tendency=False)
+    with TestClient(app) as client:
+        put_hours(app, HT, [(ago, 6.0, 75.0) for ago in range(1, 60)])
+        assert "tendency" not in client.get("/api/warnsystem").json()
+        assert 'aria-label="Tendenz"' not in client.get("/warnsystem").text

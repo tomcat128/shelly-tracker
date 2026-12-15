@@ -14,6 +14,7 @@ wet days in all measured values.
             indicator for the forest side, where the track gets wet first.
 - forecast: hourly forecast for the next days (Open-Meteo, DWD ICON among others), corrected
             by the mean difference between forecast and hall sensor over the last 24 hours.
+- tendency: the three days after the day after tomorrow, only as a rough class (see TENDENCY_*).
 """
 from __future__ import annotations
 
@@ -49,6 +50,19 @@ DAY_HOURS = range(6, 22)  # a day is judged on 06:00-21:59 local time, when the 
 DAY_PARTS = (("morning", "Morgen", range(6, 10)), ("midday", "Mittag", range(10, 14)),
              ("afternoon", "Nachmittag", range(14, 18)), ("evening", "Abend", range(18, 22)))
 ROUGH_STEP = 0.1
+# Tendency for the three days after that: no percentage, only a direction. Three to five days ahead
+# the forecast error of temperature and dew point (assumed TENDENCY_SIGMA) is larger than the margin
+# that decides wet or dry, so the excess curve is widened by it (logistic folded with a normal
+# distribution, probit approximation) and the day is put into one of three classes.
+# Switched off with WARN_TENDENCY=false.
+TENDENCY_DAYS = 3
+TENDENCY_SIGMA = 2.5  # K
+TENDENCY_LEVELS = [  # (from widened probability, key, label)
+    (0.5, "likely", "eher nass"),
+    (0.2, "possible", "Nässe möglich"),
+    (0.0, "low", "eher trocken"),
+]
+FORECAST_DAYS = 3 + TENDENCY_DAYS  # today included
 
 WET_FROM = 0.5  # "wahrscheinlich nass" and higher: the track counts as wet (forecast log, wet span)
 
@@ -137,7 +151,8 @@ class Forecast:
         self._client.close()
 
     def hours(self) -> dict[datetime, dict] | None:
-        """{hour (naive UTC): {"t", "td", "rh"}} for the last 2 and next 3 days, None if unavailable."""
+        """{hour (naive UTC): {"t", "td", "rh"}} for the last 2 days, today and the next
+        FORECAST_DAYS - 1 days, None if unavailable."""
         if not self.enabled:
             return None
         with self._lock:
@@ -158,7 +173,7 @@ class Forecast:
         resp = self._client.get(FORECAST_URL, params={
             "latitude": self.lat, "longitude": self.lon,
             "hourly": "temperature_2m,relative_humidity_2m,dew_point_2m",
-            "past_days": 2, "forecast_days": 3, "timezone": "UTC",
+            "past_days": 2, "forecast_days": FORECAST_DAYS, "timezone": "UTC",
         })
         resp.raise_for_status()
         h = resp.json()["hourly"]
@@ -302,8 +317,29 @@ def day_parts(hours: list[Hour], day, tz: ZoneInfo) -> dict | None:
             "label": top["label"], "rough": True, "parts": parts}
 
 
-def summary(a: Assessment, tz: ZoneInfo) -> dict:
-    """JSON-ready summary for the API and the page."""
+def tendency_probability(excess: float, rh: float) -> float:
+    """wet_probability with the excess curve widened by the forecast error TENDENCY_SIGMA."""
+    slope = EXCESS_SLOPE / math.sqrt(1 + math.pi * (EXCESS_SLOPE * TENDENCY_SIGMA) ** 2 / 8)
+    return P_MAX * _logistic(slope * (excess - EXCESS_MID)) * _logistic(RH_SLOPE * (rh - RH_MID))
+
+
+def tendency(hours: list[Hour], day, tz: ZoneInfo) -> dict | None:
+    """Rough direction for a day three to five days ahead: a class, no percentage."""
+    cands = [(tendency_probability(h.excess, h.rh), h, local.hour) for h in hours if h.excess is not None
+             and (local := h.ts.replace(tzinfo=timezone.utc).astimezone(tz)).date() == day
+             and local.hour in DAY_HOURS]
+    if len(cands) * 2 < len(DAY_HOURS):  # forecast does not cover the day
+        return None
+    p, _peak, hour = max(cands, key=lambda c: c[0])
+    key, label = next((k, lbl) for threshold, k, lbl in TENDENCY_LEVELS if p >= threshold)
+    return {"day": day.isoformat(), "level": key, "label": label,
+            "part": None if key == "low" else next(name for _k, name, rng in DAY_PARTS if hour in rng),
+            "dewpoint_above_floor": round(max(h.excess for _p, h, _x in cands), 1)}
+
+
+def summary(a: Assessment, tz: ZoneInfo, with_tendency: bool = False) -> dict:
+    """JSON-ready summary for the API and the page. with_tendency: add the rough tendency for the
+    three days after the day after tomorrow."""
     def local(ts: datetime) -> str:
         return ts.replace(tzinfo=timezone.utc).astimezone(tz).isoformat(timespec="minutes")
 
@@ -341,7 +377,11 @@ def summary(a: Assessment, tz: ZoneInfo) -> dict:
     out["tomorrow"] = block(day_max(future, today + timedelta(days=1), tz),
                             (today + timedelta(days=1)).isoformat(), future) if a.forecast_ok else None
     out["day_after"] = day_parts(future, today + timedelta(days=2), tz) if a.forecast_ok else None
-    last_day = today + timedelta(days=2)  # nothing beyond the day after tomorrow
+    if with_tendency:
+        days = [today + timedelta(days=3 + k) for k in range(TENDENCY_DAYS)]
+        found = [t for d in days if (t := tendency(future, d, tz))] if a.forecast_ok else []
+        out["tendency"] = found or None
+    last_day = today + timedelta(days=2)  # hourly values only up to the day after tomorrow
     out["hours"] = [{"hour": local(h.ts), "probability": round(h.p, 3), "measured": h.measured,
                      "temperature": round(h.t, 1), "humidity": round(h.rh, 1), "dewpoint": round(h.td, 1),
                      "floor_estimate": round(h.floor, 1), "dewpoint_above_floor": round(h.excess, 1)}

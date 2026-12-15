@@ -431,6 +431,22 @@ Seite zum Zeitpunkt der Meldung angezeigt hat.
   einziger Fehlalarm ≥ 50 % bleibt der 14.10. (53 %), 11.12. 4 %. Das beste Raster ist schärfer
   (Log-Loss 2,88 statt 3,17), trennt aber dieselben Tage. Die Parameter bleiben.
 
+## Tendenz für drei bis fünf Tage (ab 15.12.2026)
+
+Auf Wunsch zeigt `/warnsystem` für die drei Tage nach übermorgen eine grobe **Tendenz** ohne
+Prozentwert („eher trocken“ / „Nässe möglich“ / „eher nass“). Drei bis fünf Tage im Voraus liegt die
+Vorhersage von Temperatur und Taupunkt oft 2–3 K daneben, mehr als der Abstand, der über nass oder
+trocken entscheidet. Deshalb rechnet die Tendenz mit derselben Kurve, verbreitert um einen
+angenommenen Fehler von 2,5 K (`TENDENCY_SIGMA`), und ordnet den Tag nur in eine von drei Klassen ein
+(Grenzen 20 % und 50 %). Beispiel 15.12. für So 20.12. (ICON): Taupunkt − Boden höchstens +0,8 K bei
+100 % Feuchte. Ohne Verbreiterung wären das 5 %, mit Verbreiterung „Nässe möglich“. Die Tendenz ist nicht
+kalibriert und wird nicht im Vorhersage-Protokoll gespeichert. Abschalten mit `WARN_TENDENCY=false`.
+
+Probe an den 98 Tagen mit Messwerten statt Vorhersage (also bei perfekter Vorhersage): alle 6 nassen
+Tage mindestens „Nässe möglich“ (10.11., 17.11., 10.12. „eher nass“). 85 von 92 trockenen Tagen
+„eher trocken“, 7 „Nässe möglich“ (14.10., 28.10., 12.11., 16.11., 9.12., 11.12., 14.12.), keiner
+„eher nass“. Der 30.11. (unklar) liegt bei „Nässe möglich“. Die Tendenz warnt also lieber einmal zu viel.
+
 ## Vorhersagen festhalten und prüfen (ab 11.12.2026)
 
 Ob das Warnsystem taugt, zeigt sich an Vorhersagen, die vorher gemacht wurden. Die Prüfung im

@@ -19,13 +19,14 @@ def _summary(request: Request) -> dict:
     state = request.app.state
     with state.session_factory() as session:
         assessment = warn.assess(session, state.settings, state.tz, state.forecast)
-    return warn.summary(assessment, state.tz)
+    return warn.summary(assessment, state.tz, with_tendency=state.settings.warn_tendency)
 
 
 @router.get("/api/warnsystem", tags=["warnsystem"])
 def warnsystem_json(request: Request) -> dict:
     """How likely the track is wet from condensation: now, today and tomorrow, the day after
-    tomorrow by part of the day (rounded to 10 %), plus hourly values (measured and forecast).
+    tomorrow by part of the day (rounded to 10 %), a rough tendency for the three days after that
+    (class only, `tendency`, null when switched off), plus hourly values (measured and forecast).
     Public, like the page."""
     return _summary(request)
 
@@ -48,7 +49,7 @@ def warnsystem_page(request: Request) -> HTMLResponse:
     else:
         days = _days(s, tz)
         body = (_now_strip(s) + '<div class="outlook">' + _today_card(s, days[0]) + _tomorrow_card(s, days[1])
-                + _day_after_card(s, days[2]) + "</div>"
+                + _day_after_card(s, days[2]) + "</div>" + _tendency_card(s)
                 + _today_dialog(s, days[0], datetime.now(tz).strftime("%Y-%m-%dT%H")) + _tomorrow_dialog(s, days[1]) + _day_after_dialog(s, days[2])
                 + card + _hours_card([h for h in s["hours"] if h["hour"] >= s["now"]["hour"]][:36]))
     return HTMLResponse(render_page(
@@ -427,6 +428,28 @@ def _day_after_card(s: dict, day: dict) -> str:
   </section>"""
 
 
+def _tendency_card(s: dict) -> str:
+    """Rough tendency for the three days after the day after tomorrow: class only, no percentage."""
+    items = s.get("tendency")
+    if not items:
+        return ""
+    rows = []
+    for t in items:
+        day = datetime.fromisoformat(t["day"]).date()
+        when = f" · am ehesten {t['part'].lower()}s" if t["part"] else ""
+        rows.append(f"""<li class="lvl-{t['level']}"><span class="dot"></span>
+        <span class="when">{WEEKDAYS[day.weekday()]}, {day.day:02d}.{day.month:02d}.</span>
+        <b>{escape(t['label'])}</b><span class="muted">{when}</span></li>""")
+    return f"""<section class="card tendency" aria-label="Tendenz">
+    <h2>Tendenz <span class="muted">die drei Tage danach · nur grobe Richtung</span></h2>
+    <ul class="parts">{''.join(rows)}</ul>
+    <p class="small muted">Keine Vorhersage im engeren Sinn: Drei bis fünf Tage im Voraus liegt die
+      Wettervorhersage oft um 2–3 °C daneben, mehr als der Abstand, der über nass oder trocken entscheidet.
+      Die Tendenz zeigt nur, ob sich die gefährliche Wetterlage abzeichnet (milde, feuchte Luft nach kalten
+      Tagen). Ab übermorgen gibt es die genauere Einschätzung oben.</p>
+  </section>"""
+
+
 def _table(hours: list[dict], source: bool = False, groups=None, current: str | None = None) -> str:
     """Hourly data basis. groups: [(from, to, title)] inserts a header row per block.
     current: local hour as "YYYY-MM-DDTHH"; that row is highlighted."""
@@ -524,7 +547,8 @@ def _day_after_dialog(s: dict, day: dict) -> str:
     content = (_forecast_note(s)
                + "<p>Je Block zählt der höchste Stundenwert, auf 10 % gerundet. Zwei Tage im Voraus liegt "
                  "die Vorhersage oft um 2 °C daneben – so viel entscheidet über nass oder trocken. Weiter "
-                 "voraus gibt es keine Einschätzung.</p>"
+                 + ("voraus gibt es nur eine grobe Tendenz.</p>" if s.get("tendency")
+                    else "voraus gibt es keine Einschätzung.</p>")
                + _table(hours, groups=groups) + FOOTNOTE)
     return _dialog("dlg-dayafter", f"Datenbasis: übermorgen <span class=\"muted\">{day['label']}</span>", content)
 
@@ -574,6 +598,9 @@ def _explain(s: dict) -> str:
         c = s["forecast_correction"]
         fc = (f" Die Vorhersage wird an die Halle angepasst (letzte 24 Stunden: Temperatur "
               f"{_num(c['temperature'], sign=True)} K, Taupunkt {_num(c['dewpoint'], sign=True)} K).")
+    tendency = (" Für die drei Tage nach übermorgen zeigt die Seite nur eine <b>Tendenz</b> ohne Prozentwert:"
+                f" dasselbe Modell, aber mit einer um etwa {_num(warn.TENDENCY_SIGMA)} K unsicheren Vorhersage"
+                " gerechnet." if s.get("tendency") else "")
     return f"""<section class="card explain">
     <h2>So funktioniert die Einschätzung</h2>
     <p>Die Bahn „schwitzt“, wenn warme, feuchte Luft auf den noch kalten Beton trifft: Liegt die
@@ -583,7 +610,7 @@ def _explain(s: dict) -> str:
     <p>Grundlage sind der Sensor in der Halle, die Wetterstation am Clubheim und für morgen eine
     Wettervorhersage für Konstanz.{fc} Für heute, morgen und übermorgen zählen nur die
     Stunden von {DAY_SPAN}, wenn die Bahn genutzt wird; die Nacht zählt nicht. Für heute sind die Stunden
-    bis jetzt gemessen, die übrigen vorhergesagt.</p>
+    bis jetzt gemessen, die übrigen vorhergesagt.{tendency}</p>
     <p class="muted small">Modellstand {escape(s['model'])}. Die Einschätzung ist eine Schätzung und
     kann danebenliegen – nasse Tage bitte melden, damit sie besser wird.</p>
   </section>"""
@@ -665,6 +692,10 @@ PAGE = """<!doctype html>
   .parts .when {{ min-width: 72px; color: var(--muted); }}
   .parts b {{ min-width: 40px; }}
   .parts .muted {{ font-size: 13px; }}
+  .tendency {{ border-style: dashed; }}
+  .tendency .parts {{ max-width: 520px; }}
+  .tendency .parts .when {{ min-width: 88px; }}
+  .tendency .small {{ margin: 10px 0 0; }}
   .dot {{ width: 10px; height: 10px; border-radius: 50%; background: var(--bar); flex: none; display: inline-block; }}
   td .dot {{ margin-right: 6px; vertical-align: 0; }}
   .forecasts {{ list-style: none; margin: 0; padding: 0; }}

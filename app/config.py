@@ -100,6 +100,7 @@ class Settings:
     warn_lat: float = 47.66
     warn_lon: float = 9.18
     warn_forecast: bool = True
+    warn_tendency: bool = True  # rough tendency for days 3-5 on /warnsystem
     warn_push: bool = True  # browser notifications on /warnsystem
     warn_push_subject: str = ""  # VAPID contact (https URL or mailto:); empty = URL of the page
     observations_file: str = ""  # reported wet/dry days (CSV); empty = Analyse/beobachtungen.csv
@@ -204,6 +205,7 @@ def load_settings() -> Settings:
         warn_lat=float(os.environ.get("WARN_LAT", "47.66")),
         warn_lon=float(os.environ.get("WARN_LON", "9.18")),
         warn_forecast=_bool("WARN_FORECAST", True),
+        warn_tendency=_bool("WARN_TENDENCY", True),
         warn_push=_bool("WARN_PUSH", True),
         warn_push_subject=os.environ.get("WARN_PUSH_SUBJECT", "").strip(),
         observations_file=os.environ.get("OBSERVATIONS_FILE", "").strip(),
