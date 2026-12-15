@@ -430,7 +430,7 @@ def _day_after_card(s: dict, day: dict) -> str:
 
 def _tendency_card(s: dict) -> str:
     """Rough tendency for the three days after the day after tomorrow, two cards side by side:
-    left the days as a table, right the hourly course (6-22 Uhr) with the 50 % line."""
+    left the days as a table, right the hourly course (24 hours a day) with the 50 % line."""
     items = s.get("tendency")
     if not items:
         return ""
@@ -463,17 +463,19 @@ def _tendency_chart(hours: list[dict], items: list[dict]) -> str:
         first = day != last_day
         last_day = day
         tick = (f'<span class="tick">{WEEKDAYS[day.weekday()]} {day.day:02d}.{day.month:02d}.</span>'
-                if clock == 14 else "")
+                if clock == 12 else "")
+        night = " night" if clock not in warn.DAY_HOURS else ""
         tip = f"{WEEKDAYS[day.weekday()]}, {day.day:02d}.{day.month:02d}. {clock} Uhr: {labels.get(day.isoformat(), '')}"
-        bars.append(f'<div class="bar lvl-{key} fc{" midnight" if first else ""}" title="{escape(tip)}">'
+        bars.append(f'<div class="bar lvl-{key} fc{night}{" midnight" if first else ""}" title="{escape(tip)}">'
                     f'<span class="fill" style="height:{max(3, round(h["probability"] * 100))}%"></span>{tick}</div>')
     return f"""<section class="card tendency" aria-label="Tendenz im Verlauf">
-    <h2>Tendenz im Verlauf <span class="muted">je Stunde {DAY_SPAN}</span></h2>
+    <h2>Tendenz im Verlauf <span class="muted">je Stunde, 0–24 Uhr</span></h2>
     <div class="bars tbars" role="img" aria-label="Verlauf der Tendenz je Stunde für die drei Tage">{''.join(bars)}
       <span class="threshold" aria-hidden="true"></span></div>
     <div class="legend"><span class="lvl-low">eher trocken möglich</span>
       <span class="lvl-likely">eher nass möglich</span>
-      <span class="fc-note">gestrichelte Linie = Grenze {round(likely_from * 100)} %</span></div>
+      <span class="fc-note">gestrichelte Linie = Grenze {round(likely_from * 100)} %</span>
+      <span class="fc-note">blass = Nacht, zählt nicht für den Tag ({DAY_SPAN})</span></div>
     <p class="small muted">Je höher der Balken, desto knapper liegt der Taupunkt am Boden. Grob, nicht als
       Prozentwert zu lesen.</p>
   </section>"""
@@ -728,6 +730,10 @@ PAGE = """<!doctype html>
   .tendency td .dot {{ margin-right: 6px; }}
   .bars.tbars {{ margin-top: 6px; height: 150px; }}
   .tbars .tick {{ white-space: nowrap; font-size: 12px; }}
+  .bars.tbars {{ gap: 1px; }}
+  .tbars .bar {{ min-width: 2px; }}
+  .tbars .fill {{ border-radius: 2px 2px 0 0; }}
+  .tbars .bar.night .fill {{ opacity: .25; }}
   .tbars .threshold {{ position: absolute; left: 0; right: 0; bottom: calc(18px + (100% - 18px) / 2);
            border-top: 2px dashed var(--muted); opacity: .6; pointer-events: none; }}
   .dot {{ width: 10px; height: 10px; border-radius: 50%; background: var(--bar); flex: none; display: inline-block; }}

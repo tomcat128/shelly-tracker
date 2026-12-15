@@ -383,8 +383,7 @@ def summary(a: Assessment, tz: ZoneInfo, with_tendency: bool = False) -> dict:
         out["tendency_hours"] = [
             {"hour": local(h.ts), "probability": round(tendency_probability(h.excess, h.rh), 2)}
             for h in future if found and h.excess is not None
-            and (lt := h.ts.replace(tzinfo=timezone.utc).astimezone(tz)).date() in days
-            and lt.hour in DAY_HOURS] or None
+            and h.ts.replace(tzinfo=timezone.utc).astimezone(tz).date() in days] or None
     last_day = today + timedelta(days=2)  # hourly values only up to the day after tomorrow
     out["hours"] = [{"hour": local(h.ts), "probability": round(h.p, 3), "measured": h.measured,
                      "temperature": round(h.t, 1), "humidity": round(h.rh, 1), "dewpoint": round(h.td, 1),
