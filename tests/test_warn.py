@@ -131,6 +131,10 @@ def test_warnsystem_cold_then_humid(tmp_path, fake):
         assert all((t["part"] is None) == (t["level"] == "low") for t in tendency)
         assert all(h["hour"][:10] <= after["day"] for h in data["hours"])  # hourly values end with the day after
         assert 'aria-label="Tendenz"' in page.text and "nur grobe Richtung" in page.text
+        assert 'aria-label="Tendenz im Verlauf"' in page.text and 'class="threshold"' in page.text
+        th = data["tendency_hours"]  # hourly course for the chart: 6-22 Uhr of the three days
+        assert len(th) == 3 * len(warn.DAY_HOURS)
+        assert {h["hour"][:10] for h in th} == {t["day"] for t in tendency}
         assert client.get("/warnsystem/", follow_redirects=False).status_code == 307
         client.get("/api/warnsystem")
         assert fake.calls == 1  # forecast is cached

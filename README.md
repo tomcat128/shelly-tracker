@@ -210,8 +210,9 @@ nass oder trocken entscheidet. Für die drei Tage danach (heute + 3 bis + 5 Tage
 eigene Karte nur eine **Tendenz** ohne Prozentwert: „eher nass möglich“ (ab 50 %, dazu der
 Tagesabschnitt mit dem höchsten Wert) oder darunter „eher trocken möglich“. Gerechnet wird mit demselben Modell, die
 Kurve für Taupunkt − Boden ist aber um einen angenommenen Vorhersagefehler von 2,5 K verbreitert
-(`TENDENCY_SIGMA` in `app/warn.py`). In der API steht sie unter
-`tendency`. Mit `WARN_TENDENCY=false` wird sie ausgeblendet. Ein Klick auf eine Karte
+(`TENDENCY_SIGMA` in `app/warn.py`). Die Seite zeigt sie in zwei Karten: links
+als Tabelle, rechts als Verlauf je Stunde (6–22 Uhr) mit der 50‑%‑Linie. In der API steht sie unter
+`tendency`, der Verlauf unter `tendency_hours`. Mit `WARN_TENDENCY=false` wird sie ausgeblendet. Ein Klick auf eine Karte
 öffnet die Datenbasis in einem Dialog: Stundenwerte von Luft, Feuchte, Taupunkt, geschätztem Boden
 und Wahrscheinlichkeit (für morgen und übermorgen zusätzlich die
 Anpassung der Vorhersage an die Halle). Dieselben Werte liefert

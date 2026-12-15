@@ -429,24 +429,53 @@ def _day_after_card(s: dict, day: dict) -> str:
 
 
 def _tendency_card(s: dict) -> str:
-    """Rough tendency for the three days after the day after tomorrow: class only, no percentage."""
+    """Rough tendency for the three days after the day after tomorrow, two cards side by side:
+    left the days as a table, right the hourly course (6-22 Uhr) with the 50 % line."""
     items = s.get("tendency")
     if not items:
         return ""
     rows = []
     for t in items:
         day = datetime.fromisoformat(t["day"]).date()
-        when = f" · am ehesten {t['part'].lower()}s" if t["part"] else ""
-        rows.append(f"""<li class="lvl-{t['level']}"><span class="dot"></span>
-        <span class="when">{WEEKDAYS[day.weekday()]}, {day.day:02d}.{day.month:02d}.</span>
-        <b>{escape(t['label'])}</b><span class="muted">{when}</span></li>""")
-    return f"""<section class="card tendency" aria-label="Tendenz">
+        rows.append(f"""<tr><td>{WEEKDAYS[day.weekday()]}, {day.day:02d}.{day.month:02d}.</td>
+        <td class="lvl-{t['level']}"><span class="dot"></span><b>{escape(t['label'])}</b></td>
+        <td>{escape(t['part'].lower() + 's') if t['part'] else '–'}</td></tr>""")
+    table = f"""<section class="card tendency" aria-label="Tendenz">
     <h2>Tendenz <span class="muted">die drei Tage danach · nur grobe Richtung</span></h2>
-    <ul class="parts">{''.join(rows)}</ul>
+    <div class="table-wrap"><table><tr><th>Tag</th><th>Tendenz</th><th>am ehesten</th></tr>{''.join(rows)}</table></div>
     <p class="small muted">Keine Vorhersage im engeren Sinn: Drei bis fünf Tage im Voraus liegt die
       Wettervorhersage oft um 2–3 °C daneben, mehr als der Abstand, der über nass oder trocken entscheidet.
-      Die Tendenz zeigt nur, ob sich die gefährliche Wetterlage abzeichnet (milde, feuchte Luft nach kalten
-      Tagen). Ab übermorgen gibt es die genauere Einschätzung oben.</p>
+      Die Tendenz zeigt nur, ob sich die gefährliche Wetterlage deutlich abzeichnet (milde, feuchte Luft nach
+      kalten Tagen). Ab übermorgen gibt es die genauere Einschätzung oben.</p>
+  </section>"""
+    return '<div class="tendency-row">' + table + _tendency_chart(s.get("tendency_hours") or [], items) + "</div>"
+
+
+def _tendency_chart(hours: list[dict], items: list[dict]) -> str:
+    if not hours:
+        return ""
+    labels = {t["day"]: t["label"] for t in items}
+    likely_from = warn.TENDENCY_LEVELS[0][0]
+    bars, last_day = [], None
+    for h in hours:
+        day, clock = datetime.fromisoformat(h["hour"]).date(), int(h["hour"][11:13])
+        key = warn.TENDENCY_LEVELS[0][1] if h["probability"] >= likely_from else warn.TENDENCY_LEVELS[-1][1]
+        first = day != last_day
+        last_day = day
+        tick = (f'<span class="tick">{WEEKDAYS[day.weekday()]} {day.day:02d}.{day.month:02d}.</span>'
+                if clock == 14 else "")
+        tip = f"{WEEKDAYS[day.weekday()]}, {day.day:02d}.{day.month:02d}. {clock} Uhr: {labels.get(day.isoformat(), '')}"
+        bars.append(f'<div class="bar lvl-{key} fc{" midnight" if first else ""}" title="{escape(tip)}">'
+                    f'<span class="fill" style="height:{max(3, round(h["probability"] * 100))}%"></span>{tick}</div>')
+    return f"""<section class="card tendency" aria-label="Tendenz im Verlauf">
+    <h2>Tendenz im Verlauf <span class="muted">je Stunde {DAY_SPAN}</span></h2>
+    <div class="bars tbars" role="img" aria-label="Verlauf der Tendenz je Stunde für die drei Tage">{''.join(bars)}
+      <span class="threshold" aria-hidden="true"></span></div>
+    <div class="legend"><span class="lvl-low">eher trocken möglich</span>
+      <span class="lvl-likely">eher nass möglich</span>
+      <span class="fc-note">gestrichelte Linie = Grenze {round(likely_from * 100)} %</span></div>
+    <p class="small muted">Je höher der Balken, desto knapper liegt der Taupunkt am Boden. Grob, nicht als
+      Prozentwert zu lesen.</p>
   </section>"""
 
 
@@ -692,10 +721,15 @@ PAGE = """<!doctype html>
   .parts .when {{ min-width: 72px; color: var(--muted); }}
   .parts b {{ min-width: 40px; }}
   .parts .muted {{ font-size: 13px; }}
+  .tendency-row {{ display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-bottom: 14px; }}
+  .tendency-row .card {{ margin: 0; }}
   .tendency {{ border-style: dashed; }}
-  .tendency .parts {{ max-width: 520px; }}
-  .tendency .parts .when {{ min-width: 88px; }}
   .tendency .small {{ margin: 10px 0 0; }}
+  .tendency td .dot {{ margin-right: 6px; }}
+  .bars.tbars {{ margin-top: 6px; height: 150px; }}
+  .tbars .tick {{ white-space: nowrap; font-size: 12px; }}
+  .tbars .threshold {{ position: absolute; left: 0; right: 0; bottom: calc(18px + (100% - 18px) / 2);
+           border-top: 2px dashed var(--muted); opacity: .6; pointer-events: none; }}
   .dot {{ width: 10px; height: 10px; border-radius: 50%; background: var(--bar); flex: none; display: inline-block; }}
   td .dot {{ margin-right: 6px; vertical-align: 0; }}
   .forecasts {{ list-style: none; margin: 0; padding: 0; }}
@@ -721,7 +755,7 @@ PAGE = """<!doctype html>
   .now-facts dt {{ font-size: 12px; }}
   .now-facts dd {{ font-size: 14px; }}
   .now-src {{ flex-basis: 100%; margin: 0; font-size: 12px; color: var(--muted); }}
-  @media (max-width: 760px) {{ .outlook {{ grid-template-columns: 1fr; }} }}
+  @media (max-width: 760px) {{ .outlook, .tendency-row {{ grid-template-columns: 1fr; }} }}
   .pick {{ display: flex; align-items: center; gap: 10px 14px; flex-wrap: wrap; }}
   .pick label {{ display: flex; align-items: center; gap: 8px; font-weight: 600; }}
   .pick input, .pick button {{ font: inherit; font-size: 15px; color: var(--text); background: var(--card);
