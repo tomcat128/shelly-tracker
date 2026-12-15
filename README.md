@@ -207,10 +207,10 @@ zuerst an der Südseite (13.12.2026: etwa 1 Stunde). Für übermorgen zeigt die 
 Wahrscheinlichkeit getrennt für 6–10, 10–14, 14–18 und 18–22 Uhr, gerundet auf 10 %. Zwei Tage im Voraus liegt die
 Vorhersage von Temperatur und Taupunkt oft um 2 K daneben, und das ist etwa der Abstand, der über
 nass oder trocken entscheidet. Für die drei Tage danach (heute + 3 bis + 5 Tage) zeigt eine
-eigene Karte nur eine **Tendenz** ohne Prozentwert: „eher trocken“, „Nässe möglich“ oder „eher
-nass“, dazu der Tagesabschnitt mit dem höchsten Wert. Gerechnet wird mit demselben Modell, die
+eigene Karte nur eine **Tendenz** ohne Prozentwert: „eher nass möglich“ (ab 50 %, dazu der
+Tagesabschnitt mit dem höchsten Wert) oder darunter „eher trocken möglich“. Gerechnet wird mit demselben Modell, die
 Kurve für Taupunkt − Boden ist aber um einen angenommenen Vorhersagefehler von 2,5 K verbreitert
-(`TENDENCY_SIGMA` in `app/warn.py`). Grenzen der Klassen: 20 % und 50 %. In der API steht sie unter
+(`TENDENCY_SIGMA` in `app/warn.py`). In der API steht sie unter
 `tendency`. Mit `WARN_TENDENCY=false` wird sie ausgeblendet. Ein Klick auf eine Karte
 öffnet die Datenbasis in einem Dialog: Stundenwerte von Luft, Feuchte, Taupunkt, geschätztem Boden
 und Wahrscheinlichkeit (für morgen und übermorgen zusätzlich die

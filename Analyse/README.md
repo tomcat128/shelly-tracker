@@ -434,18 +434,20 @@ Seite zum Zeitpunkt der Meldung angezeigt hat.
 ## Tendenz für drei bis fünf Tage (ab 15.12.2026)
 
 Auf Wunsch zeigt `/warnsystem` für die drei Tage nach übermorgen eine grobe **Tendenz** ohne
-Prozentwert („eher trocken“ / „Nässe möglich“ / „eher nass“). Drei bis fünf Tage im Voraus liegt die
+Prozentwert: „eher nass möglich“ oder „eher trocken möglich“. Drei bis fünf Tage im Voraus liegt die
 Vorhersage von Temperatur und Taupunkt oft 2–3 K daneben, mehr als der Abstand, der über nass oder
 trocken entscheidet. Deshalb rechnet die Tendenz mit derselben Kurve, verbreitert um einen
-angenommenen Fehler von 2,5 K (`TENDENCY_SIGMA`), und ordnet den Tag nur in eine von drei Klassen ein
-(Grenzen 20 % und 50 %). Beispiel 15.12. für So 20.12. (ICON): Taupunkt − Boden höchstens +0,8 K bei
-100 % Feuchte. Ohne Verbreiterung wären das 5 %, mit Verbreiterung „Nässe möglich“. Die Tendenz ist nicht
+angenommenen Fehler von 2,5 K (`TENDENCY_SIGMA`), und ordnet den Tag nur in eine von zwei Klassen ein
+(Grenze 50 %, festgelegt vom Nutzer am 15.12.; zuerst gab es drei Klassen mit Grenzen 20 % und 50 %). Beispiel 15.12. für So 20.12. (ICON): Taupunkt − Boden höchstens +0,8 K bei
+100 % Feuchte. Ohne Verbreiterung wären das 5 %, mit Verbreiterung 35 % („eher trocken möglich“);
+Fr 18.12. 18 %, Sa 19.12. 22 %. Die Tendenz ist nicht
 kalibriert und wird nicht im Vorhersage-Protokoll gespeichert. Abschalten mit `WARN_TENDENCY=false`.
 
-Probe an den 98 Tagen mit Messwerten statt Vorhersage (also bei perfekter Vorhersage): alle 6 nassen
-Tage mindestens „Nässe möglich“ (10.11., 17.11., 10.12. „eher nass“). 85 von 92 trockenen Tagen
-„eher trocken“, 7 „Nässe möglich“ (14.10., 28.10., 12.11., 16.11., 9.12., 11.12., 14.12.), keiner
-„eher nass“. Der 30.11. (unklar) liegt bei „Nässe möglich“. Die Tendenz warnt also lieber einmal zu viel.
+Probe an den 98 Tagen mit Messwerten statt Vorhersage (also bei perfekter Vorhersage): 3 der 6 nassen
+Tage „eher nass möglich“ (10.11. 58 %, 17.11. 59 %, 10.12. 65 %), die übrigen 3 knapp darunter
+(25.10. 41 %, 11.11. 45 %, 13.12. 47 %). Alle 92 trockenen Tage „eher trocken möglich“ (höchster
+Wert 14.10. mit 38 %). Die Tendenz schlägt also nur bei deutlichen Lagen an und übersieht knappe nasse
+Tage; die genauere Einschätzung ab übermorgen bleibt maßgeblich.
 
 ## Vorhersagen festhalten und prüfen (ab 11.12.2026)
 

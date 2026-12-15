@@ -127,7 +127,8 @@ def test_warnsystem_cold_then_humid(tmp_path, fake):
         tendency = data["tendency"]  # days 3-5: class only, no percentage
         first = datetime.fromisoformat(data["now"]["hour"]).date()
         assert [t["day"] for t in tendency] == [(first + timedelta(days=k)).isoformat() for k in (3, 4, 5)]
-        assert all(t["level"] in ("low", "possible", "likely") and "probability" not in t for t in tendency)
+        assert all(t["level"] in ("low", "likely") and "probability" not in t for t in tendency)
+        assert all((t["part"] is None) == (t["level"] == "low") for t in tendency)
         assert all(h["hour"][:10] <= after["day"] for h in data["hours"])  # hourly values end with the day after
         assert 'aria-label="Tendenz"' in page.text and "nur grobe Richtung" in page.text
         assert client.get("/warnsystem/", follow_redirects=False).status_code == 307
@@ -176,9 +177,10 @@ def test_wet_span_only_day_hours_above_threshold():
 
 
 def test_tendency_classes_and_switch(tmp_path, fake):
-    # widened curve: a margin of +0.8 K (So 20.12.2026, ICON) is "possible", not 5 %
-    assert warn.wet_probability(0.8, 100) < 0.1 < 0.2 <= warn.tendency_probability(0.8, 100) < 0.5
-    assert warn.tendency_probability(-3.0, 100) < 0.2 and warn.tendency_probability(2.5, 100) >= 0.5
+    # widened curve: a margin of +0.8 K (So 20.12.2026, ICON) gives about 35 % instead of 5 %
+    assert warn.wet_probability(0.8, 100) < 0.1 < 0.3 < warn.tendency_probability(0.8, 100) < 0.5
+    assert warn.tendency_probability(-3.0, 100) < 0.1 and warn.tendency_probability(2.5, 100) >= 0.5
+    assert [k for _t, k, _l in warn.TENDENCY_LEVELS] == ["likely", "low"]  # two classes only
     app = make_app(tmp_path, fake, warn_tendency=False)
     with TestClient(app) as client:
         put_hours(app, HT, [(ago, 6.0, 75.0) for ago in range(1, 60)])

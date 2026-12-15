@@ -53,14 +53,13 @@ ROUGH_STEP = 0.1
 # Tendency for the three days after that: no percentage, only a direction. Three to five days ahead
 # the forecast error of temperature and dew point (assumed TENDENCY_SIGMA) is larger than the margin
 # that decides wet or dry, so the excess curve is widened by it (logistic folded with a normal
-# distribution, probit approximation) and the day is put into one of three classes.
+# distribution, probit approximation) and the day is put into one of two classes.
 # Switched off with WARN_TENDENCY=false.
 TENDENCY_DAYS = 3
 TENDENCY_SIGMA = 2.5  # K
 TENDENCY_LEVELS = [  # (from widened probability, key, label)
-    (0.5, "likely", "eher nass"),
-    (0.2, "possible", "Nässe möglich"),
-    (0.0, "low", "eher trocken"),
+    (0.5, "likely", "eher nass möglich"),
+    (0.0, "low", "eher trocken möglich"),
 ]
 FORECAST_DAYS = 3 + TENDENCY_DAYS  # today included
 
