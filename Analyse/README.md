@@ -380,6 +380,7 @@ Seite zum Zeitpunkt der Meldung angezeigt hat.
 |---|---|---|---|---|
 | Fr, 11.12. | 12 Uhr trocken, befahrbar | 10 %, „voraussichtlich trocken“ | 5,5 °C, 89 %, Taupunkt 1,2 K unter Boden (geschätzt) | ja |
 | So, 13.12. | 15:30 trocken; 18 Uhr gefahren, an der Südseite vermutlich schon leicht feucht; **19:15 Uhr zu 75 % feucht**, nur noch Nordseite, dann Training abgebrochen | 15 Uhr 3 %; aus Messwerten 17 Uhr 51 %, 18 Uhr 66 %, 19 Uhr 72 % | 18 Uhr: 5,3 °C, 93 %, Taupunkt 2,0 K über Boden | ja, nass (Südseite etwa 1 h nach dem Anstieg feucht) |
+| Mi, 16.12. | trocken bis 22:30, trotz dichtem Nebel von morgens bis abends | ganzer Tag 0 % (Vorabend 1 %, zwei Tage vorher 0 %) | 6–22 Uhr: 2,6–4,1 °C, 93–95 %, Taupunkt 1,6–3,4 K **unter** Boden | ja |
 
 - **11.12.:** Taupunkt unter der geschätzten Bodentemperatur, also kein Kondenswasser. Die
   Luftfeuchte von 89 % allein reicht nicht. Der Tag nach dem nassen 10.12. war damit trocken.
@@ -398,6 +399,14 @@ Seite zum Zeitpunkt der Meldung angezeigt hat.
     Waldseite hereinkommt und sich dort zuerst niederschlägt.
   - Die gespeicherten Vorhersagen (Vorabend 88 %, zwei Tage vorher 90 %, abends am höchsten) haben
     damit getroffen.
+- **16.12.: Nebel allein macht die Bahn nicht nass.** Den ganzen Tag lag dichter Nebel über der
+  Stadt, die Halle hatte 93–95 % Luftfeuchte. Trotzdem blieb die Bahn trocken, wie vorhergesagt (0 %).
+  Der Beton war nach den milden Tagen davor wärmer als die Luft: geschätzt 4,3–5,2 °C gegen einen
+  Taupunkt von 1,6–3,2 °C, also 1,6–3,4 K darunter. Nebel heißt nur, dass die Luft selbst gesättigt
+  ist; Wasser schlägt sich erst auf Flächen nieder, die kälter als der Taupunkt sind. Gefährlich ist
+  die umgekehrte Lage: milde, feuchte Luft nach kalten Tagen (10.12., 13.12.). Zusammen mit dem
+  11.12. (89 %, trocken) bestätigt das, dass das Modell zu Recht auf „Taupunkt über Boden“ setzt
+  und nicht auf die Luftfeuchte allein.
   - **Zeitlicher Verlauf der Vorabend-Vorhersage** (12.12., 18:05 Uhr), nachgerechnet mit dem
     Open-Meteo-Lauf vom Vortag und der vom Server gespeicherten Korrektur (T −0,5 K, Taupunkt +0,8 K);
     die Spitze von 88 % um 21/22 Uhr stimmt mit dem gespeicherten Wert überein:
