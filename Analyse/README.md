@@ -381,6 +381,7 @@ Seite zum Zeitpunkt der Meldung angezeigt hat.
 | Fr, 11.12. | 12 Uhr trocken, befahrbar | 10 %, „voraussichtlich trocken“ | 5,5 °C, 89 %, Taupunkt 1,2 K unter Boden (geschätzt) | ja |
 | So, 13.12. | 15:30 trocken; 18 Uhr gefahren, an der Südseite vermutlich schon leicht feucht; **19:15 Uhr zu 75 % feucht**, nur noch Nordseite, dann Training abgebrochen | 15 Uhr 3 %; aus Messwerten 17 Uhr 51 %, 18 Uhr 66 %, 19 Uhr 72 % | 18 Uhr: 5,3 °C, 93 %, Taupunkt 2,0 K über Boden | ja, nass (Südseite etwa 1 h nach dem Anstieg feucht) |
 | Mi, 16.12. | trocken bis 22:30, trotz dichtem Nebel von morgens bis abends | ganzer Tag 0 % (Vorabend 1 %, zwei Tage vorher 0 %) | 6–22 Uhr: 2,6–4,1 °C, 93–95 %, Taupunkt 1,6–3,4 K **unter** Boden | ja |
+| Fr, 18.12. | 16:30 und 20:30 trocken, befahrbar | gespeichert 0 % (Vorabend und 2 Tage); aus Messwerten höchstens 27 % (14 Uhr) | 14 Uhr: 5,2 °C, 93 %, Taupunkt 1,4 K über Boden | ja |
 
 - **11.12.:** Taupunkt unter der geschätzten Bodentemperatur, also kein Kondenswasser. Die
   Luftfeuchte von 89 % allein reicht nicht. Der Tag nach dem nassen 10.12. war damit trocken.
@@ -505,8 +506,10 @@ und Bodensee).
 
 - 18.12.: Gespeichert waren zwei Tage vorher 0 % und am Vorabend 0,2 %. Gemessen: 14 Uhr 5,2 °C,
   93 %, Taupunkt 4,1 °C, Boden geschätzt 2,8 °C, Taupunkt − Boden +1,4 K, also 28 %
-  („möglicherweise nass“). Die milde, feuchte Luft kam früher und feuchter als vorhergesagt. Ob die
-  Bahn nass war, ist noch nicht gemeldet.
+  („möglicherweise nass“). Die milde, feuchte Luft kam früher und feuchter als vorhergesagt.
+  **Beobachtung:** 16:30 und 20:30 Uhr trocken und befahrbar. Höchstwert aus Messwerten 27 %
+  (14 Uhr), Taupunkt höchstens 1,4 K über Boden. Die Vorhersagen (alle Modelle 0–4 %) lagen damit
+  richtig; der Tag unterscheidet ICON und Median nicht.
 - 19./20.12. mit den 5 Modellen (Tageshöchstwert 6–22 Uhr): ICON 7 % / 4 %, MeteoSwiss 24 % / 3 %,
   GFS 2 % / 28 %, Météo-France 70 % / 28 %, ECMWF 68 % / 40 %. Median: **Sa 24 %, So 28 %**, also
   beide „möglicherweise nass“, Sonntag am ehesten 14–15 Uhr. Der Server (nur ICON) zeigt 0 %.
