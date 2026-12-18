@@ -6,8 +6,8 @@ und zwei Tage vorher gemacht hätte: Hallenwerte bis dahin gemessen, danach die 
 Vorhersage des Wettermodells (Open-Meteo „Previous Runs“: Werte aus dem Lauf 1, 2 bzw. 3 Tage
 vorher), korrigiert um die Abweichung zur Halle in den 24 Stunden davor, wie in app/warn.py.
 
-Verglichen werden die einzelnen Modelle und Kombinationen: Mittel der Eingangswerte
-(Temperatur, Taupunkt), Mittel, Median und Maximum der Tageswahrscheinlichkeiten.
+Verglichen werden die einzelnen Modelle und Kombinationen (COMBOS): Median, Mittel und Maximum
+der Tageswahrscheinlichkeiten mehrerer Modelle.
 
     .venv/bin/python Analyse/modellvergleich.py
 """
@@ -30,7 +30,17 @@ from kalibrierung import TZ, load_csv_hours, load_labels, load_server_hours  # n
 
 URL = "https://previous-runs-api.open-meteo.com/v1/forecast"
 MODELS = {"icon_seamless": "ICON", "ecmwf_ifs025": "ECMWF", "gfs_seamless": "GFS",
-          "meteofrance_seamless": "Météo-France"}
+          "meteofrance_seamless": "Météo-France", "meteoswiss_icon_ch2": "MeteoSwiss"}
+# combinations: (title, models, how)
+COMBOS = [
+    ("Median ICON/ECMWF/GFS/MF", ("ICON", "ECMWF", "GFS", "Météo-France"), "median"),
+    ("Median ohne GFS (ICON/ECMWF/MF)", ("ICON", "ECMWF", "Météo-France"), "median"),
+    ("Median ICON/ECMWF/MeteoSwiss", ("ICON", "ECMWF", "MeteoSwiss"), "median"),
+    ("Median ICON/ECMWF/MF/MeteoSwiss", ("ICON", "ECMWF", "Météo-France", "MeteoSwiss"), "median"),
+    ("Median aller 5", ("ICON", "ECMWF", "GFS", "Météo-France", "MeteoSwiss"), "median"),
+    ("Mittel aller 5", ("ICON", "ECMWF", "GFS", "Météo-France", "MeteoSwiss"), "mean"),
+    ("Maximum aller 5", ("ICON", "ECMWF", "GFS", "Météo-France", "MeteoSwiss"), "max"),
+]
 START = date(2026, 9, 1)
 ISSUE_HOUR = 18  # local time, as the server stores its forecast every evening
 
@@ -86,16 +96,6 @@ def predict(hall: dict[datetime, tuple[float, float]], runs: dict[int, dict], da
     return top.p if top else None
 
 
-def mean_runs(all_runs: list[dict[int, dict]]) -> dict[int, dict]:
-    """Mean temperature and dew point of several models, per run and hour."""
-    out = {}
-    for k in all_runs[0]:
-        common = set.intersection(*(set(r[k]) for r in all_runs if k in r))
-        out[k] = {ts: (statistics.fmean(r[k][ts][0] for r in all_runs), statistics.fmean(r[k][ts][1] for r in all_runs))
-                  for ts in common}
-    return out
-
-
 def scores(probs: dict[date, float], labels: dict[str, str]) -> dict:
     wet = [d for d in probs if labels.get(d.isoformat()) == "nass"]
     dry = [d for d in probs if labels.get(d.isoformat(), "trocken") == "trocken"]
@@ -119,7 +119,6 @@ def main() -> None:
     for model, name in MODELS.items():
         runs[name] = fetch(model, end)
         print(f"{name}: Läufe {sorted(runs[name])}, {len(runs[name][0])} Stunden")
-    runs["Mittel der Eingangswerte"] = mean_runs([runs[n] for n in MODELS.values()])
 
     first = min(hall).date() + timedelta(days=3)
     days = [first + timedelta(days=k) for k in range((end - first).days + 1)]
@@ -137,12 +136,11 @@ def main() -> None:
                 p = predict(hall, r, d, lead)
                 if p is not None:
                     probs[name][d] = p
-        singles = [n for n in MODELS.values()]
         common = set.intersection(*(set(probs[n]) for n in probs))
         probs = {n: {d: v for d, v in p.items() if d in common} for n, p in probs.items()}
-        probs["Mittel der Wahrscheinlichkeiten"] = {d: statistics.fmean(probs[n][d] for n in singles) for d in common}
-        probs["Median der Wahrscheinlichkeiten"] = {d: statistics.median(probs[n][d] for n in singles) for d in common}
-        probs["Maximum der Wahrscheinlichkeiten"] = {d: max(probs[n][d] for n in singles) for d in common}
+        how = {"median": statistics.median, "mean": statistics.fmean, "max": max}
+        for title_c, names_c, kind in COMBOS:
+            probs[title_c] = {d: how[kind]([probs[n][d] for n in names_c]) for d in common}
         probs["Messwerte (perfekte Vorhersage)"] = {d: perfect[d] for d in common}
 
         print(f"\n=== {title}: {len(common)} Tage ===")
@@ -153,7 +151,7 @@ def main() -> None:
                   f"     {s['dry50']:>3d}/{s['n_dry']}      {s['dry20']:>3d}/{s['n_dry']}")
         print("\nTage (nass gemeldet und Fehlalarme ≥ 50 % einer Methode):")
         names = list(probs)
-        short = ["ICON", "ECMWF", "GFS", "MF", "Mit.E", "Mit.P", "Med.P", "Max.P", "Mess"]
+        short = ["ICON", "ECMWF", "GFS", "MF", "CH2", "Med4", "Me-GFS", "MedICH", "MedEU4", "Med5", "Mit5", "Max5", "Mess"]
         print(f"{'Tag':12s} {'Beob.':8s} " + " ".join(f"{s:>6s}" for s in short))
         for d in sorted(common):
             lab = labels.get(d.isoformat(), "trocken")
