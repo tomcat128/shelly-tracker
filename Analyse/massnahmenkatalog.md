@@ -1,6 +1,6 @@
 # Maßnahmenkatalog: Was hilft gegen die „schwitzende“ Bahn?
 
-Stand 14.12.2026 (Südseite vermessen, 13.12. nass mit Verzögerung). Grundlage sind die Auswertungen in [README.md](README.md) und das Frühwarnsystem.
+Stand 18.12.2026 (Südseite vermessen, 13.12. nass mit Verzögerung; Wettermodelle verglichen). Grundlage sind die Auswertungen in [README.md](README.md) und das Frühwarnsystem.
 
 ## Ausgangslage in Kürze
 
@@ -76,6 +76,12 @@ wurde abgebrochen. Die Südseite wurde etwa 1 Stunde, die ganze Bahn gut 2 Stund
 Warnsystem die Bedingungen gemeldet hatte (17 Uhr 51 %, 19 Uhr 72 %) feucht. Den Wischtest deshalb
 an der Südseite machen und im Training wiederholen. Steht das Warnsystem für den Abend auf
 „wahrscheinlich nass“, gilt das auch, wenn die Bahn bei Beginn noch trocken ist.
+
+Die Vorhersage für morgen und übermorgen beruht bisher nur auf dem Wettermodell ICON. Zwei Tage
+vorher hat ICON 4 der 6 nassen Tage unter 10 % gesehen. Der Median aus 5 Wettermodellen hätte
+deutlich besser getroffen (README.md, „Wettermodelle im Vergleich“). Bis das im Server umgesetzt
+ist: Die Einschätzung für übermorgen ist nur ein grober Hinweis, und am Tag selbst gilt die
+Anzeige „jetzt“ und „heute“ (Messwerte). Am 18.12. stand am Vorabend 0 %, gemessen wurden um 14 Uhr 28 %.
 
 **Vorhänge nach Taupunkt steuern.** Faustregel:
 - **Alle schließen** (die vier großen und den kleinen rechts an der Mauer), wenn draußen der Taupunkt über dem Boden liegt (Frühwarnsystem gelb oder rot,

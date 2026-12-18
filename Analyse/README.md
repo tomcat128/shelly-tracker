@@ -501,6 +501,25 @@ und Bodensee).
 - Wenig Daten (6 nasse Tage): Ein Unterschied im Log-Loss von etwa 1–2 entspricht einem einzigen Tag.
   Deutlich ist nur der Abstand zwei Tage vorher (ICON 22 gegenüber etwa 10).
 
+**Fallbeispiel 18.–20.12.2026** (Stand 18.12. nachmittags):
+
+- 18.12.: Gespeichert waren zwei Tage vorher 0 % und am Vorabend 0,2 %. Gemessen: 14 Uhr 5,2 °C,
+  93 %, Taupunkt 4,1 °C, Boden geschätzt 2,8 °C, Taupunkt − Boden +1,4 K, also 28 %
+  („möglicherweise nass“). Die milde, feuchte Luft kam früher und feuchter als vorhergesagt. Ob die
+  Bahn nass war, ist noch nicht gemeldet.
+- 19./20.12. mit den 5 Modellen (Tageshöchstwert 6–22 Uhr): ICON 7 % / 4 %, MeteoSwiss 24 % / 3 %,
+  GFS 2 % / 28 %, Météo-France 70 % / 28 %, ECMWF 68 % / 40 %. Median: **Sa 24 %, So 28 %**, also
+  beide „möglicherweise nass“, Sonntag am ehesten 14–15 Uhr. Der Server (nur ICON) zeigt 0 %.
+  Bei den Modellen mit Risiko liegt der Taupunkt am Sonntag 1,3–1,4 K über dem Boden (94–100 %);
+  1 K mehr Taupunkt hebt GFS und Météo-France auf 84 %. Mit den gemeldeten Tagen nachprüfen.
+
+**Aufwand für 5 Modelle im Server** (gemessen am 18.12.): Open-Meteo liefert alle 5 Modelle in
+einer Anfrage (16 KB statt 6 KB, etwa 130 ms statt 80 ms, alle 30 Minuten). Open-Meteo zählt
+15 Variablen als 1,5 Abrufe: etwa 72 statt 48 am Tag bei 10.000 frei. Die Modellrechnung dauert
+11 ms je Modell, also etwa 55 ms je Seitenaufruf statt 11 ms. Kosten entstehen keine; der
+Aufwand liegt in der Umsetzung (Abruf, Korrektur je Modell, Median je Stunde, Anzeige der
+Spanne, Werte je Modell im Vorhersage-Protokoll, Tests). Noch nicht umgesetzt.
+
 ## Vorhersagen festhalten und prüfen (ab 11.12.2026)
 
 Ob das Warnsystem taugt, zeigt sich an Vorhersagen, die vorher gemacht wurden. Die Prüfung im
