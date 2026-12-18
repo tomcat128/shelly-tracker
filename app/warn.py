@@ -80,6 +80,11 @@ FORECAST_URL = "https://api.open-meteo.com/v1/forecast"
 ENSEMBLE_MODELS = {"icon_seamless": "ICON", "ecmwf_ifs025": "ECMWF", "gfs_seamless": "GFS",
                    "meteofrance_seamless": "Météo-France", "meteoswiss_icon_ch2": "MeteoSwiss"}
 ENSEMBLE_MIN = 3  # models needed for a median
+# Weather model to choose on the page (?modell=): key -> name in ENSEMBLE_MODELS. "icon" is the
+# default forecast (Open-Meteo best match, ICON for Konstanz); push and the forecast log always use it.
+MODEL_CHOICES = {"icon": "ICON", "ecmwf": "ECMWF", "gfs": "GFS", "meteofrance": "Météo-France",
+                 "meteoswiss": "MeteoSwiss"}
+DEFAULT_MODEL = "icon"
 FORECAST_TTL = 1800  # s
 FORECAST_MAX_AGE = 6 * 3600  # s: keep using the last good forecast this long when fetching fails
 MAX_BIAS = 5.0  # K
@@ -151,6 +156,9 @@ class Forecast:
         self._data: dict[datetime, dict] | None = None
         self._fetched = 0.0
         self.last_error: str | None = None
+        self._models: dict[str, dict[datetime, dict]] | None = None
+        self._models_fetched = 0.0
+        self.models_error: str | None = None
 
     def close(self) -> None:
         self._client.close()
@@ -174,13 +182,35 @@ class Forecast:
                         self._data = None
             return self._data
 
+    def for_model(self, key: str) -> Forecast | ModelForecast:
+        """The forecast to use for a key of MODEL_CHOICES (the default forecast for DEFAULT_MODEL)."""
+        return self if key == DEFAULT_MODEL else ModelForecast(self, MODEL_CHOICES[key])
+
     def model_hours(self) -> dict[str, dict[datetime, dict]]:
-        """{model name: hours as hours()} for ENSEMBLE_MODELS, fetched now in one request (not cached).
-        Models without values are left out; raises if the request fails."""
+        """{model name: hours as hours()} for ENSEMBLE_MODELS, all in one request, cached like hours().
+        Models without values are left out; raises if there is no (recent enough) data."""
+        if not self.enabled:
+            raise ValueError("forecast switched off")
+        with self._lock:
+            age = time.monotonic() - self._models_fetched
+            if self._models is None or age > FORECAST_TTL:
+                try:
+                    self._models = self._fetch_models()
+                    self._models_fetched = time.monotonic()
+                    self.models_error = None
+                except Exception as exc:
+                    self.models_error = str(exc)[:200]
+                    log.warning("Weather models unavailable: %s", self.models_error)
+                    if self._models is None or age > FORECAST_MAX_AGE:
+                        self._models = None
+                        raise
+            return self._models
+
+    def _fetch_models(self) -> dict[str, dict[datetime, dict]]:
         resp = self._client.get(FORECAST_URL, params={
             "latitude": self.lat, "longitude": self.lon,
             "hourly": "temperature_2m,relative_humidity_2m,dew_point_2m", "models": ",".join(ENSEMBLE_MODELS),
-            "past_days": 2, "forecast_days": 3, "timezone": "UTC",
+            "past_days": 2, "forecast_days": FORECAST_DAYS, "timezone": "UTC",
         })
         resp.raise_for_status()
         h = resp.json()["hourly"]
@@ -302,6 +332,24 @@ def _midnight_utc(ts: datetime, tz: ZoneInfo) -> datetime:
     local = ts.replace(tzinfo=timezone.utc).astimezone(tz)
     midnight = datetime.combine(local.date(), datetime.min.time(), tzinfo=tz)
     return midnight.astimezone(timezone.utc).replace(tzinfo=None)
+
+
+class ModelForecast:
+    """One weather model of Forecast.model_hours(), usable wherever a Forecast is (assess)."""
+
+    def __init__(self, forecast: Forecast, name: str):
+        self.forecast, self.name = forecast, name
+        self.last_error: str | None = None
+
+    def hours(self) -> dict[datetime, dict] | None:
+        try:
+            hours = self.forecast.model_hours().get(self.name)
+        except Exception as exc:  # noqa: BLE001 - the page must work without forecast
+            self.last_error = str(exc)[:200]
+            return None
+        if not hours:
+            self.last_error = f"keine Werte von {self.name}"
+        return hours or None
 
 
 class _FixedForecast:

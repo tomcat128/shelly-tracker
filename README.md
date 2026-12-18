@@ -194,6 +194,13 @@ Wenn die App aus dem Internet erreichbar ist, gehört sie hinter einen Reverse-P
 
 ## Frühwarnsystem: Ist die Bahn nass? (`/warnsystem`)
 
+**Wettermodell wählen:** Über den Karten steht ein Drop-down „Wettermodell für die Vorhersage“ mit
+ICON (Standard), ECMWF, GFS, Météo-France und MeteoSwiss (`?modell=icon|ecmwf|gfs|meteofrance|meteoswiss`,
+auch für `/api/warnsystem`, Feld `weather_model`). Die Messwerte („jetzt“) hängen nicht davon ab.
+Benachrichtigungen und das Vorhersage-Protokoll rechnen immer mit dem Standard. Die anderen Modelle
+holt der Server erst bei Bedarf, alle in einer Anfrage, 30 Minuten zwischengespeichert. Welches Modell
+am besten trifft: `Analyse/README.md`, „Wettermodelle im Vergleich“ (bisher ECMWF).
+
 Die Seite `/warnsystem` zeigt, wie wahrscheinlich die Rollsportbahn gerade nass ist, weil sich
 Kondenswasser auf dem Beton bildet („die Bahn schwitzt“). Oben steht der aktuelle Stand als
 schmaler Streifen: Wahrscheinlichkeit jetzt und die Messwerte, auf denen sie beruht (Luft, Feuchte,

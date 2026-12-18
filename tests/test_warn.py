@@ -128,7 +128,8 @@ def test_warnsystem_cold_then_humid(tmp_path, fake):
         assert data["tomorrow"]["wet_from"][:10] == data["tomorrow"]["day"]
         today = data["today"]
         assert today["probability"] >= now["probability"] and today["complete"] is True
-        assert data["rest_of_today"]["probability"] >= now["probability"]
+        rest = data["rest_of_today"]  # None after 22 Uhr: no hour of today left within 6-22 Uhr
+        assert rest is None or rest["probability"] >= now["probability"]
         assert data["hours"][0]["hour"][11:16] == "00:00"  # today from midnight on
         assert after["probability"] > 0.5 and after["rough"]
         assert all(abs(x["probability"] * 10 - round(x["probability"] * 10)) < 1e-9 for x in after["parts"])
@@ -211,3 +212,26 @@ def test_tendency_classes_and_switch(tmp_path, fake):
         put_hours(app, HT, [(ago, 6.0, 75.0) for ago in range(1, 60)])
         assert "tendency" not in client.get("/api/warnsystem").json()
         assert 'aria-label="Tendenz"' not in client.get("/warnsystem").text
+
+
+def test_warnsystem_model_choice(tmp_path, fake):
+    app = make_app(tmp_path, fake)
+    with TestClient(app) as client:
+        put_hours(app, HT, [(ago, 2.0, 85.0) for ago in range(5, 60)] + [(ago, 8.0, 95.0) for ago in range(1, 5)])
+        default = client.get("/api/warnsystem").json()
+        assert default["weather_model"]["key"] == "icon" and default["weather_model"]["default"]
+        assert fake.model_calls == 0  # the default needs only the normal forecast
+        gfs = client.get("/api/warnsystem?modell=gfs").json()  # FakeForecast: GFS stays cold and dry
+        assert gfs["weather_model"] == {**gfs["weather_model"], "key": "gfs", "name": "GFS", "default": False}
+        assert gfs["tomorrow"]["probability"] < 0.5 < default["tomorrow"]["probability"]
+        assert gfs["now"] == default["now"]  # measured values do not depend on the model
+        client.get("/api/warnsystem?modell=ecmwf")
+        assert fake.model_calls == 1  # all models in one cached request
+        page = client.get("/warnsystem?modell=gfs").text
+        assert '<option value="gfs" selected>GFS</option>' in page and "rechnen weiter mit ICON" in page
+        assert '<option value="icon">ICON (Standard)</option>' in page
+        assert client.get("/api/warnsystem?modell=unsinn").json()["weather_model"]["key"] == "icon"
+        # model without values (MeteoSwiss in FakeForecast): no forecast, page still works
+        ch = client.get("/api/warnsystem?modell=meteoswiss").json()
+        assert ch["available"] and not ch["forecast"] and ch["tomorrow"] is None
+        assert client.get("/warnsystem?modell=meteoswiss").status_code == 200

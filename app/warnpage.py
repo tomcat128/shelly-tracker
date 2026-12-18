@@ -15,11 +15,22 @@ from .db import PushSubscription
 router = APIRouter()
 
 
+def _model_key(request: Request) -> str:
+    """Weather model from ?modell= (key of warn.MODEL_CHOICES); unknown or missing: the default."""
+    key = (request.query_params.get("modell") or warn.DEFAULT_MODEL).strip().lower()
+    return key if key in warn.MODEL_CHOICES else warn.DEFAULT_MODEL
+
+
 def _summary(request: Request) -> dict:
     state = request.app.state
+    key = _model_key(request)
+    forecast = state.forecast.for_model(key) if hasattr(state.forecast, "for_model") else state.forecast
     with state.session_factory() as session:
-        assessment = warn.assess(session, state.settings, state.tz, state.forecast)
-    return warn.summary(assessment, state.tz, with_tendency=state.settings.warn_tendency)
+        assessment = warn.assess(session, state.settings, state.tz, forecast)
+    s = warn.summary(assessment, state.tz, with_tendency=state.settings.warn_tendency)
+    s["weather_model"] = {"key": key, "name": warn.MODEL_CHOICES[key], "default": key == warn.DEFAULT_MODEL,
+                          "choices": warn.MODEL_CHOICES}
+    return s
 
 
 @router.get("/api/warnsystem", tags=["warnsystem"])
@@ -27,7 +38,8 @@ def warnsystem_json(request: Request) -> dict:
     """How likely the track is wet from condensation: now, today and tomorrow, the day after
     tomorrow by part of the day (rounded to 10 %), a rough tendency for the three days after that
     (class only, `tendency`, null when switched off), plus hourly values (measured and forecast).
-    Public, like the page."""
+    `?modell=` chooses the weather model for the forecast (icon (default), ecmwf, gfs, meteofrance,
+    meteoswiss); push notifications and the forecast log always use the default. Public, like the page."""
     return _summary(request)
 
 
@@ -48,7 +60,7 @@ def warnsystem_page(request: Request) -> HTMLResponse:
                 f'<p class="muted">{escape(s["reason"] or "")}</p></section>') + card
     else:
         days = _days(s, tz)
-        body = (_now_strip(s) + '<div class="outlook">' + _today_card(s, days[0]) + _tomorrow_card(s, days[1])
+        body = (_now_strip(s) + _model_picker(s) + '<div class="outlook">' + _today_card(s, days[0]) + _tomorrow_card(s, days[1])
                 + _day_after_card(s, days[2]) + "</div>" + _tendency_card(s)
                 + _today_dialog(s, days[0], datetime.now(tz).strftime("%Y-%m-%dT%H")) + _tomorrow_dialog(s, days[1]) + _day_after_dialog(s, days[2])
                 + card + _hours_card([h for h in s["hours"] if h["hour"] >= s["now"]["hour"]][:36]))
@@ -357,6 +369,23 @@ def _open_attrs(dialog: str, title: str) -> str:
             f'aria-haspopup="dialog" aria-label="{escape(title)}: Datenbasis anzeigen"')
 
 
+def _model_picker(s: dict) -> str:
+    """Drop-down for the weather model of the forecast (reloads the page with ?modell=)."""
+    m = s["weather_model"]
+    options = "".join(f'<option value="{k}"{" selected" if k == m["key"] else ""}>{escape(name)}'
+                      f'{" (Standard)" if k == warn.DEFAULT_MODEL else ""}</option>'
+                      for k, name in m["choices"].items())
+    note = ("" if m["default"] else
+            f'<p class="small muted">Vorhersage mit {escape(m["name"])}. Benachrichtigungen und das '
+            f'Vorhersage-Protokoll rechnen weiter mit {warn.MODEL_CHOICES[warn.DEFAULT_MODEL]}.</p>')
+    return f"""<form class="model-pick" method="get" action="">
+    <label for="modell">Wettermodell für die Vorhersage</label>
+    <select id="modell" name="modell" onchange="this.form.submit()">{options}</select>
+    <noscript><button type="submit">Anzeigen</button></noscript>
+    {note}
+  </form>"""
+
+
 def _now_strip(s: dict) -> str:
     """Current state as a flat strip above the outlook: the value and the measurements behind it."""
     n, hall = s["now"], s["now"]["hall"]
@@ -641,7 +670,9 @@ def _explain(s: dict) -> str:
     <p>Grundlage sind der Sensor in der Halle, die Wetterstation am Clubheim und für morgen eine
     Wettervorhersage für Konstanz.{fc} Für heute, morgen und übermorgen zählen nur die
     Stunden von {DAY_SPAN}, wenn die Bahn genutzt wird; die Nacht zählt nicht. Für heute sind die Stunden
-    bis jetzt gemessen, die übrigen vorhergesagt.{tendency}</p>
+    bis jetzt gemessen, die übrigen vorhergesagt.{tendency} Über der Vorhersage lässt sich das
+    Wettermodell wählen: ICON (Standard), ECMWF, GFS, Météo-France oder MeteoSwiss. Zwei Tage im
+    Voraus liegen die Modelle oft weit auseinander; im Rückblick seit September traf ECMWF am besten.</p>
     <p class="muted small">Modellstand {escape(s['model'])}. Die Einschätzung ist eine Schätzung und
     kann danebenliegen – nasse Tage bitte melden, damit sie besser wird.</p>
   </section>"""
@@ -767,6 +798,11 @@ PAGE = """<!doctype html>
   .now-facts dt {{ font-size: 12px; }}
   .now-facts dd {{ font-size: 14px; }}
   .now-src {{ flex-basis: 100%; margin: 0; font-size: 12px; color: var(--muted); }}
+  .model-pick {{ display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px; margin: 0 0 14px; }}
+  .model-pick label {{ font-size: 14px; color: var(--muted); }}
+  .model-pick select, .model-pick button {{ font: inherit; font-size: 14px; color: var(--text); background: var(--card);
+           border: 1px solid var(--line); border-radius: 8px; padding: 4px 8px; }}
+  .model-pick p {{ flex-basis: 100%; margin: 0; }}
   @media (max-width: 760px) {{ .outlook, .tendency-row {{ grid-template-columns: 1fr; }} }}
   .pick {{ display: flex; align-items: center; gap: 10px 14px; flex-wrap: wrap; }}
   .pick label {{ display: flex; align-items: center; gap: 8px; font-weight: 600; }}
