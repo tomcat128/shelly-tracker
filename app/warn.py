@@ -20,6 +20,7 @@ from __future__ import annotations
 
 import logging
 import math
+import statistics
 import threading
 import time
 from dataclasses import dataclass, field
@@ -74,6 +75,11 @@ LEVELS = [  # (from probability, key, label)
 
 T_METRIC, RH_METRIC, TD_METRIC = "temperature:0.tC", "humidity:0.rh", "dewpoint:0.value"
 FORECAST_URL = "https://api.open-meteo.com/v1/forecast"
+# Weather models logged alongside the shown forecast (Analyse/modellvergleich.py: the median of all
+# five did better than ICON alone, above all two days ahead). Only logged for now, not shown.
+ENSEMBLE_MODELS = {"icon_seamless": "ICON", "ecmwf_ifs025": "ECMWF", "gfs_seamless": "GFS",
+                   "meteofrance_seamless": "Météo-France", "meteoswiss_icon_ch2": "MeteoSwiss"}
+ENSEMBLE_MIN = 3  # models needed for a median
 FORECAST_TTL = 1800  # s
 FORECAST_MAX_AGE = 6 * 3600  # s: keep using the last good forecast this long when fetching fails
 MAX_BIAS = 5.0  # K
@@ -167,6 +173,25 @@ class Forecast:
                     if self._data is not None and age > FORECAST_MAX_AGE:
                         self._data = None
             return self._data
+
+    def model_hours(self) -> dict[str, dict[datetime, dict]]:
+        """{model name: hours as hours()} for ENSEMBLE_MODELS, fetched now in one request (not cached).
+        Models without values are left out; raises if the request fails."""
+        resp = self._client.get(FORECAST_URL, params={
+            "latitude": self.lat, "longitude": self.lon,
+            "hourly": "temperature_2m,relative_humidity_2m,dew_point_2m", "models": ",".join(ENSEMBLE_MODELS),
+            "past_days": 2, "forecast_days": 3, "timezone": "UTC",
+        })
+        resp.raise_for_status()
+        h = resp.json()["hourly"]
+        out = {}
+        for key, name in ENSEMBLE_MODELS.items():
+            cols = [h.get(f"{v}_{key}") or [] for v in ("temperature_2m", "relative_humidity_2m", "dew_point_2m")]
+            hours = {datetime.fromisoformat(ts): {"t": float(t), "rh": float(rh), "td": float(td)}
+                     for ts, t, rh, td in zip(h["time"], *cols) if None not in (t, rh, td)}
+            if hours:
+                out[name] = hours
+        return out
 
     def _fetch(self) -> dict[datetime, dict]:
         resp = self._client.get(FORECAST_URL, params={
@@ -277,6 +302,38 @@ def _midnight_utc(ts: datetime, tz: ZoneInfo) -> datetime:
     local = ts.replace(tzinfo=timezone.utc).astimezone(tz)
     midnight = datetime.combine(local.date(), datetime.min.time(), tzinfo=tz)
     return midnight.astimezone(timezone.utc).replace(tzinfo=None)
+
+
+class _FixedForecast:
+    """Stands in for Forecast with given hourly values (one model of the ensemble)."""
+
+    def __init__(self, hours: dict[datetime, dict]):
+        self._hours, self.last_error = hours, None
+
+    def hours(self) -> dict[datetime, dict]:
+        return self._hours
+
+
+def ensemble(session, settings, tz: ZoneInfo, forecast: Forecast, now: datetime | None = None) -> dict:
+    """Day probability (6-22 Uhr) for tomorrow (lead 1) and the day after (lead 2) with each model of
+    ENSEMBLE_MODELS, computed like the shown forecast (same hall correction), and their median:
+    {lead: {"models": {name: p}, "median": p or None}}. Not rounded."""
+    now = now or utcnow()
+    today = now.replace(tzinfo=timezone.utc).astimezone(tz).date()
+    out = {lead: {"models": {}, "median": None} for lead in (1, 2)}
+    for name, hours in forecast.model_hours().items():
+        a = assess(session, settings, tz, _FixedForecast(hours), now=now)
+        if not a.available:
+            continue
+        future = [h for h in a.hours if h.ts > a.measured_at]
+        for lead in out:
+            top = day_max(future, today + timedelta(days=lead), tz)
+            if top is not None:
+                out[lead]["models"][name] = round(top.p, 3)
+    for block in out.values():
+        if len(block["models"]) >= ENSEMBLE_MIN:
+            block["median"] = round(statistics.median(block["models"].values()), 3)
+    return out
 
 
 def day_max(hours: list[Hour], day, tz: ZoneInfo) -> Hour | None:

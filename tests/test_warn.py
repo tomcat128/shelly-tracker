@@ -38,11 +38,14 @@ def test_dewpoint_and_humidity_roundtrip():
 class FakeForecast:
     """Open-Meteo answer: warm and humid from the next hour on."""
 
-    def __init__(self, fail=False):
-        self.fail = fail
+    def __init__(self, fail=False, fail_models=False):
+        self.fail, self.fail_models = fail, fail_models
         self.calls = 0
+        self.model_calls = 0
 
     def handler(self, request: httpx.Request) -> httpx.Response:
+        if "models" in request.url.params:
+            return self.models_handler(request)
         self.calls += 1
         if self.fail:
             return httpx.Response(503, text="down")
@@ -57,6 +60,24 @@ class FakeForecast:
             td.append(round(warn.dewpoint(t[-1], rh[-1]), 2))
         return httpx.Response(200, json={"hourly": {"time": times, "temperature_2m": t,
                                                     "relative_humidity_2m": rh, "dew_point_2m": td}})
+
+    def models_handler(self, request: httpx.Request) -> httpx.Response:
+        """Several models: like the default answer, but GFS stays cold and dry, MeteoSwiss has no values."""
+        self.model_calls += 1
+        if self.fail_models:
+            return httpx.Response(503, text="down")
+        base = self.handler(httpx.Request("GET", "https://example/forecast")).json()["hourly"]
+        self.calls -= 1
+        out = {"time": base["time"]}
+        for key in warn.ENSEMBLE_MODELS:
+            for v in ("temperature_2m", "relative_humidity_2m", "dew_point_2m"):
+                values = base[v]
+                if key == "gfs_seamless":
+                    values = [{"temperature_2m": 2.0, "relative_humidity_2m": 85.0}.get(v, round(warn.dewpoint(2.0, 85.0), 2))] * len(values)
+                if key == "meteoswiss_icon_ch2":
+                    values = [None] * len(values)
+                out[f"{v}_{key}"] = values
+        return httpx.Response(200, json={"hourly": out})
 
 
 def make_app(tmp_path, fake, **settings_kw):

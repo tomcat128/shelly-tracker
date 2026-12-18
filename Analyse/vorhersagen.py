@@ -9,6 +9,10 @@ Der Server speichert jeden Abend ab 18 Uhr die Vorhersage für morgen und überm
     .venv/bin/python Analyse/vorhersagen.py --jetzt    # aktuelle Vorhersage sofort festhalten
     .venv/bin/python Analyse/vorhersagen.py --offline  # nur die CSV im Repo prüfen
 
+Ab 19.12.2026 speichert der Server zusätzlich die Tageswahrscheinlichkeit von 5 Wettermodellen und
+ihren Median (Spalten „median“, „modelle“). Angezeigt wird weiter die normale Vorhersage; das
+Skript bewertet beide, damit sich zeigt, ob der Median besser trifft.
+
 Eine Vorhersage gilt ab 50 % als „nass“. Nicht gemeldete Tage gelten nach Ablauf als trocken,
 „unbekannt“ wird nicht bewertet (wie in app/predictions.py).
 """
@@ -33,7 +37,8 @@ TZ = ZoneInfo("Europe/Berlin")
 SERVER = "https://shelly.konstanzer-rec.de"
 FILE = ROOT / "Analyse" / "daten" / "vorhersagen.csv"
 FIELDS = ["erstellt_am", "erstellt_tag", "ziel_tag", "vorlauf", "wahrscheinlichkeit", "stufe", "details",
-          "modell", "quelle"]
+          "modell", "quelle", "median", "modelle"]
+MODEL_SHORT = {"ICON": "ICON", "ECMWF": "ECMWF", "GFS": "GFS", "Météo-France": "MF", "MeteoSwiss": "CH2"}
 PART_SHORT = {"night": "Na", "morning": "Vm", "midday": "Mi", "afternoon": "Nm", "evening": "Ab"}
 
 
@@ -69,11 +74,16 @@ def details(block: dict) -> str:
     return f"ab {int(wet_from[11:13])} Uhr, {text}" if wet_from and text else text
 
 
-def row(made_at: datetime, lead: int, day: str, p: float, lvl: str, detail: str, model: str, source: str) -> dict:
+def row(made_at: datetime, lead: int, day: str, p: float, lvl: str, detail: str, model: str, source: str,
+        raw: dict | None = None) -> dict:
     local = made_at.astimezone(TZ)
+    raw = raw or {}
+    median = raw.get("median")
+    models = " · ".join(f"{MODEL_SHORT.get(k, k)} {round(v * 100)}" for k, v in (raw.get("models") or {}).items())
     return {"erstellt_am": local.isoformat(timespec="minutes"), "erstellt_tag": local.date().isoformat(),
             "ziel_tag": day, "vorlauf": str(lead), "wahrscheinlichkeit": f"{p:.3f}", "stufe": lvl,
-            "details": detail, "modell": model, "quelle": source}
+            "details": detail, "modell": model, "quelle": source,
+            "median": f"{median:.3f}" if median is not None else "", "modelle": models}
 
 
 def from_server(rows: dict) -> int:
@@ -89,8 +99,9 @@ def from_server(rows: dict) -> int:
         key = (p["made_on"], p["day"])
         if key in rows and rows[key]["quelle"] == "server":
             continue
+        detail = p.get("detail") or {}
         rows[key] = row(datetime.fromisoformat(p["made_at"]), p["lead"], p["day"], p["probability"], p["level"],
-                        details(p.get("detail") or {}), p["model"], "server")
+                        details(detail), p["model"], "server", detail)
         added += 1
     return added
 
@@ -116,7 +127,8 @@ def report(rows: dict) -> None:
     observations = load_observations()
     today = datetime.now(TZ).date()
     judged = {1: [], 2: []}
-    print(f"{'Tag':<12}{'Vorlauf':<10}{'erstellt':<18}{'Wahrsch.':>9}  {'Details':<36}{'beobachtet':<12}Ergebnis")
+    judged_median = {1: [], 2: []}  # (median, shown forecast, state)
+    print(f"{'Tag':<12}{'Vorlauf':<10}{'erstellt':<18}{'Wahrsch.':>9}{'Median':>8}  {'Details':<36}{'beobachtet':<12}Ergebnis")
     for key in sorted(rows, key=lambda k: (k[1], k[0])):
         r = rows[key]
         p, lead = float(r["wahrscheinlichkeit"]), int(r["vorlauf"])
@@ -124,15 +136,28 @@ def report(rows: dict) -> None:
         ok = predictions.verdict(p, state)
         if ok is not None:
             judged[lead].append((p, state, ok))
+        median = float(r["median"]) if r.get("median") else None
         result = {True: "getroffen", False: "DANEBEN", None: "offen" if state is None else "nicht prüfbar"}[ok]
+        if median is not None and ok is not None:
+            judged_median[lead].append((median, p, state))
+            ok_median = predictions.verdict(median, state)
+            if ok_median != ok:
+                result += f" (Median {'getroffen' if ok_median else 'DANEBEN'})"
+        med = f"{round(median * 100):>6} %" if median is not None else f"{'–':>8}"
         print(f"{r['ziel_tag']:<12}{'Vorabend' if lead == 1 else '2 Tage':<10}{r['erstellt_am'][:16]:<18}"
-              f"{round(p * 100):>8} %  {r['details'][:35]:<36}{state or '–':<12}{result}")
+              f"{round(p * 100):>8} %{med}  {r['details'][:35]:<36}{state or '–':<12}{result}")
     for lead, name in ((1, "Vorabend"), (2, "2 Tage vorher")):
         j = judged[lead]
         if j:
             brier = sum((p - (s == "nass")) ** 2 for p, s, _ in j) / len(j)
             print(f"{name}: {sum(ok for *_, ok in j)} von {len(j)} getroffen, "
                   f"{sum(s == 'nass' for _, s, _ in j)} nasse Tage, Brier {brier:.3f}")
+        m = judged_median[lead]
+        if m:
+            hits = [sum(bool(predictions.verdict(x[i], x[2])) for x in m) for i in (1, 0)]
+            briers = [sum((x[i] - (x[2] == "nass")) ** 2 for x in m) / len(m) for i in (1, 0)]
+            print(f"  Tage mit Median ({len(m)}): Anzeige {hits[0]} getroffen, Brier {briers[0]:.3f}; "
+                  f"Median {hits[1]} getroffen, Brier {briers[1]:.3f}")
 
 
 def main() -> None:

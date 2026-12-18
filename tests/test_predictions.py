@@ -1,4 +1,5 @@
 import os
+import statistics
 
 os.environ["SHELLY_TRACKER_NO_AUTOAPP"] = "1"
 
@@ -44,6 +45,21 @@ def test_forecasts_are_recorded_once_per_evening(tmp_path):
         tomorrow = data["predictions"][1]["detail"]
         assert "wet_from" in tomorrow and set(tomorrow["hours"]) == {f"{h:02d}" for h in warn.DAY_HOURS}
         assert max(tomorrow["hours"].values()) == round(data["predictions"][1]["probability"], 2)
+        # all weather models logged: ICON/ECMWF/MF humid, GFS dry, MeteoSwiss without values
+        assert set(tomorrow["models"]) == {"ICON", "ECMWF", "GFS", "Météo-France"}
+        assert tomorrow["models"]["GFS"] < 0.05 and tomorrow["models"]["ECMWF"] > 0.5
+        assert tomorrow["median"] == round(statistics.median(tomorrow["models"].values()), 3) > 0.5
+        assert data["predictions"][0]["detail"]["median"] is not None  # day after as well
+
+
+def test_record_without_weather_models(tmp_path):
+    app = make_app(tmp_path, FakeForecast(fail_models=True))
+    with TestClient(app) as client:
+        put_hours(app, HT, [(ago, 2.0, 85.0) for ago in range(1, 60)])
+        s = app.state
+        assert predictions.record(s.session_factory, s.settings, s.tz, s.forecast, force=True) == 2
+        detail = client.get("/api/warnsystem/vorhersagen").json()["predictions"][1]["detail"]
+        assert "models" not in detail and detail["models_error"]
 
 
 def test_record_needs_the_evening(tmp_path):

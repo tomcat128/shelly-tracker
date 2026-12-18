@@ -270,6 +270,11 @@ ob sie eingetroffen ist.
 - Gespeichert werden Wahrscheinlichkeit, Tagesspitze bzw. Tageszeiten, ab 14.12.2026 auch der
   Beginn ab 50 % (`wet_from`) und der Stundenverlauf 6–22 Uhr (`hours`), damit sich die Uhrzeit
   später prüfen lässt.
+- Ab 19.12.2026 zusätzlich je Tag die Wahrscheinlichkeit von 5 Wettermodellen (ICON, ECMWF, GFS,
+  Météo-France, MeteoSwiss; `models`) und ihr Median (`median`), gleich gerechnet wie die Anzeige.
+  Dafür holt der Server einmal am Abend alle 5 Modelle in einer Anfrage bei Open-Meteo. Das wird nur
+  mitgeloggt, die Seite zeigt weiter die normale Vorhersage. Fällt der Abruf aus, wird die normale
+  Vorhersage trotzdem gespeichert (`models_error`).
 - `Analyse/vorhersagen.py` übernimmt sie nach `Analyse/daten/vorhersagen.csv` und wertet sie aus.
 
 ### Benachrichtigungen

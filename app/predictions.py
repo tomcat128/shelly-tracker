@@ -1,7 +1,8 @@
 """Forecast log: what the early warning said about tomorrow and the day after tomorrow.
 
 Every evening (first check from RECORD_HOUR local time on) the forecasts for the next two
-days are stored once, so that they can later be checked against the reported days in
+days are stored once, together with the day probability of each weather model in
+warn.ENSEMBLE_MODELS and their median (detail "models", "median"; logged only, not shown), so that they can later be checked against the reported days in
 Analyse/beobachtungen.csv (/api/warnsystem/vorhersagen, archive page, Analyse/vorhersagen.py).
 
 A forecast counts as "wet" from WET_FROM (level "wahrscheinlich nass" and higher). Days that are
@@ -45,12 +46,22 @@ def record(session_factory: sessionmaker, settings, tz: ZoneInfo, forecast, now:
         s = warn.summary(warn.assess(session, settings, tz, forecast, now=now), tz)
         if not s.get("available") or not s.get("forecast"):
             return 0
+        # all weather models and their median, only logged (the page shows the default forecast)
+        try:
+            ens, ens_error = warn.ensemble(session, settings, tz, forecast, now=now), None
+        except Exception as exc:  # noqa: BLE001 - the shown forecast is stored anyway
+            ens, ens_error = None, str(exc)[:200]
+            log.warning("Forecast log: weather models unavailable: %s", ens_error)
         added = 0
         for lead, key in LEADS:
             block = s.get(key)
             if lead in have or not block:
                 continue
             detail = {"correction": s.get("forecast_correction")}
+            if ens is not None:
+                detail["models"], detail["median"] = ens[lead]["models"], ens[lead]["median"]
+            else:
+                detail["models_error"] = ens_error
             if "parts" in block:
                 detail["parts"] = {p["part"]: p["probability"] for p in block["parts"]}
             else:

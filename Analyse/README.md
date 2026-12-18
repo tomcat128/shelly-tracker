@@ -521,7 +521,14 @@ einer Anfrage (16 KB statt 6 KB, etwa 130 ms statt 80 ms, alle 30 Minuten). Open
 15 Variablen als 1,5 Abrufe: etwa 72 statt 48 am Tag bei 10.000 frei. Die Modellrechnung dauert
 11 ms je Modell, also etwa 55 ms je Seitenaufruf statt 11 ms. Kosten entstehen keine; der
 Aufwand liegt in der Umsetzung (Abruf, Korrektur je Modell, Median je Stunde, Anzeige der
-Spanne, Werte je Modell im Vorhersage-Protokoll, Tests). Noch nicht umgesetzt.
+Spanne, Werte je Modell im Vorhersage-Protokoll, Tests).
+
+**Umgesetzt ab 19.12.2026: nur mitloggen.** Der Server speichert jeden Abend zusätzlich die
+Tageswahrscheinlichkeit (6–22 Uhr) jedes der 5 Modelle und ihren Median im Vorhersage-Protokoll
+(Entscheidung des Nutzers am 18.12.). Gerechnet wie die Anzeige, mit derselben Korrektur an die Halle,
+ohne Rundung (auch für übermorgen). Abgerufen wird einmal am Abend, nicht alle 30 Minuten. Angezeigt
+wird weiter die normale Vorhersage. `vorhersagen.py` bewertet Anzeige und Median nebeneinander;
+nach einigen nassen Tagen entscheiden, ob der Median die Anzeige ersetzt.
 
 ## Vorhersagen festhalten und prüfen (ab 11.12.2026)
 
@@ -538,7 +545,9 @@ erste Stunde ab 50 % („ab … Uhr“ in der Spalte `details`), damit sich auch
 ```
 
 - Die Vorhersagen liegen in [`daten/vorhersagen.csv`](daten/vorhersagen.csv). Spalte `quelle`:
-  `server` (vom Abend gespeichert) oder `manuell` (mit `--jetzt` festgehalten).
+  `server` (vom Abend gespeichert) oder `manuell` (mit `--jetzt` festgehalten). Ab 19.12.2026 zusätzlich
+  `median` (Median der 5 Wettermodelle) und `modelle` (Wert je Modell in %); die Auswertung zeigt
+  den Median neben der Anzeige und vermerkt Tage, an denen nur einer von beiden getroffen hat.
 - Bewertung: ab 50 % gilt die Vorhersage als „nass“. Nicht gemeldete Tage gelten nach Ablauf als
   trocken, „unbekannt“ wird nicht bewertet. Dazu kommt der Brier-Score (mittlere quadratische
   Abweichung, 0 = perfekt).
