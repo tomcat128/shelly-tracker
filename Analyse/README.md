@@ -516,6 +516,15 @@ und Bodensee).
   Bei den Modellen mit Risiko liegt der Taupunkt am Sonntag 1,3–1,4 K über dem Boden (94–100 %);
   1 K mehr Taupunkt hebt GFS und Météo-France auf 84 %. Mit den gemeldeten Tagen nachprüfen.
 
+- **Umschwung am Abend des 18.12.:** Um 22 Uhr zeigte der Server für Sonntag plötzlich „sehr
+  wahrscheinlich nass“ (Vormittag 80 %, 6 Uhr 78 %); um 18 Uhr gespeichert waren 50 %, am Nachmittag
+  hatte ICON 4 %. Ein neuer ICON-Lauf bringt die milde, feuchte Luft schon in der Nacht: Taupunkt um
+  6 Uhr 1,9 K über dem Boden (3,7 °C), 97 %. Die anderen 4 Modelle drehten zur selben Zeit in die
+  andere Richtung: Taupunkt 0,3–2,1 K **unter** dem Boden, jeweils etwa 0 %. Mit dem Median der 5
+  wäre der Sonntag also „trocken“, mit ICON allein „sehr wahrscheinlich nass“. Am Nachmittag war
+  es umgekehrt (ICON 4 %, ECMWF 40 %). So weit liegen die Modelle zwei Tage vorher auseinander; ein
+  einzelner Lauf entscheidet. Der Sonntag ist damit ein guter Prüftag für Anzeige gegen Median.
+
 **Aufwand für 5 Modelle im Server** (gemessen am 18.12.): Open-Meteo liefert alle 5 Modelle in
 einer Anfrage (16 KB statt 6 KB, etwa 130 ms statt 80 ms, alle 30 Minuten). Open-Meteo zählt
 15 Variablen als 1,5 Abrufe: etwa 72 statt 48 am Tag bei 10.000 frei. Die Modellrechnung dauert
