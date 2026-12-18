@@ -517,13 +517,18 @@ und Bodensee).
   1 K mehr Taupunkt hebt GFS und Météo-France auf 84 %. Mit den gemeldeten Tagen nachprüfen.
 
 - **Umschwung am Abend des 18.12.:** Um 22 Uhr zeigte der Server für Sonntag plötzlich „sehr
-  wahrscheinlich nass“ (Vormittag 80 %, 6 Uhr 78 %); um 18 Uhr gespeichert waren 50 %, am Nachmittag
-  hatte ICON 4 %. Ein neuer ICON-Lauf bringt die milde, feuchte Luft schon in der Nacht: Taupunkt um
-  6 Uhr 1,9 K über dem Boden (3,7 °C), 97 %. Die anderen 4 Modelle drehten zur selben Zeit in die
-  andere Richtung: Taupunkt 0,3–2,1 K **unter** dem Boden, jeweils etwa 0 %. Mit dem Median der 5
-  wäre der Sonntag also „trocken“, mit ICON allein „sehr wahrscheinlich nass“. Am Nachmittag war
-  es umgekehrt (ICON 4 %, ECMWF 40 %). So weit liegen die Modelle zwei Tage vorher auseinander; ein
-  einzelner Lauf entscheidet. Der Sonntag ist damit ein guter Prüftag für Anzeige gegen Median.
+  wahrscheinlich nass“ (Vormittag 80 %); um 18 Uhr gespeichert waren 50 % (altes Image, noch ohne
+  Median). Nachgerechnet wie das Protokoll um 18 Uhr (Hallenwerte bis 18 Uhr, Modellläufe von 22 Uhr,
+  ganzer Tag 6–22 Uhr, jedes Modell mit eigener Bodenschätzung):
+
+  | Tag | ICON | ECMWF | GFS | Météo-France | MeteoSwiss | Median |
+  |---|---|---|---|---|---|---|
+  | Sa 19.12. | 11 % | 69 % (13–18 Uhr) | 2 % | 82 % (14–20 Uhr) | 41 % | **41 %** |
+  | So 20.12. | 71 % (6–9 Uhr) | 7 % | 73 % (15–18 Uhr) | 58 % (11–14 Uhr) | 5 % | **58 %** |
+
+  Die Modelle sind sich nicht nur über das Ob, sondern auch über die Uhrzeit uneins. Eine erste
+  Schätzung („die anderen 4 Modelle etwa 0 %“) war falsch: Sie sah nur drei Uhrzeiten an und nahm für
+  alle Modelle den Boden aus ICON. Sa und So sind gute Prüftage für Anzeige gegen Median.
 
 **Aufwand für 5 Modelle im Server** (gemessen am 18.12.): Open-Meteo liefert alle 5 Modelle in
 einer Anfrage (16 KB statt 6 KB, etwa 130 ms statt 80 ms, alle 30 Minuten). Open-Meteo zählt
