@@ -458,6 +458,38 @@ Tage „eher nass möglich“ (10.11. 58 %, 17.11. 59 %, 10.12. 65 %), die übri
 Wert 14.10. mit 38 %). Die Tendenz schlägt also nur bei deutlichen Lagen an und übersieht knappe nasse
 Tage; die genauere Einschätzung ab übermorgen bleibt maßgeblich.
 
+## Wettermodelle im Vergleich: ICON allein oder gemeinsam? (18.12.2026)
+
+Anlass: Am 18.12. hatte der Server am Vorabend 0 % gespeichert, gemessen wurden um 14 Uhr 28 %. Für
+den 19./20.12. lagen die Modelle weit auseinander (ICON 7 % / 4 %, ECMWF 68 % / 40 %, GFS 2 % / 28 %,
+Météo-France 65 % / 34 %).
+
+`Analyse/modellvergleich.py` stellt für jeden Tag ab dem 07.09. die Vorhersage nach, die der Server am
+Vorabend und zwei Tage vorher um 18 Uhr gemacht hätte. Dafür nimmt es die damals gerechneten Läufe
+der Modelle (Open-Meteo „Previous Runs“), mit derselben Korrektur an die Halle wie `app/warn.py`.
+101 Tage, 6 nass, 95 trocken (30.11. unklar, ausgelassen):
+
+| Methode | Log-Loss Vorabend | nass ≥ 50 % | trocken ≥ 50 % | Log-Loss 2 Tage vorher | nass ≥ 50 % | trocken ≥ 50 % |
+|---|---|---|---|---|---|---|
+| ICON (heute im Server) | 7,99 | 2/6 | 1 | 21,95 | 2/6 | 3 |
+| ECMWF | 7,24 | 4/6 | 1 | **9,53** | 4/6 | 3 |
+| GFS | 15,37 | 3/6 | 3 | 10,38 | 5/6 | 4 |
+| Météo-France | 10,25 | 5/6 | 3 | 22,50 | 4/6 | 7 |
+| Mittel der Eingangswerte | 7,90 | 4/6 | 2 | 12,95 | 4/6 | 3 |
+| Mittel der Wahrscheinlichkeiten | 7,51 | 4/6 | 1 | 10,86 | 3/6 | 2 |
+| **Median der 4 Modelle** | **6,65** | 4/6 | 1 | 9,88 | 3/6 (5/6 ≥ 20 %) | 2 |
+| Maximum der 4 Modelle | 14,57 | 6/6 | 5 | 24,98 | 6/6 | 11 |
+| Messwerte (perfekte Vorhersage) | 4,86 | 6/6 | 1 | 4,86 | 6/6 | 1 |
+
+- ICON allein ist am Vorabend mittelmäßig und zwei Tage vorher das schwächste Modell: Dort erreichen
+  nur 2 der 6 nassen Tage überhaupt 20 % (25.10. 9 %, 11.11. 4 %, 17.11. 0 %, 10.12. 3 %).
+- Der Median der vier Modelle ist am Vorabend am besten und zwei Tage vorher fast so gut wie ECMWF,
+  ohne mehr Fehlalarme. Er hängt nicht an einem einzelnen Modell, das gerade danebenliegt.
+- Das Maximum erkennt alle nassen Tage, schlägt aber viel zu oft falsch an.
+- Der 18.12. hätte auch der Median nicht erkannt: Alle vier Modelle lagen am Vorabend bei 0–4 %.
+- Wenig Daten (6 nasse Tage): Ein Unterschied im Log-Loss von etwa 1–2 entspricht einem einzigen Tag.
+  Deutlich ist nur der Abstand zwei Tage vorher (ICON 22 gegenüber 10 für ECMWF, Median, GFS).
+
 ## Vorhersagen festhalten und prüfen (ab 11.12.2026)
 
 Ob das Warnsystem taugt, zeigt sich an Vorhersagen, die vorher gemacht wurden. Die Prüfung im
