@@ -382,6 +382,7 @@ Seite zum Zeitpunkt der Meldung angezeigt hat.
 | So, 13.12. | 15:30 trocken; 18 Uhr gefahren, an der Südseite vermutlich schon leicht feucht; **19:15 Uhr zu 75 % feucht**, nur noch Nordseite, dann Training abgebrochen | 15 Uhr 3 %; aus Messwerten 17 Uhr 51 %, 18 Uhr 66 %, 19 Uhr 72 % | 18 Uhr: 5,3 °C, 93 %, Taupunkt 2,0 K über Boden | ja, nass (Südseite etwa 1 h nach dem Anstieg feucht) |
 | Mi, 16.12. | trocken bis 22:30, trotz dichtem Nebel von morgens bis abends | ganzer Tag 0 % (Vorabend 1 %, zwei Tage vorher 0 %) | 6–22 Uhr: 2,6–4,1 °C, 93–95 %, Taupunkt 1,6–3,4 K **unter** Boden | ja |
 | Fr, 18.12. | 16:30 und 20:30 trocken, befahrbar | gespeichert 0 % (Vorabend und 2 Tage); aus Messwerten höchstens 27 % (14 Uhr) | 14 Uhr: 5,2 °C, 93 %, Taupunkt 1,4 K über Boden | ja |
+| Sa, 19.12. | 13 Uhr kleine Ecke im Südwesten leicht feucht; **ca. 15:30 südliche Hälfte nass**, blieb so; Nordhälfte in Ordnung | gespeichert Vorabend 23 %, zwei Tage vorher 0 % (ICON); aus Messwerten 13 Uhr 37 %, 14 Uhr 68 %, 15 Uhr 72 %, Waldseite 81 % | 15 Uhr: 5,2 °C, 97 %, Taupunkt 1,9 K über Boden | Messwerte ja; **Vorhersage nein** |
 
 - **11.12.:** Taupunkt unter der geschätzten Bodentemperatur, also kein Kondenswasser. Die
   Luftfeuchte von 89 % allein reicht nicht. Der Tag nach dem nassen 10.12. war damit trocken.
@@ -535,6 +536,16 @@ und Bodensee).
   Die Modelle sind sich nicht nur über das Ob, sondern auch über die Uhrzeit uneins. Eine erste
   Schätzung („die anderen 4 Modelle etwa 0 %“) war falsch: Sie sah nur drei Uhrzeiten an und nahm für
   alle Modelle den Boden aus ICON. Sa und So sind gute Prüftage für Anzeige gegen Median.
+
+- **Ergebnis Sa 19.12.: nass** (13 Uhr kleine Ecke im Südwesten, ab etwa 15:30 die südliche Hälfte).
+  Aus Messwerten lag das Warnsystem richtig: 13 Uhr 37 %, ab 14 Uhr 68–72 %, Taupunkt bis 1,9 K über
+  dem Boden bei 97 %. Danebengelegen hat die **Vorhersage**: ICON gespeichert Vorabend 23 %, zwei Tage
+  vorher 0 %; am Morgen 38 %, um 10 Uhr 2–27 %. Der Median lag ebenfalls unter 50 % (Vorabend 41 %,
+  10 Uhr 27 %). Nur **Météo-France** sagte durchgehend nass (70–82 %, 14–20 Uhr), also auch zur
+  richtigen Uhrzeit. ECMWF stand am Abend des 18.12. bei 69 %, am Morgen des 19.12. bei 2–5 %. Die
+  Hallenluft erwärmte sich schneller als vorhergesagt (15 Uhr gemessen 5,2 °C statt 3,7 °C im
+  ICON-Lauf vom Morgen). Die Nacht davor war dagegen 3–4 K kälter als von ICON einen Tag vorher
+  erwartet. Das Modell der Halle bleibt unverändert, der Fehler liegt in der Wettervorhersage.
 
 **Aufwand für 5 Modelle im Server** (gemessen am 18.12.): Open-Meteo liefert alle 5 Modelle in
 einer Anfrage (16 KB statt 6 KB, etwa 130 ms statt 80 ms, alle 30 Minuten). Open-Meteo zählt
