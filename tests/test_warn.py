@@ -235,3 +235,31 @@ def test_warnsystem_model_choice(tmp_path, fake):
         ch = client.get("/api/warnsystem?modell=meteoswiss").json()
         assert ch["available"] and not ch["forecast"] and ch["tomorrow"] is None
         assert client.get("/warnsystem?modell=meteoswiss").status_code == 200
+
+
+def test_short_gap_is_interpolated_and_water_stays():
+    # wet afternoon, then two hours without values (new cloud key), then still humid
+    start = datetime(2026, 12, 17, 0)
+    series = {}
+    for k in range(66):
+        ts = start + timedelta(hours=k)
+        t, rh = (2.0, 90.0) if k < 60 else (5.2, 97.0)
+        if k not in (62, 63):
+            series[ts] = warn.Hour(ts, t, rh, warn.dewpoint(t, rh), True)
+    warn._fill_gaps(series)
+    gap = [series[start + timedelta(hours=k)] for k in (62, 63)]
+    assert all(h.filled and h.measured for h in gap)
+    assert abs(gap[0].t - 5.2) < 0.01
+    hours = sorted(series.values(), key=lambda h: h.ts)
+    warn._apply_model(hours)
+    wet, after = series[start + timedelta(hours=61)], series[start + timedelta(hours=64)]
+    assert wet.p > 0.5
+    assert after.p >= wet.p * 0.85 ** 3 - 0.01  # the water of the afternoon is not forgotten
+
+
+def test_long_gap_is_not_filled():
+    start = datetime(2026, 12, 17, 0)
+    a, b = start, start + timedelta(hours=warn.MAX_GAP_FILL + 2)
+    series = {ts: warn.Hour(ts, 3.0, 90.0, warn.dewpoint(3.0, 90.0), True) for ts in (a, b)}
+    warn._fill_gaps(series)
+    assert len(series) == 2

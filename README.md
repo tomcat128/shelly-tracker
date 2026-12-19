@@ -207,7 +207,9 @@ schmaler Streifen: Wahrscheinlichkeit jetzt und die Messwerte, auf denen sie ber
 Taupunkt, geschätzter Boden, Waldseite). Darunter stehen heute, morgen und übermorgen als drei Karten
 nebeneinander. Für einen Tag zählen nur die Stunden von 6 bis 22 Uhr, in denen die Bahn genutzt wird
 (`DAY_HOURS` in `app/warn.py`); die Tabellen zeigen die übrigen Stunden grau. Für heute zählen die
-Stunden bis jetzt gemessen und die übrigen aus der Vorhersage. Erreicht ein Tag 50 %, nennen die Karten
+Stunden bis jetzt gemessen und die übrigen aus der Vorhersage. Fehlen bis zu 6 Stunden Messwerte
+(z. B. nach einem neuen Cloud-Key), werden sie linear ergänzt (`MAX_GAP_FILL`, Quelle „ergänzt“), damit
+Bodenschätzung und Nachwirkung des Wassers nicht abreißen. Erreicht ein Tag 50 %, nennen die Karten
 heute und morgen den Zeitraum: „wahrscheinlich nass ab ca. 18 Uhr (bis 22 Uhr)“, erste und letzte
 Stunde ab 50 % (`wet_from`, `wet_until` in der API). Sichtbar wird das Wasser meist etwas später,
 zuerst an der Südseite (13.12.2026: etwa 1 Stunde). Für übermorgen zeigt die Seite die

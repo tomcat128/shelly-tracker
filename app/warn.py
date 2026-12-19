@@ -39,6 +39,7 @@ log = logging.getLogger(__name__)
 MODEL_STAND = "14.12.2026, an 98 Tagen geprüft (6 nass, übrige trocken; 30.11. unklar)"
 FLOOR_HOURS = 48
 MIN_FLOOR_HOURS = 24  # fewer hourly values in the window: no estimate
+MAX_GAP_FILL = 6  # h: shorter gaps in the hall values (e.g. a new cloud key) are interpolated
 # Fitted with Analyse/kalibrierung.py; moderate slopes chosen over the sharpest fit (5 wet days only).
 EXCESS_MID, EXCESS_SLOPE = 1.5, 4.0  # K
 RH_MID, RH_SLOPE = 91.0, 0.8  # %
@@ -126,6 +127,7 @@ class Hour:
     floor: float | None = None
     excess: float | None = None
     p: float | None = None
+    filled: bool = False  # interpolated over a gap in the measured values
 
 
 # -- data --------------------------------------------------------------------
@@ -241,6 +243,24 @@ class Forecast:
 
 
 # -- model -------------------------------------------------------------------
+def _fill_gaps(series: dict[datetime, Hour]) -> None:
+    """Interpolate short gaps between measured hours, so that the floor window and the water that
+    stays carry on (a gap of 2 hours would otherwise drop the probability of a wet floor to the raw
+    value of the next hour)."""
+    measured = sorted(ts for ts, h in series.items() if h.measured)
+    for a, b in zip(measured, measured[1:]):
+        steps = int((b - a) / timedelta(hours=1))
+        if not 1 < steps <= MAX_GAP_FILL + 1:
+            continue
+        ha, hb = series[a], series[b]
+        for k in range(1, steps):
+            f = k / steps
+            t = ha.t + f * (hb.t - ha.t)
+            rh = ha.rh + f * (hb.rh - ha.rh)
+            ts = a + timedelta(hours=k)
+            series[ts] = Hour(ts, t, rh, dewpoint(t, rh), True, filled=True)
+
+
 def _apply_model(hours: list[Hour]) -> None:
     """Floor estimate, excess and probability (with water that stays) for each hour."""
     by_ts = {h.ts: h for h in hours}
@@ -300,6 +320,7 @@ def assess(session, settings, tz: ZoneInfo, forecast: Forecast | None, now: date
 
     fc = forecast.hours() if forecast else None
     series = dict(hall)
+    _fill_gaps(series)
     bias = (0.0, 0.0, 0)
     if fc:
         bias = _bias(hall, fc, now)
@@ -491,6 +512,7 @@ def summary(a: Assessment, tz: ZoneInfo, with_tendency: bool = False) -> dict:
             and h.ts.replace(tzinfo=timezone.utc).astimezone(tz).date() in days] or None
     last_day = today + timedelta(days=2)  # hourly values only up to the day after tomorrow
     out["hours"] = [{"hour": local(h.ts), "probability": round(h.p, 3), "measured": h.measured,
+                     **({"filled": True} if h.filled else {}),
                      "temperature": round(h.t, 1), "humidity": round(h.rh, 1), "dewpoint": round(h.td, 1),
                      "floor_estimate": round(h.floor, 1), "dewpoint_above_floor": round(h.excess, 1)}
                     for h in a.hours if h.p is not None

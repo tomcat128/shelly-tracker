@@ -536,7 +536,7 @@ def _table(hours: list[dict], source: bool = False, groups=None, current: str | 
             f"<td class=num>{_num(h['floor_estimate'])} °C</td>"
             f"<td class=\"num{dew}\">{_num(excess, sign=True)} K</td>"
             f"<td class=\"num lvl-{key}\"><span class=dot></span>{_pct(h['probability'])}</td>"
-            + (f"<td>{'gemessen' if h['measured'] else 'Vorhersage'}</td>" if source else "") + "</tr>")
+            + (f"<td>{_source(h)}</td>" if source else "") + "</tr>")
     return f'<div class="table-wrap"><table>{head}{"".join(rows)}</table></div>'
 
 
@@ -619,6 +619,12 @@ def _tomorrow_missing(s: dict) -> str:
     return "Keine Vorhersage für morgen."
 
 
+def _source(h: dict) -> str:
+    if h.get("filled"):
+        return "ergänzt"
+    return "gemessen" if h["measured"] else "Vorhersage"
+
+
 def _hours_card(hours: list[dict], title: str = "Verlauf", note: str = "nächste Stunden") -> str:
     if not hours:
         return ""
@@ -628,7 +634,7 @@ def _hours_card(hours: list[dict], title: str = "Verlauf", note: str = "nächste
         clock = h["hour"][11:13]
         day_start = clock == "00"
         tip = (f"{h['hour'][8:10]}.{h['hour'][5:7]}. {clock} Uhr: {_pct(h['probability'])} – {label}"
-               f" ({'gemessen' if h['measured'] else 'Vorhersage'})")
+               f" ({_source(h)})")
         tick = f'<span class="tick">{clock}</span>' if int(clock) % 3 == 0 else ""
         bars.append(
             f'<div class="bar lvl-{key}{" fc" if not h["measured"] else ""}{" midnight" if day_start else ""}" '
@@ -638,7 +644,7 @@ def _hours_card(hours: list[dict], title: str = "Verlauf", note: str = "nächste
         f"<tr><td>{h['hour'][8:10]}.{h['hour'][5:7]}. {h['hour'][11:16]}</td>"
         f"<td class=num>{_pct(h['probability'])}</td><td>{escape(warn.level(h['probability'])[1])}</td>"
         f"<td class=num>{_num(h['temperature'])} °C</td><td class=num>{_num(h['humidity'], 0)} %</td>"
-        f"<td>{'gemessen' if h['measured'] else 'Vorhersage'}</td></tr>"
+        f"<td>{_source(h)}</td></tr>"
         for h in hours)
     return f"""<section class="card">
     <h2>{title} <span class="muted">{note}</span></h2>
@@ -670,7 +676,8 @@ def _explain(s: dict) -> str:
     <p>Grundlage sind der Sensor in der Halle, die Wetterstation am Clubheim und für morgen eine
     Wettervorhersage für Konstanz.{fc} Für heute, morgen und übermorgen zählen nur die
     Stunden von {DAY_SPAN}, wenn die Bahn genutzt wird; die Nacht zählt nicht. Für heute sind die Stunden
-    bis jetzt gemessen, die übrigen vorhergesagt.{tendency} Über der Vorhersage lässt sich das
+    bis jetzt gemessen, die übrigen vorhergesagt; fehlen bis zu 6 Stunden Messwerte, werden sie
+    dazwischen ergänzt.{tendency} Über der Vorhersage lässt sich das
     Wettermodell wählen: ICON (Standard), ECMWF, GFS, Météo-France oder MeteoSwiss. Zwei Tage im
     Voraus liegen die Modelle oft weit auseinander; im Rückblick seit September traf ECMWF am besten.</p>
     <p class="muted small">Modellstand {escape(s['model'])}. Die Einschätzung ist eine Schätzung und
