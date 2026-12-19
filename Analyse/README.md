@@ -497,6 +497,12 @@ und Bodensee).
   kann das Zufall sein. Ohne GFS werden die Mediane zwei Tage vorher deutlich schlechter (12–14 statt 10).
 - Der Median aller 5 Modelle ist in beiden Fällen unter den besten. Bei 5 Modellen zählt der mittlere
   Wert; ein einzelnes Modell (auch GFS) kann ihn nicht allein bestimmen.
+- **Ab wann ist ICON verlässlich?** (Stand 19.12., 102 Tage) Am **Vorabend** erreichen alle 6 nassen
+  Tage mindestens 20 % („möglicherweise nass“), aber nur 2 davon 50 % (Vorabend: 25.10. 32 %,
+  10.11. 35 %, 11.11. 35 %, 10.12. 23 %; 17.11. 88 %, 13.12. 87 %), bei 2 von 96 trockenen Tagen ≥ 20 %.
+  **Zwei Tage vorher** sah ICON 4 der 6 nassen Tage unter 10 % (25.10. 9 %, 11.11. 4 %, 17.11. 0 %,
+  10.12. 3 %). ICON taugt also erst ab dem Vorabend, und dort ist schon „möglicherweise nass“ ein
+  ernstes Zeichen. Am Tag selbst gelten die Messwerte (alle 6 nassen Tage ≥ 50 %).
 - Das Maximum erkennt alle nassen Tage, schlägt aber viel zu oft falsch an.
 - Der 18.12. hätte auch keine Kombination erkannt: Alle Modelle lagen am Vorabend bei 0–4 %.
 - Wenig Daten (6 nasse Tage): Ein Unterschied im Log-Loss von etwa 1–2 entspricht einem einzigen Tag.
