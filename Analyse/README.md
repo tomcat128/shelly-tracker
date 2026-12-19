@@ -224,6 +224,16 @@ nicht zu unterscheiden.
 - **erhöhtes Risiko:** Überschuss ≥ 1,5 K ohne viel Regen davor
 - **gering:** Taupunkt bleibt unter der geschätzten Bodentemperatur
 
+**Nachtrag 19.12.2026: Regen am Tag selbst.** Hinweis des Nutzers: An allen nassen Tagen hat es
+auch geregnet. Nach DWD (6–22 Uhr) stimmt das für alle 6 nassen Tage bis 13.12. (0,7–18,5 mm am
+Tag), aber auch an 21 von 98 trockenen Tagen (≥ 0,5 mm, darunter 14.10. 3,3 mm, 16.11. 16,4 mm,
+11.12. 7,7 mm). Regen ist damit bisher fast eine Voraussetzung, aber kein Auslöser: Er kommt mit
+der milden, feuchten Luft, die den Taupunkt über den kalten Boden hebt. Die trockenen Nebeltage
+16.12. und 18.12. hatten beim DWD keinen Regen; die WS90 meldet an Nebel- und Nieseltagen
+trotzdem rund 2 mm (16.12. 2,1, 18.12. 1,9, 19.12. 2,3 mm) und taugt dafür nicht. Für den
+19.12. fehlen die DWD-Werte noch. Wenn sich das hält, könnte „kein Regen vorhergesagt“ die
+Wahrscheinlichkeit senken (mit `kalibrierung.py` prüfen).
+
 **Zeit ab 23.11.:** HT1 lückenlos aus der Shelly Cloud, WS90 und HT1 vom Server-Tracker,
 Regen vom DWD (bis 10.12.) und von der WS90.
 
