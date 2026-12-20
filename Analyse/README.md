@@ -393,6 +393,7 @@ Seite zum Zeitpunkt der Meldung angezeigt hat.
 | Mi, 16.12. | trocken bis 22:30, trotz dichtem Nebel von morgens bis abends | ganzer Tag 0 % (Vorabend 1 %, zwei Tage vorher 0 %) | 6–22 Uhr: 2,6–4,1 °C, 93–95 %, Taupunkt 1,6–3,4 K **unter** Boden | ja |
 | Fr, 18.12. | 16:30 und 20:30 trocken, befahrbar | gespeichert 0 % (Vorabend und 2 Tage); aus Messwerten höchstens 27 % (14 Uhr) | 14 Uhr: 5,2 °C, 93 %, Taupunkt 1,4 K über Boden | ja |
 | Sa, 19.12. | 13 Uhr kleine Ecke im Südwesten leicht feucht; **ca. 15:30 südliche Hälfte nass**, blieb so; Nordhälfte in Ordnung | gespeichert Vorabend 23 %, zwei Tage vorher 0 % (ICON); aus Messwerten 13 Uhr 37 %, 14 Uhr 68 %, 15 Uhr 72 %, Waldseite 81 % | 15 Uhr: 5,2 °C, 97 %, Taupunkt 1,9 K über Boden | Messwerte ja; **Vorhersage nein** |
+| So, 20.12. | **ab ca. 11 Uhr von der Waldseite her 25 % nass, ab 12:30 etwa 75 %** | gespeichert Vorabend 28 % (Median 7 %, Météo-France 86 %), zwei Tage vorher 50 %; um 22 Uhr am Vorabend Median 65 %; aus Messwerten 10 Uhr 64 %, 11 Uhr 81 %, 12–15 Uhr 85–87 % | 12 Uhr: 5,9 °C, 99 %, Taupunkt 2,3 K über Boden | Messwerte ja; Vorabend nein (Lauf von 22 Uhr ja) |
 
 - **11.12.:** Taupunkt unter der geschätzten Bodentemperatur, also kein Kondenswasser. Die
   Luftfeuchte von 89 % allein reicht nicht. Der Tag nach dem nassen 10.12. war damit trocken.
@@ -556,6 +557,14 @@ und Bodensee).
   Hallenluft erwärmte sich schneller als vorhergesagt (15 Uhr gemessen 5,2 °C statt 3,7 °C im
   ICON-Lauf vom Morgen). Die Nacht davor war dagegen 3–4 K kälter als von ICON einen Tag vorher
   erwartet. Das Modell der Halle bleibt unverändert, der Fehler liegt in der Wettervorhersage.
+- **Ergebnis So 20.12.: nass**, früher und verbreiteter als am Samstag (11 Uhr Waldseite 25 %,
+  12:30 Uhr 75 %). Aus Messwerten 10 Uhr 64 %, 11 Uhr 81 %, 12–15 Uhr 85–87 % (Halle 98–99 %,
+  Taupunkt bis 2,4 K über Boden). Gespeichert um 18 Uhr: ICON 28 %, Median 7 %, nur Météo-France
+  86 %. Um 22 Uhr lagen ICON, ECMWF, GFS und Météo-France bei 62–77 % (Median 65 %), MeteoSwiss
+  bei 1 %. ICON sah für Mittag nur 92 % Luftfeuchte und +2,0 K, gemessen wurden 99 % und +2,4 K.
+  Zweimal hintereinander war die Halle feuchter als vorhergesagt, und Météo-France lag beide Male
+  richtig. Ob die Luftfeuchte der Vorhersage bei Nebel und Niesel systematisch zu niedrig ist,
+  an weiteren Tagen prüfen (zwei Tage reichen nicht).
 
 **Aufwand für 5 Modelle im Server** (gemessen am 18.12.): Open-Meteo liefert alle 5 Modelle in
 einer Anfrage (16 KB statt 6 KB, etwa 130 ms statt 80 ms, alle 30 Minuten). Open-Meteo zählt
