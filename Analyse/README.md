@@ -393,7 +393,7 @@ Seite zum Zeitpunkt der Meldung angezeigt hat.
 | Mi, 16.12. | trocken bis 22:30, trotz dichtem Nebel von morgens bis abends | ganzer Tag 0 % (Vorabend 1 %, zwei Tage vorher 0 %) | 6–22 Uhr: 2,6–4,1 °C, 93–95 %, Taupunkt 1,6–3,4 K **unter** Boden | ja |
 | Fr, 18.12. | 16:30 und 20:30 trocken, befahrbar | gespeichert 0 % (Vorabend und 2 Tage); aus Messwerten höchstens 27 % (14 Uhr) | 14 Uhr: 5,2 °C, 93 %, Taupunkt 1,4 K über Boden | ja |
 | Sa, 19.12. | 13 Uhr kleine Ecke im Südwesten leicht feucht; **ca. 15:30 südliche Hälfte nass**, blieb so; Nordhälfte in Ordnung | gespeichert Vorabend 23 %, zwei Tage vorher 0 % (ICON); aus Messwerten 13 Uhr 37 %, 14 Uhr 68 %, 15 Uhr 72 %, Waldseite 81 % | 15 Uhr: 5,2 °C, 97 %, Taupunkt 1,9 K über Boden | Messwerte ja; **Vorhersage nein** |
-| So, 20.12. | **ab ca. 11 Uhr von der Waldseite her 25 % nass, ab 12:30 etwa 75 %** | gespeichert Vorabend 28 % (Median 7 %, Météo-France 86 %), zwei Tage vorher 50 %; um 22 Uhr am Vorabend Median 65 %; aus Messwerten 10 Uhr 64 %, 11 Uhr 81 %, 12–15 Uhr 85–87 % | 12 Uhr: 5,9 °C, 99 %, Taupunkt 2,3 K über Boden | Messwerte ja; Vorabend nein (Lauf von 22 Uhr ja) |
+| So, 20.12. | 9 Uhr noch trocken; **ab ca. 11 Uhr von der Waldseite her 25 % nass, ab 12:30 etwa 75 %** | gespeichert Vorabend 28 % (Median 7 %, Météo-France 86 %), zwei Tage vorher 50 %; um 22 Uhr am Vorabend Median 65 %; aus Messwerten 10 Uhr 64 %, 11 Uhr 81 %, 12–15 Uhr 85–87 % | 12 Uhr: 5,9 °C, 99 %, Taupunkt 2,3 K über Boden | Messwerte ja; Vorabend nein (Lauf von 22 Uhr ja) |
 
 - **11.12.:** Taupunkt unter der geschätzten Bodentemperatur, also kein Kondenswasser. Die
   Luftfeuchte von 89 % allein reicht nicht. Der Tag nach dem nassen 10.12. war damit trocken.
@@ -565,6 +565,13 @@ und Bodensee).
   Zweimal hintereinander war die Halle feuchter als vorhergesagt, und Météo-France lag beide Male
   richtig. Ob die Luftfeuchte der Vorhersage bei Nebel und Niesel systematisch zu niedrig ist,
   an weiteren Tagen prüfen (zwei Tage reichen nicht).
+- **Erste Beobachtung zum Abtrocknen (19./20.12.):** Die Südhälfte war am 19.12. bis mindestens
+  17:30 nass, am 20.12. um 9 Uhr war die Bahn trocken. Dazwischen lag der Taupunkt in der Halle
+  von etwa 21 bis 3 Uhr unter dem geschätzten Boden (bis −1,5 K um 1 Uhr, 93 %), danach bis 8 Uhr
+  0,2–0,6 K darüber (97 %). Die Bahn ist also in höchstens 15 Stunden abgetrocknet, vermutlich
+  in den rund 6 Stunden mit Taupunkt unter dem Boden. Das passt zur Nachwirkung im Modell
+  (`WATER_STAYS`, Wahrscheinlichkeit halbiert sich in etwa 4 Stunden). Außerdem zeigt der Morgen:
+  +0,6 K bei 97 % machen die Bahn noch nicht nass; nass wurde es erst ab etwa +1,7 K (10–11 Uhr).
 
 **Aufwand für 5 Modelle im Server** (gemessen am 18.12.): Open-Meteo liefert alle 5 Modelle in
 einer Anfrage (16 KB statt 6 KB, etwa 130 ms statt 80 ms, alle 30 Minuten). Open-Meteo zählt
