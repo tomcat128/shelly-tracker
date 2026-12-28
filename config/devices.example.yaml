@@ -23,6 +23,10 @@ devices:
     code: PLUG1
     name: Steckdose Kühlschrank
 
+  - id: "REPLACE_PRO2PM_ID"  # Shelly Pro 2PM: zwei Kanäle, switch:0 und switch:1
+    code: LICHT
+    name: Außenbeleuchtung
+
   # Shelly BLU TRV: kein eigenes Cloud-Gerät, sondern Teil des BLU Gateway Gen3.
   # id  = Geräte-ID des Gateways
   # trv = Nummer der Komponente blutrv:<n> am Gateway (200, 201, ...),
@@ -63,6 +67,16 @@ aliases:
   "switch:0.output": output                 # 1 = eingeschaltet
   "switch:0.temperature.tC": device_temperature  # °C im Gerät
   "switch:0.temperature.tF": device_temperature_f
+  # zweiter Kanal (Pro 2PM); Kanal 1 = switch:0 nutzt die Namen oben
+  "switch:1.apower": power_2                # W
+  "switch:1.aenergy.total": energy_total_2  # Wh, aufsummiert
+  "switch:1.ret_aenergy.total": energy_returned_2
+  "switch:1.voltage": voltage_2
+  "switch:1.current": current_2
+  "switch:1.freq": frequency_2
+  "switch:1.output": output_2               # 1 = eingeschaltet
+  "switch:1.temperature.tC": device_temperature_2
+  "switch:1.temperature.tF": device_temperature_2_f
   # BLU TRV (Raumtemperatur = temperature, Batterie = battery, siehe oben)
   "trv:0.target_C": target_temperature      # °C Solltemperatur
   "trv:0.current_C": control_temperature    # °C, nach der geregelt wird (ggf. externer Sensor)

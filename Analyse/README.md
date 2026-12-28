@@ -98,6 +98,9 @@ keine GPS- oder Richtungsdaten, die Himmelsrichtung ist also weiter offen.
 | **HT1** (BLU H&T ZB) | in der Halle, am Musikpult (siehe unten) | Temperatur, Luftfeuchte |
 | **WS90** (Wetterstation) | am Clubheim | Temperatur, Luftfeuchte, Taupunkt, Luftdruck, Wind (Geschwindigkeit, Böen, Richtung), Niederschlag, Helligkeit, UV |
 
+- **Außenbeleuchtung (Meldung 28.12.2026):** Ein Shelly Pro 2PM in der Shelly Cloud schaltet sie nach
+  Zeitplan, derzeit täglich um 17 Uhr ein und um 21 Uhr aus, montags und donnerstags erst um 23 Uhr
+  aus. Sie hängt an Kanal 1 (`switch:0`), im Tracker heißt das Gerät `LICHT`.
 - **HT1 ab 04.09.2026:** Stundenwerte aus der Shelly Cloud, siehe [`history/ht1/`](../history/ht1/).
 - **Beide Geräte ab 23.11.2026:** Minutenwerte des Trackers, abrufbar über die Export-API.
 - **Lücken:** Die lokale Aufzeichnung hat bisher Lücken nachts und an Wochenenden.

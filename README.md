@@ -66,6 +66,13 @@ Spannung, Strom, Frequenz, Schaltzustand, Gerätetemperatur und der Energiezähl
 `interval=1d&agg=min,max&metrics=energy_total` (Max − Min). Die Leistung ist ein Momentanwert
 zum Abrufzeitpunkt.
 
+### Shelly Pro 2PM (zwei Kanäle)
+
+Wird ebenfalls nur mit seiner Geräte-ID eingetragen. Kanal 1 (`switch:0`) heißt im Export wie bei
+den Steckdosen (`output`, `power`, `energy_total`, …), Kanal 2 (`switch:1`) mit angehängter `_2`
+(`output_2`, `power_2`, `energy_total_2`, …). Der Tracker liest nur mit. Geschaltet wird weiter
+über den Zeitplan in der Shelly-App.
+
 ### Shelly BLU TRV
 
 Ein BLU TRV ist in der Shelly Cloud kein eigenes Gerät, sondern Teil des **BLU Gateway Gen3**
